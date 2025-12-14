@@ -1,0 +1,116 @@
+# 数据处理配置文件
+
+# 数据路径
+data:
+  raw_dir: "data/raw/PRSA_Data_20130301-20170228"
+  interim_dir: "data/interim"
+  processed_dir: "data/processed"
+  
+  # 数据集名称（用于组织processed目录）
+  dataset_name: "PRSA"
+
+# 站点列表
+stations:
+  - Aotizhongxin
+  - Changping
+  - Dingling
+  - Dongsi
+  - Guanyuan
+  - Gucheng
+  - Huairou
+  - Nongzhanguan
+  - Shunyi
+  - Tiantan
+  - Wanliu
+  - Wanshouxigong
+
+# 预处理参数
+preprocessing:
+  # 是否包含风向特征（One-Hot编码）
+  include_wind_direction: false
+  
+  # 插值方法
+  interpolation_method: "linear"
+  
+  # 是否删除极端异常值
+  remove_outliers: false
+  outlier_std_threshold: 5.0
+
+# 数据集划分
+split:
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  
+  # 是否按时间顺序划分（时间序列必须为true）
+  time_ordered: true
+
+# 标准化
+normalization:
+  method: "standard"  # standard, minmax, robust
+  
+  # 排除的列（不进行标准化）
+  exclude_columns:
+    - "wd_*"  # 所有风向列
+
+# 缺失数据生成
+missing_generation:
+  # 缺失类型: MBOV-High, MBOV-Low, MBRV, Mixed, MCAR
+  missing_type: "MBOV-High"
+  
+  # 总体缺失率
+  missing_rate: 0.2
+  
+  # 目标列（生成缺失的变量）
+  target_columns:
+    - PM2.5
+    - PM10
+    - SO2
+    - NO2
+    - CO
+    - O3
+  
+  # MBRV参数（仅当missing_type=MBRV时使用）
+  mbrv:
+    driver_column: "PM2.5"
+    driver_quantile: 0.75
+    conditional_prob: 0.5
+  
+  # Mixed参数（仅当missing_type=Mixed时使用）
+  mixed_config:
+    PM2.5:
+      type: "MBOV-High"
+      rate: 0.25
+    SO2:
+      type: "MBOV-Low"
+      rate: 0.15
+    NO2:
+      type: "MCAR"
+      rate: 0.10
+
+# 随机种子
+seed: 42
+
+# 输出选项
+output:
+  # 是否合并所有站点
+  merge_stations: true
+  
+  # 是否保存中间结果
+  save_interim: true
+  
+  # 是否保存scaler
+  save_scaler: true
+  
+  # 是否保存缺失元数据
+  save_metadata: true
+  
+  # 输出格式
+  format: "csv"  # csv, parquet, hdf5
+
+# 日志
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  save_log: true
+  log_dir: "results/logs"
+

@@ -1,0 +1,31 @@
+# IDE configuration
+.idea/
+.vscode/
+
+# Python cache and artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pkl
+*.pypots
+*.pt
+*.ckpt
+*.log
+
+# Packaging and environments
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Data (keep docs only)
+/Data/raw/
+/Data/processed/
+/Data/*.csv
+/Data/*.pkl
+
+# Experiment outputs
+/results/

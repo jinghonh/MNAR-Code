@@ -1,0 +1,177 @@
+# 模型配置文件
+
+# 模型类型
+model:
+  type: "VAE"  # VAE, TwinAE, Baseline
+  
+  # 模型架构
+  architecture:
+    # 输入维度（自动从数据推断）
+    input_dim: null
+    
+    # 隐藏层维度
+    hidden_dims: [128, 64, 32]
+    
+    # 潜在空间维度
+    latent_dim: 16
+    
+    # 激活函数
+    activation: "relu"  # relu, tanh, elu, leaky_relu
+    
+    # Dropout率
+    dropout: 0.2
+    
+    # Batch Normalization
+    use_batch_norm: true
+
+# VAE特定参数
+vae:
+  # KL散度权重
+  kl_weight: 1.0
+  
+  # 重构损失类型
+  reconstruction_loss: "mse"  # mse, mae, huber
+
+# Twin Autoencoder特定参数
+twin_ae:
+  # 完整数据编码器维度
+  complete_encoder_dims: [128, 64, 32]
+  
+  # 缺失数据编码器维度
+  missing_encoder_dims: [128, 64, 32]
+  
+  # 对比损失权重
+  contrastive_weight: 0.5
+
+# 训练参数
+training:
+  # 批大小
+  batch_size: 64
+  
+  # 训练轮数
+  epochs: 100
+  
+  # 学习率
+  learning_rate: 0.001
+  
+  # 优化器
+  optimizer: "adam"  # adam, adamw, sgd, rmsprop
+  
+  # 学习率调度器
+  lr_scheduler:
+    type: "reduce_on_plateau"  # reduce_on_plateau, step, cosine, null
+    patience: 10
+    factor: 0.5
+    min_lr: 1.0e-6
+  
+  # 早停
+  early_stopping:
+    enabled: true
+    patience: 20
+    min_delta: 1.0e-4
+  
+  # 梯度裁剪
+  gradient_clipping:
+    enabled: true
+    max_norm: 1.0
+  
+  # 权重衰减
+  weight_decay: 1.0e-5
+
+# 数据加载
+data:
+  # 数据集配置
+  dataset_name: "PRSA"
+  missing_type: "MBOV-High"
+  missing_rate: 0.2
+  
+  # 数据根目录
+  processed_dir: "data/processed"
+  
+  # 完整数据配置（用于评估对比）
+  complete_config:
+    missing_type: "complete"
+    missing_rate: 0.0
+  
+  # 数据加载workers
+  num_workers: 4
+  
+  # 是否打乱训练数据
+  shuffle: true
+
+# 设备
+device: "cuda"  # cuda, cpu, mps
+
+# 随机种子
+seed: 42
+
+# 检查点
+checkpoint:
+  # 是否保存检查点
+  save_checkpoints: true
+  
+  # 检查点目录
+  checkpoint_dir: "models/checkpoints"
+  
+  # 保存频率（每N个epoch）
+  save_frequency: 10
+  
+  # 是否保存最佳模型
+  save_best: true
+  
+  # 最佳模型评估指标
+  best_metric: "val_loss"  # val_loss, val_rmse, val_mae
+  
+  # 是否最小化该指标
+  minimize_metric: true
+
+# 日志
+logging:
+  # 日志级别
+  level: "INFO"
+  
+  # TensorBoard
+  use_tensorboard: true
+  tensorboard_dir: "results/logs/tensorboard"
+  
+  # 打印频率（每N个batch）
+  print_frequency: 100
+  
+  # 保存日志文件
+  save_log: true
+  log_dir: "results/logs"
+
+# 评估
+evaluation:
+  # 评估指标
+  metrics:
+    - rmse
+    - mae
+    - mape
+    - r2
+  
+  # 是否只在缺失位置评估
+  evaluate_missing_only: true
+  
+  # 是否保存预测结果
+  save_predictions: true
+  predictions_dir: "results/predictions"
+  
+  # 是否生成可视化
+  generate_plots: true
+  plots_dir: "results/figures"
+
+# 实验
+experiment:
+  # 实验名称
+  name: "vae_mbov_high_20"
+  
+  # 实验描述
+  description: "VAE model with MBOV-High 20% missing rate"
+  
+  # 实验标签
+  tags:
+    - vae
+    - mbov-high
+    - 20-percent
+

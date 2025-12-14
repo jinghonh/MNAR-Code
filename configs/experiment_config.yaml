@@ -1,0 +1,136 @@
+# 实验配置文件
+# 用于批量运行多个实验
+
+experiments:
+  # 实验1: 不同缺失率对比（MBOV-High）
+  - name: "mbov_high_10"
+    data_config:
+      missing_type: "MBOV-High"
+      missing_rate: 0.1
+    model_config:
+      type: "VAE"
+      latent_dim: 16
+    
+  - name: "mbov_high_20"
+    data_config:
+      missing_type: "MBOV-High"
+      missing_rate: 0.2
+    model_config:
+      type: "VAE"
+      latent_dim: 16
+    
+  - name: "mbov_high_30"
+    data_config:
+      missing_type: "MBOV-High"
+      missing_rate: 0.3
+    model_config:
+      type: "VAE"
+      latent_dim: 16
+  
+  # 实验2: 不同缺失类型对比（20%缺失率）
+  - name: "mbov_low_20"
+    data_config:
+      missing_type: "MBOV-Low"
+      missing_rate: 0.2
+    model_config:
+      type: "VAE"
+      latent_dim: 16
+  
+  - name: "mbrv_20"
+    data_config:
+      missing_type: "MBRV"
+      missing_rate: 0.2
+    model_config:
+      type: "VAE"
+      latent_dim: 16
+  
+  - name: "mcar_20"
+    data_config:
+      missing_type: "MCAR"
+      missing_rate: 0.2
+    model_config:
+      type: "VAE"
+      latent_dim: 16
+  
+  # 实验3: 不同模型对比（MBOV-High 20%）
+  - name: "vae_mbov_high_20"
+    data_config:
+      missing_type: "MBOV-High"
+      missing_rate: 0.2
+    model_config:
+      type: "VAE"
+      latent_dim: 16
+  
+  - name: "twin_ae_mbov_high_20"
+    data_config:
+      missing_type: "MBOV-High"
+      missing_rate: 0.2
+    model_config:
+      type: "TwinAE"
+      latent_dim: 16
+  
+  # 实验4: 不同潜在空间维度对比
+  - name: "vae_latent_8"
+    data_config:
+      missing_type: "MBOV-High"
+      missing_rate: 0.2
+    model_config:
+      type: "VAE"
+      latent_dim: 8
+  
+  - name: "vae_latent_16"
+    data_config:
+      missing_type: "MBOV-High"
+      missing_rate: 0.2
+    model_config:
+      type: "VAE"
+      latent_dim: 16
+  
+  - name: "vae_latent_32"
+    data_config:
+      missing_type: "MBOV-High"
+      missing_rate: 0.2
+    model_config:
+      type: "VAE"
+      latent_dim: 32
+
+# 默认配置（所有实验共享）
+defaults:
+  data_config:
+    data_dir: "data/raw/PRSA_Data_20130301-20170228"
+    output_dir: "data/processed"
+    train_ratio: 0.7
+    val_ratio: 0.15
+    test_ratio: 0.15
+    seed: 42
+  
+  model_config:
+    hidden_dims: [128, 64, 32]
+    batch_size: 64
+    epochs: 100
+    learning_rate: 0.001
+    early_stopping_patience: 20
+    device: "cuda"
+    seed: 42
+
+# 运行选项
+run_options:
+  # 并行运行实验数量
+  parallel_jobs: 1
+  
+  # 是否在出错时继续
+  continue_on_error: true
+  
+  # 是否覆盖已有结果
+  overwrite_existing: false
+  
+  # 结果保存目录
+  results_dir: "results"
+  
+  # 是否生成对比报告
+  generate_comparison: true
+  comparison_metrics:
+    - rmse
+    - mae
+    - r2
+
