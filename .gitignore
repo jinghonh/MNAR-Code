@@ -1,6 +1,8 @@
 # IDE configuration
 .idea/
 .vscode/
+.DS_Store
+Thumbs.db
 
 # Python cache and artifacts
 __pycache__/
