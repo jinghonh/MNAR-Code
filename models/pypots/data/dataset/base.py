@@ -66,6 +66,10 @@ class BaseDataset(Dataset):
     file_type :
         The type of the given file if train_set and val_set are path strings.
 
+    cache_data :
+        Whether to cache in-memory dataset samples (non-file inputs) at initialization to speed up __getitem__().
+        Disable it if memory is tight or many DataLoader workers are used.
+
     """
 
     def __init__(
@@ -75,6 +79,7 @@ class BaseDataset(Dataset):
             return_X_pred: bool,
             return_y: bool,
             file_type: str = "hdf5",
+            cache_data: bool = True,
     ):
         super().__init__()
         # types and shapes had been checked after X and y input into the model
@@ -101,6 +106,9 @@ class BaseDataset(Dataset):
         self.n_features: int = 0  # num of the features in each sample
         self.n_pred_steps: int = 0  # num of the time steps in each forecasting sample
         self.n_pred_features: int = 0  # num of the features in each forecasting sample
+        self.cache_data = cache_data
+        self._index_tensor: Optional[torch.Tensor] = None
+        self._cached_array_samples: Optional[list] = None
 
         # check the data type and set up the fetch_data function
         if isinstance(self.data, str):  # data from file
@@ -174,6 +182,11 @@ class BaseDataset(Dataset):
             self.n_pred_steps,
             self.n_pred_features,
         ) = self._get_data_sizes()
+        self._index_tensor = torch.arange(self.n_samples, dtype=torch.long)
+
+        # 对于内存中的数据，预先构建样本缓存，避免每次 __getitem__ 都进行重复的张量切片与列表拼装
+        if self.cache_data and not isinstance(self.data, str):
+            self._cached_array_samples = self._build_array_cache()
 
     def _get_data_sizes(self) -> Tuple[int, ...]:
         """Detect the data sample sizes in the dataset and return the numbers.
@@ -226,6 +239,32 @@ class BaseDataset(Dataset):
 
     def __len__(self) -> int:
         return self.n_samples
+
+    def _build_array_cache(self) -> list:
+        """Pre-build cached samples for in-memory data to reduce __getitem__ overhead."""
+
+        cached_samples = []
+        idx_tensor = self._index_tensor
+        X, missing_mask = self.X, self.missing_mask
+        X_ori, indicating_mask = self.X_ori, self.indicating_mask
+        X_pred, X_pred_missing_mask = self.X_pred, self.X_pred_missing_mask
+        y = self.y
+
+        for idx in range(self.n_samples):
+            sample = [idx_tensor[idx], X[idx], missing_mask[idx]]
+
+            if self.return_X_ori:
+                sample.extend([X_ori[idx], indicating_mask[idx]])
+
+            if self.return_X_pred:
+                sample.extend([X_pred[idx], X_pred_missing_mask[idx]])
+
+            if self.return_y:
+                sample.append(y[idx])
+
+            cached_samples.append(tuple(sample))
+
+        return cached_samples
 
     @staticmethod
     def _check_array_input(
@@ -322,10 +361,14 @@ class BaseDataset(Dataset):
             The collated data sample, a list including all necessary sample info.
         """
 
+        if self._cached_array_samples is not None:
+            return self._cached_array_samples[idx]
+
+        index_tensor = self._index_tensor[idx]
         X = self.X[idx]
 
         missing_mask = self.missing_mask[idx]
-        sample = [torch.tensor(idx), X, missing_mask]
+        sample = [index_tensor, X, missing_mask]
 
         if self.return_X_ori:
             X_ori = self.X_ori[idx]
@@ -338,7 +381,7 @@ class BaseDataset(Dataset):
             sample.extend([X_pred, X_pred_missing_mask])
 
         if self.return_y:
-            sample.append(self.y[idx].to(torch.long))
+            sample.append(self.y[idx])
 
         return sample
 
@@ -403,10 +446,11 @@ class BaseDataset(Dataset):
         if self.file_handle is None:
             self.file_handle = self._open_file_handle()
 
+        index_tensor = self._index_tensor[idx]
         X = torch.from_numpy(self.file_handle["X"][idx]).to(torch.float32)
         X, missing_mask = fill_and_get_mask_torch(X)
         sample = [
-            torch.tensor(idx),
+            index_tensor,
             X,
             missing_mask,
         ]

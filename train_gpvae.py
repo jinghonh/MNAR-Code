@@ -265,6 +265,10 @@ print("开始在测试集上进行评估...")
 imputation_result = gpvae.impute(test_set_pypots)
 
 # 结果是numpy数组，我们需要将其转换回DataFrame以便分析
+# 兼容模型返回的维度：(n_samples, n_sampling_times, n_steps, n_features) 或 (n_samples, n_steps, n_features)
+if imputation_result.ndim == 4:
+    # 取第一个采样
+    imputation_result = imputation_result[:, 0, ...]
 n_windows, n_steps_out, _ = imputation_result.shape
 imputation_df = pd.DataFrame(
     imputation_result.reshape(n_windows * n_steps_out, -1),
