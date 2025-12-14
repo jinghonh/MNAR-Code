@@ -44,16 +44,16 @@ MISSING_RATE = 0.2  # 对应文件夹中的 _10
 
 # 模型与训练配置
 DEVICE = "cuda:0"
-EPOCHS = 10  # 训练轮数
-PATIENCE = 8  # 早停耐心轮数
-BATCH_SIZE = 128
+EPOCHS = 300  # 训练轮数
+PATIENCE = 30  # 早停耐心轮数
+BATCH_SIZE = 1024
 # NUM_WORKERS = min(4, os.cpu_count() or 1)
 NUM_WORKERS = 0
 PIN_MEMORY = "cuda" in DEVICE
 # 时间窗口配置（启用滑动时间步）
 WINDOW_SIZE = 24  # 每个样本包含的时间步长，例如24小时
 # 步长设为WINDOW_SIZE表示无重叠，设为1可最大化覆盖但会显著增加样本量
-WINDOW_STRIDE = WINDOW_SIZE
+WINDOW_STRIDE = WINDOW_SIZE // 4
 
 # 结果保存路径
 RESULT_SAVE_DIR = Path(f"results/gpvae/{DATASET_NAME}/{MISSING_TYPE}_{int(MISSING_RATE * 100)}")
