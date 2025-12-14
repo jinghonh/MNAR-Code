@@ -81,7 +81,7 @@ def make_nn(input_size, output_size, hidden_sizes):
             layers.append(nn.Linear(in_features=hidden_sizes[i - 1], out_features=hidden_sizes[i]))
         layers.append(nn.ReLU())
     layers.append(nn.Linear(in_features=hidden_sizes[-1], out_features=output_size))
-    layers.append(nn.ReLU())  # 陈国鹏 nn.tanh
+    # layers.append(nn.ReLU())  # 陈国鹏 nn.tanh
     return nn.Sequential(*layers)
 
 

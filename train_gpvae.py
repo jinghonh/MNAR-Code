@@ -50,6 +50,10 @@ BATCH_SIZE = 128
 # NUM_WORKERS = min(4, os.cpu_count() or 1)
 NUM_WORKERS = 0
 PIN_MEMORY = "cuda" in DEVICE
+# 时间窗口配置（启用滑动时间步）
+WINDOW_SIZE = 24  # 每个样本包含的时间步长，例如24小时
+# 步长设为WINDOW_SIZE表示无重叠，设为1可最大化覆盖但会显著增加样本量
+WINDOW_STRIDE = WINDOW_SIZE
 
 # 结果保存路径
 RESULT_SAVE_DIR = Path(f"results/gpvae/{DATASET_NAME}/{MISSING_TYPE}_{int(MISSING_RATE * 100)}")
@@ -171,26 +175,69 @@ else:
 
 feature_columns = train_mnar.columns.tolist()
 
+
+def build_sliding_windows(
+        mnar_df: pd.DataFrame,
+        comp_df: pd.DataFrame,
+        feature_cols,
+        window_size: int,
+        stride: int,
+        mask_df: Optional[pd.DataFrame] = None
+):
+    """按站点分组构造滑动窗口，避免跨站点拼接。"""
+    X_list, X_ori_list, mask_list = [], [], []
+    for site, mnar_site in mnar_df.groupby(level="source"):
+        # 按时间排序，保持窗口顺序
+        mnar_site = mnar_site.sort_index(level="datetime")
+        comp_site = comp_df.loc[mnar_site.index].sort_index(level="datetime")
+        mask_site = None
+        if mask_df is not None:
+            mask_site = mask_df.loc[mnar_site.index].sort_index(level="datetime")
+
+        values_mnar = mnar_site[feature_cols].values
+        values_comp = comp_site[feature_cols].values
+        values_mask = mask_site[feature_cols].values if mask_site is not None else None
+
+        total = len(mnar_site)
+        for start in range(0, total - window_size + 1, stride):
+            end = start + window_size
+            X_list.append(values_mnar[start:end])
+            X_ori_list.append(values_comp[start:end])
+            if values_mask is not None:
+                mask_list.append(values_mask[start:end])
+
+    if not X_list:
+        raise ValueError(f"窗口长度 {window_size} 过大，未生成样本，请调小窗口或检查数据长度。")
+
+    X_arr = np.stack(X_list, axis=0)
+    X_ori_arr = np.stack(X_ori_list, axis=0)
+    mask_arr = np.stack(mask_list, axis=0) if mask_list else None
+    return X_arr, X_ori_arr, mask_arr
+
+
 # 将数据转换为pypots所需的格式：一个包含numpy数组的字典
 # pypots要求输入为 (n_samples, n_steps, n_features) 的三维数组
-# 由于我们的数据是时间戳索引的，每个样本可以看作 n_steps=1
-train_set_pypots = {
-    "X": train_mnar.values[:, np.newaxis, :],
-    "X_ori": train_comp[feature_columns].values[:, np.newaxis, :]
-}
-val_set_pypots = {
-    "X": val_mnar.values[:, np.newaxis, :],
-    "X_ori": val_comp[feature_columns].values[:, np.newaxis, :]
-}
-test_set_pypots = {"X": test_mnar.values[:, np.newaxis, :]}
+train_X, train_X_ori, _ = build_sliding_windows(
+    train_mnar, train_comp, feature_columns, WINDOW_SIZE, WINDOW_STRIDE
+)
+val_X, val_X_ori, _ = build_sliding_windows(
+    val_mnar, val_comp, feature_columns, WINDOW_SIZE, WINDOW_STRIDE
+)
+test_X, test_X_ori, test_eval_mask = build_sliding_windows(
+    test_mnar, test_comp, feature_columns, WINDOW_SIZE, WINDOW_STRIDE, mask_df=missing_mask
+)
 
-print("数据已转换为pypots格式。")
+train_set_pypots = {"X": train_X, "X_ori": train_X_ori}
+val_set_pypots = {"X": val_X, "X_ori": val_X_ori}
+test_set_pypots = {"X": test_X}
+
+print(f"数据已转换为pypots格式（窗口={WINDOW_SIZE}, 步长={WINDOW_STRIDE}）。")
 print("-" * 80)
 
 # 3. --- 模型初始化 ---
 print("开始初始化GP-VAE模型...")
 gpvae = GPVAE(
-    n_steps=train_set_pypots["X"].shape[1],
+    n_steps=WINDOW_SIZE,
     n_features=n_features,
     latent_size=n_features * 3,  # 潜变量维度，可以调整
     encoder_sizes=(64, 128),  # 编码器网络结构
@@ -218,20 +265,23 @@ print("开始在测试集上进行评估...")
 imputation_result = gpvae.impute(test_set_pypots)
 
 # 结果是numpy数组，我们需要将其转换回DataFrame以便分析
-# 使用.squeeze()将(n_samples, 1, n_features)的三维数组压缩为(n_samples, n_features)的二维数组
+n_windows, n_steps_out, _ = imputation_result.shape
 imputation_df = pd.DataFrame(
-    imputation_result.squeeze(), index=test_comp.index, columns=feature_columns
+    imputation_result.reshape(n_windows * n_steps_out, -1),
+    index=pd.MultiIndex.from_product(
+        [range(n_windows), range(n_steps_out)], names=["window", "step"]
+    ),
+    columns=feature_columns,
 )
 
-# 获取真实值和掩码的numpy数组
-ground_truth = test_comp[feature_columns].values
-eval_mask = missing_mask.loc[test_indices].values
+# 获取真实值和掩码的numpy数组（与滑动窗口对齐）
+ground_truth = test_X_ori
+eval_mask = test_eval_mask
 
-# 计算评估指标
-# 注意：calc_mae等函数要求输入是numpy数组
-mae = calc_mae(imputation_result.squeeze(), ground_truth, eval_mask)
-mse = calc_mse(imputation_result.squeeze(), ground_truth, eval_mask)
-mre = calc_mre(imputation_result.squeeze(), ground_truth, eval_mask)
+# 计算评估指标（mask==1的位置会被纳入评估）
+mae = calc_mae(imputation_result, ground_truth, eval_mask)
+mse = calc_mse(imputation_result, ground_truth, eval_mask)
+mre = calc_mre(imputation_result, ground_truth, eval_mask)
 
 print(f"评估完成:")
 print(f"  MAE: {mae:.4f}")
@@ -253,7 +303,12 @@ print(f"  ✓ 插补数据已保存到: {imputation_save_path}")
 
 # 2.1 保存真实的填充值（全部为 complete 数据）
 true_imputation_save_path = RESULT_SAVE_DIR / "imputation_true.csv"
-test_comp[feature_columns].to_csv(true_imputation_save_path)
+true_imputation_df = pd.DataFrame(
+    ground_truth.reshape(n_windows * n_steps_out, -1),
+    index=imputation_df.index,
+    columns=feature_columns,
+)
+true_imputation_df.to_csv(true_imputation_save_path)
 print(f"  ✓ 真实值 imputation 文件已保存到: {true_imputation_save_path}")
 
 # 3. 保存评估指标
