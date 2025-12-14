@@ -13,15 +13,15 @@ from .layers import HiPPO_LegT, SpectralConv1d
 
 class BackboneFiLM(nn.Module):
     def __init__(
-        self,
-        n_steps: int,
-        in_channels: int,
-        n_pred_steps: int,
-        window_size: list,
-        multiscale: list,
-        modes1: int,
-        ratio: float,
-        mode_type: int,
+            self,
+            n_steps: int,
+            in_channels: int,
+            n_pred_steps: int,
+            window_size: list,
+            multiscale: list,
+            modes1: int,
+            ratio: float,
+            mode_type: int,
     ):
         super().__init__()
 
@@ -67,7 +67,7 @@ class BackboneFiLM(nn.Module):
                 x_dec_c = out1.transpose(2, 3)[:, :, self.n_pred_steps - 1 - jump_dist, :]
             else:
                 x_dec_c = out1.transpose(2, 3)[:, :, -1, :]
-            x_dec = x_dec_c @ legt.eval_matrix[-self.n_pred_steps :, :].T
+            x_dec = x_dec_c @ legt.eval_matrix[-self.n_pred_steps:, :].T
             x_decs.append(x_dec)
 
         x_dec = torch.stack(x_decs, dim=-1)

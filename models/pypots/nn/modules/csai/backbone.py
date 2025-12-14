@@ -89,12 +89,12 @@ class BackboneCSAI(nn.Module):
     """
 
     def __init__(
-        self,
-        n_steps,
-        n_features,
-        rnn_hidden_size,
-        step_channels,
-        training_loss: Criterion = MAE(),
+            self,
+            n_steps,
+            n_features,
+            rnn_hidden_size,
+            step_channels,
+            training_loss: Criterion = MAE(),
     ):
         super().__init__()
 
@@ -196,12 +196,12 @@ class BackboneCSAI(nn.Module):
 
 class BackboneBCSAI(nn.Module):
     def __init__(
-        self,
-        n_steps,
-        n_features,
-        rnn_hidden_size,
-        step_channels,
-        training_loss: Criterion = MAE(),
+            self,
+            n_steps,
+            n_features,
+            rnn_hidden_size,
+            step_channels,
+            training_loss: Criterion = MAE(),
     ):
         super().__init__()
 
@@ -209,7 +209,6 @@ class BackboneBCSAI(nn.Module):
         self.model_b = BackboneCSAI(n_steps, n_features, rnn_hidden_size, step_channels, training_loss)
 
     def forward(self, xdata):
-
         # Fetching forward data from xdata
         x = xdata["forward"]["X"]
         m = xdata["forward"]["missing_mask"]

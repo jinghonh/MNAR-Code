@@ -14,9 +14,9 @@ from ..utils.logging import logger
 
 
 def sliding_window(
-    time_series: Union[np.ndarray, torch.Tensor],
-    window_len: int,
-    sliding_len: int = None,
+        time_series: Union[np.ndarray, torch.Tensor],
+        window_len: int,
+        sliding_len: int = None,
 ) -> Union[np.ndarray, torch.Tensor]:
     """Generate time series samples with sliding window method, truncating windows from time-series data
     with a given sequence length.
@@ -59,7 +59,7 @@ def sliding_window(
 
     sample_collector = []
     for idx in start_indices:
-        sample_collector.append(time_series[idx : idx + window_len])
+        sample_collector.append(time_series[idx: idx + window_len])
 
     if isinstance(time_series, torch.Tensor):
         samples = torch.cat(sample_collector, dim=0)

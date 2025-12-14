@@ -17,21 +17,21 @@ from ..transformer.embedding import DataEmbedding
 
 class BackboneGPT4TS(nn.Module):
     def __init__(
-        self,
-        task_name,
-        n_steps,
-        n_features,
-        n_pred_steps,
-        n_pred_features,
-        n_layers,
-        patch_size,
-        patch_stride,
-        train_gpt_mlp,
-        d_ffn,
-        dropout,
-        embed,
-        freq,
-        n_classes: int = None,
+            self,
+            task_name,
+            n_steps,
+            n_features,
+            n_pred_steps,
+            n_pred_features,
+            n_layers,
+            patch_size,
+            patch_stride,
+            train_gpt_mlp,
+            d_ffn,
+            dropout,
+            embed,
+            freq,
+            n_classes: int = None,
     ):
         super().__init__()
         self.task_name = task_name
@@ -92,10 +92,10 @@ class BackboneGPT4TS(nn.Module):
             raise ValueError("Invalid task name.")
 
     def imputation(
-        self,
-        x_enc: torch.Tensor,
-        x_mark_enc: torch.Tensor,
-        mask: torch.Tensor,
+            self,
+            x_enc: torch.Tensor,
+            x_mark_enc: torch.Tensor,
+            mask: torch.Tensor,
     ):
         # Normalization from Non-stationary Transformer
         means = torch.sum(x_enc, dim=1) / torch.sum(mask == 1, dim=1)
@@ -119,9 +119,9 @@ class BackboneGPT4TS(nn.Module):
         return dec_out
 
     def forecast(
-        self,
-        x_enc: torch.Tensor,
-        x_mark_enc: torch.Tensor,
+            self,
+            x_enc: torch.Tensor,
+            x_mark_enc: torch.Tensor,
     ):
         # Normalization from Non-stationary Transformer
         means = x_enc.mean(1, keepdim=True).detach()
@@ -156,8 +156,8 @@ class BackboneGPT4TS(nn.Module):
         return dec_out
 
     def anomaly_detection(
-        self,
-        x_enc: torch.Tensor,
+            self,
+            x_enc: torch.Tensor,
     ):
         # Normalization from Non-stationary Transformer
         seg_num = 25
@@ -192,8 +192,8 @@ class BackboneGPT4TS(nn.Module):
         return dec_out
 
     def classification(
-        self,
-        x_enc: torch.Tensor,
+            self,
+            x_enc: torch.Tensor,
     ):
         B, L, M = x_enc.shape
         input_x = rearrange(x_enc, "b l m -> b m l")
@@ -213,14 +213,14 @@ class BackboneGPT4TS(nn.Module):
         return outputs
 
     def forward(
-        self,
-        x_enc: torch.Tensor,
-        x_mark_enc: torch.Tensor = None,
-        mask: torch.Tensor = None,
+            self,
+            x_enc: torch.Tensor,
+            x_mark_enc: torch.Tensor = None,
+            mask: torch.Tensor = None,
     ):
         if self.task_name == "long_term_forecast" or self.task_name == "short_term_forecast":
             dec_out = self.forecast(x_enc, x_mark_enc)
-            return dec_out[:, -self.n_pred_steps :, :]  # [B, L, D]
+            return dec_out[:, -self.n_pred_steps:, :]  # [B, L, D]
         if self.task_name == "imputation":
             dec_out = self.imputation(x_enc, x_mark_enc, mask)
             return dec_out  # [B, L, D]

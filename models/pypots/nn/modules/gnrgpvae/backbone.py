@@ -65,24 +65,24 @@ class BackboneGNRGPVAE(nn.Module):
     """
 
     def __init__(
-        self,
-        n_features,
-        n_steps,
-        latent_dim,
-        encoder_sizes=(64, 64),
-        decoder_sizes=(64, 64),
-        discriminator_hidden_sizes=(128, 64),
-        discriminator_conv_kernel_size=7,
-        beta=1,
-        alpha=1.0,
-        gamma=1.0,
-        M=1,
-        K=1,
-        kernel="cauchy",
-        sigma=1.0,
-        length_scale=7.0,
-        kernel_scales=1,
-        window_size=24,
+            self,
+            n_features,
+            n_steps,
+            latent_dim,
+            encoder_sizes=(64, 64),
+            decoder_sizes=(64, 64),
+            discriminator_hidden_sizes=(128, 64),
+            discriminator_conv_kernel_size=7,
+            beta=1,
+            alpha=1.0,
+            gamma=1.0,
+            M=1,
+            K=1,
+            kernel="cauchy",
+            sigma=1.0,
+            length_scale=7.0,
+            kernel_scales=1,
+            window_size=24,
     ):
         super().__init__()
         self.kernel = kernel
@@ -128,13 +128,13 @@ class BackboneGNRGPVAE(nn.Module):
         kernel_matrices = []
         for i in range(self.kernel_scales):
             if self.kernel == "rbf":
-                kernel_matrices.append(rbf_kernel(self.time_length, self.length_scale / 2**i))
+                kernel_matrices.append(rbf_kernel(self.time_length, self.length_scale / 2 ** i))
             elif self.kernel == "diffusion":
-                kernel_matrices.append(diffusion_kernel(self.time_length, self.length_scale / 2**i))
+                kernel_matrices.append(diffusion_kernel(self.time_length, self.length_scale / 2 ** i))
             elif self.kernel == "matern":
-                kernel_matrices.append(matern_kernel(self.time_length, self.length_scale / 2**i))
+                kernel_matrices.append(matern_kernel(self.time_length, self.length_scale / 2 ** i))
             elif self.kernel == "cauchy":
-                kernel_matrices.append(cauchy_kernel(self.time_length, self.sigma, self.length_scale / 2**i))
+                kernel_matrices.append(cauchy_kernel(self.time_length, self.sigma, self.length_scale / 2 ** i))
 
         # Combine kernel matrices for each latent dimension
         tiled_matrices = []
@@ -183,16 +183,20 @@ class BackboneGNRGPVAE(nn.Module):
 
         # Adversarial training part
         d_fake_probs = self.discriminator(reconstruction.detach(), missing_mask_repeated, mask_prediction.detach())
-        d_real_probs = self.discriminator(X_ori.repeat(self.K * self.M, 1, 1), missing_mask_repeated, mask_prediction.detach())
+        d_real_probs = self.discriminator(X_ori.repeat(self.K * self.M, 1, 1), missing_mask_repeated,
+                                          mask_prediction.detach())
 
         # 1. Discriminator loss
-        loss_d_real = torch.nn.functional.binary_cross_entropy(d_real_probs, torch.ones_like(d_real_probs), reduction='none')
-        loss_d_fake = torch.nn.functional.binary_cross_entropy(d_fake_probs, torch.zeros_like(d_fake_probs), reduction='none')
+        loss_d_real = torch.nn.functional.binary_cross_entropy(d_real_probs, torch.ones_like(d_real_probs),
+                                                               reduction='none')
+        loss_d_fake = torch.nn.functional.binary_cross_entropy(d_fake_probs, torch.zeros_like(d_fake_probs),
+                                                               reduction='none')
         loss_d = ((loss_d_real + loss_d_fake) * (1 - missing_mask_repeated.float())).mean()
 
         # 2. Generator's adversarial loss
         d_fake_probs_for_g = self.discriminator(reconstruction, missing_mask_repeated, mask_prediction)
-        loss_g_adv = torch.nn.functional.binary_cross_entropy(d_fake_probs_for_g, torch.ones_like(d_fake_probs_for_g), reduction='none')
+        loss_g_adv = torch.nn.functional.binary_cross_entropy(d_fake_probs_for_g, torch.ones_like(d_fake_probs_for_g),
+                                                              reduction='none')
         loss_g_adv = (loss_g_adv * (1 - missing_mask_repeated.float())).mean()
 
         # VAE and Mask decoder part
@@ -201,7 +205,8 @@ class BackboneGNRGPVAE(nn.Module):
         nll = torch.where(missing_mask_repeated, nll, torch.zeros_like(nll))
         nll = nll.mean()
 
-        mask_recon_loss = torch.nn.functional.binary_cross_entropy(mask_prediction, missing_mask_repeated.float(), reduction="none")
+        mask_recon_loss = torch.nn.functional.binary_cross_entropy(mask_prediction, missing_mask_repeated.float(),
+                                                                   reduction="none")
         mask_recon_loss = mask_recon_loss.mean()
 
         if self.K > 1:

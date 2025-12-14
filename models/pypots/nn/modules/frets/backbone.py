@@ -13,13 +13,13 @@ import torch.nn.functional as F
 
 class BackboneFreTS(nn.Module):
     def __init__(
-        self,
-        n_steps: int,
-        n_features: int,
-        embed_size: int,
-        n_pred_steps: int,
-        hidden_size: int,
-        channel_independence: bool = False,
+            self,
+            n_steps: int,
+            n_features: int,
+            embed_size: int,
+            n_pred_steps: int,
+            hidden_size: int,
+            channel_independence: bool = False,
     ):
         super().__init__()
 

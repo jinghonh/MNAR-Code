@@ -45,9 +45,9 @@ class PeepholeLSTMCell(nn.LSTMCell):
         self.reset_parameters()
 
     def forward(
-        self,
-        X: torch.Tensor,
-        hx: Optional[torch.Tensor] = None,
+            self,
+            X: torch.Tensor,
+            hx: Optional[torch.Tensor] = None,
     ) -> Tuple[torch.Tensor, torch.Tensor]:
         if hx is None:
             zeros = torch.zeros(X.size(0), self.hidden_size, dtype=X.dtype, device=X.device)
@@ -60,22 +60,22 @@ class PeepholeLSTMCell(nn.LSTMCell):
         wc = F.linear(c, self.weight_ch, self.bias_ch)
 
         wxhc = (
-            wx
-            + wh
-            + torch.cat(
-                (
-                    wc[:, : 2 * self.hidden_size],
-                    Variable(self.wc_blank).expand_as(h),
-                    wc[:, 2 * self.hidden_size :],
-                ),
-                dim=1,
-            )
+                wx
+                + wh
+                + torch.cat(
+            (
+                wc[:, : 2 * self.hidden_size],
+                Variable(self.wc_blank).expand_as(h),
+                wc[:, 2 * self.hidden_size:],
+            ),
+            dim=1,
+        )
         )
 
         i = torch.sigmoid(wxhc[:, : self.hidden_size])
-        f = torch.sigmoid(wxhc[:, self.hidden_size : 2 * self.hidden_size])
-        g = torch.tanh(wxhc[:, 2 * self.hidden_size : 3 * self.hidden_size])
-        o = torch.sigmoid(wxhc[:, 3 * self.hidden_size :])
+        f = torch.sigmoid(wxhc[:, self.hidden_size: 2 * self.hidden_size])
+        g = torch.tanh(wxhc[:, 2 * self.hidden_size: 3 * self.hidden_size])
+        o = torch.sigmoid(wxhc[:, 3 * self.hidden_size:])
 
         c = f * c + i * g
         h = o * torch.tanh(c)
@@ -90,10 +90,10 @@ class GMMLayer(nn.Module):
         self.phi_c_unscaled = Parameter(torch.Tensor(n_clusters))
 
     def set_values(
-        self,
-        mu: torch.Tensor,
-        var: torch.Tensor,
-        phi: torch.Tensor,
+            self,
+            mu: torch.Tensor,
+            var: torch.Tensor,
+            phi: torch.Tensor,
     ) -> None:
         assert mu.shape == self.mu_c_unscaled.shape
         assert var.shape == self.var_c_unscaled.shape

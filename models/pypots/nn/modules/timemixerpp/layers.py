@@ -90,11 +90,11 @@ class ColAttention(nn.Module):
 
 class MultiScaleSeasonCross(nn.Module):
     def __init__(
-        self,
-        d_model,
-        d_ff,
-        num_kernels,
-        downsampling_window,
+            self,
+            d_model,
+            d_ff,
+            num_kernels,
+            downsampling_window,
     ):
         super().__init__()
         self.cross_conv_season = nn.Sequential(
@@ -126,11 +126,11 @@ class MultiScaleSeasonCross(nn.Module):
 
 class MultiScaleTrendCross(nn.Module):
     def __init__(
-        self,
-        d_model,
-        d_ff,
-        num_kernels,
-        downsampling_window,
+            self,
+            d_model,
+            d_ff,
+            num_kernels,
+            downsampling_window,
     ):
         super().__init__()
 
@@ -168,14 +168,14 @@ class MultiScaleTrendCross(nn.Module):
 
 class MixerBlock(nn.Module):
     def __init__(
-        self,
-        seq_len,
-        pred_len,
-        top_k,
-        d_model,
-        d_ff,
-        num_kernels,
-        downsampling_window,
+            self,
+            seq_len,
+            pred_len,
+            top_k,
+            d_model,
+            d_ff,
+            num_kernels,
+            downsampling_window,
     ):
         super().__init__()
         self.seq_len = seq_len

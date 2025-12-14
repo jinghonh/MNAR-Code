@@ -14,12 +14,12 @@ import torch.nn as nn
 
 class ReprogrammingLayer(nn.Module):
     def __init__(
-        self,
-        d_model: int,
-        n_heads: int,
-        d_k: int = None,
-        d_llm: int = None,
-        attention_dropout: float = 0.1,
+            self,
+            d_model: int,
+            n_heads: int,
+            d_k: int = None,
+            d_llm: int = None,
+            attention_dropout: float = 0.1,
     ):
         super().__init__()
 

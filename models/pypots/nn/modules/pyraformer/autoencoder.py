@@ -17,16 +17,16 @@ from ..transformer.layers import TransformerEncoderLayer
 
 class PyraformerEncoder(nn.Module):
     def __init__(
-        self,
-        n_steps: int,
-        n_layers: int,
-        d_model: int,
-        n_heads: int,
-        d_ffn: int,
-        dropout: float,
-        attn_dropout: float,
-        window_size: list,
-        inner_size: int,
+            self,
+            n_steps: int,
+            n_layers: int,
+            d_model: int,
+            n_heads: int,
+            d_ffn: int,
+            dropout: float,
+            attn_dropout: float,
+            window_size: list,
+            inner_size: int,
     ):
         super().__init__()
 
@@ -38,7 +38,7 @@ class PyraformerEncoder(nn.Module):
         self.layer_stack = nn.ModuleList(
             [
                 TransformerEncoderLayer(
-                    ScaledDotProductAttention(d_k**0.5, attn_dropout),
+                    ScaledDotProductAttention(d_k ** 0.5, attn_dropout),
                     d_model,
                     n_heads,
                     d_k,
@@ -52,11 +52,10 @@ class PyraformerEncoder(nn.Module):
         self.conv_layers = Bottleneck_Construct(d_model, window_size, d_bottleneck)
 
     def forward(
-        self,
-        x: torch.Tensor,
-        src_mask: Optional[torch.Tensor] = None,
+            self,
+            x: torch.Tensor,
+            src_mask: Optional[torch.Tensor] = None,
     ) -> Union[torch.Tensor, Tuple[torch.Tensor, list]]:
-
         mask = self.mask.repeat(len(x), 1, 1).to(x.device)
         x = self.conv_layers(x)
 

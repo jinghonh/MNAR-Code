@@ -50,7 +50,7 @@ class DilatedConvEncoder(nn.Module):
                     channels[i - 1] if i > 0 else in_channels,
                     channels[i],
                     kernel_size=kernel_size,
-                    dilation=2**i,
+                    dilation=2 ** i,
                     final=(i == len(channels) - 1),
                 )
                 for i in range(len(channels))

@@ -12,8 +12,8 @@ import torch
 
 
 def _rdo_numpy(
-    X: np.ndarray,
-    p: float,
+        X: np.ndarray,
+        p: float,
 ) -> np.ndarray:
     assert 0 < p < 1, f"p must be in range (0, 1), but got {p}"
 
@@ -33,8 +33,8 @@ def _rdo_numpy(
 
 
 def _rdo_torch(
-    X: torch.Tensor,
-    p: float,
+        X: torch.Tensor,
+        p: float,
 ) -> torch.Tensor:
     assert 0 < p < 1, f"p must be in range (0, 1), but got {p}"
 
@@ -54,8 +54,8 @@ def _rdo_torch(
 
 
 def rdo(
-    X: Union[np.ndarray, torch.Tensor],
-    p: float,
+        X: Union[np.ndarray, torch.Tensor],
+        p: float,
 ) -> Union[np.ndarray, torch.Tensor]:
     """Create missingness in the data by randomly drop observations.
 

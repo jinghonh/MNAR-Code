@@ -27,14 +27,14 @@ def get_bn(channels):
 
 
 def conv_bn(
-    in_channels,
-    out_channels,
-    kernel_size,
-    stride,
-    padding,
-    groups,
-    dilation=1,
-    bias=False,
+        in_channels,
+        out_channels,
+        kernel_size,
+        stride,
+        padding,
+        groups,
+        dilation=1,
+        bias=False,
 ):
     if padding is None:
         padding = kernel_size // 2
@@ -85,15 +85,15 @@ class LayerNorm(nn.Module):
 
 class ReparamLargeKernelConv(nn.Module):
     def __init__(
-        self,
-        in_channels,
-        out_channels,
-        kernel_size,
-        stride,
-        groups,
-        small_kernel,
-        small_kernel_merged=False,
-        nvars=7,
+            self,
+            in_channels,
+            out_channels,
+            kernel_size,
+            stride,
+            groups,
+            small_kernel,
+            small_kernel_merged=False,
+            nvars=7,
     ):
         super().__init__()
         self.kernel_size = kernel_size
@@ -125,7 +125,7 @@ class ReparamLargeKernelConv(nn.Module):
             )
             if small_kernel is not None:
                 assert (
-                    small_kernel <= kernel_size
+                        small_kernel <= kernel_size
                 ), "The kernel size for re-param cannot be larger than the large kernel!"
                 self.small_conv = conv_bn(
                     in_channels=in_channels,
@@ -193,14 +193,14 @@ class ReparamLargeKernelConv(nn.Module):
 
 class Block(nn.Module):
     def __init__(
-        self,
-        large_size,
-        small_size,
-        dmodel,
-        dff,
-        nvars,
-        small_kernel_merged=False,
-        drop=0.1,
+            self,
+            large_size,
+            small_size,
+            dmodel,
+            dff,
+            nvars,
+            small_kernel_merged=False,
+            drop=0.1,
     ):
         super().__init__()
         self.dw = ReparamLargeKernelConv(
@@ -293,15 +293,15 @@ class Block(nn.Module):
 
 class Stage(nn.Module):
     def __init__(
-        self,
-        ffn_ratio,
-        num_blocks,
-        large_size,
-        small_size,
-        dmodel,
-        nvars,
-        small_kernel_merged=False,
-        drop=0.1,
+            self,
+            ffn_ratio,
+            num_blocks,
+            large_size,
+            small_size,
+            dmodel,
+            nvars,
+            small_kernel_merged=False,
+            drop=0.1,
     ):
         super().__init__()
         d_ffn = dmodel * ffn_ratio

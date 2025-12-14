@@ -33,7 +33,7 @@ _DATABASE = {
     #
     # https://github.com/WenjieDu/TSDB/tree/main/dataset_profiles/beijing_multisite_air_quality
     "beijing_multisite_air_quality": "https://archive.ics.uci.edu/ml/machine-learning-databases/00501/"
-    "PRSA2017_Data_20130301-20170228.zip",
+                                     "PRSA2017_Data_20130301-20170228.zip",
     # https://github.com/WenjieDu/TSDB/tree/main/dataset_profiles/italy_air_quality
     "italy_air_quality": "https://archive.ics.uci.edu/static/public/360/air+quality.zip",
     #
@@ -49,12 +49,11 @@ _DATABASE = {
     ],
     # https://pems.dot.ca.gov, https://github.com/laiguokun/multivariate-time-series-data
     "pems_traffic": "https://raw.githubusercontent.com/laiguokun/multivariate-time-series-data/master/"
-    "traffic/traffic.txt.gz",
+                    "traffic/traffic.txt.gz",
     # https://www.nrel.gov/grid/solar-power-data.html, https://github.com/laiguokun/multivariate-time-series-data
     "solar_alabama": "https://raw.githubusercontent.com/laiguokun/multivariate-time-series-data/master/"
-    "solar-energy/solar_AL.txt.gz",
+                     "solar-energy/solar_AL.txt.gz",
 }
-
 
 # https://github.com/WenjieDu/TSDB/tree/main/dataset_profiles/ucr_uea_datasets
 # 128 UCR + 33 UEA + 2 old removed (NonInvasiveFatalECGThorax1 and 2) = 163
@@ -228,7 +227,7 @@ UCR_UEA_DATASETS = {}
 for i in _ucr_uea_datasets:
     UCR_UEA_DATASETS[
         "ucr_uea_" + i
-    ] = f"https://www.timeseriesclassification.com/aeon-toolkit/{i}.zip"
+        ] = f"https://www.timeseriesclassification.com/aeon-toolkit/{i}.zip"
 
 DATABASE = {**_DATABASE, **UCR_UEA_DATASETS}
 AVAILABLE_DATASETS = list(DATABASE.keys())

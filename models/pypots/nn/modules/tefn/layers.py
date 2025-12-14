@@ -13,7 +13,7 @@ class EvidenceMachineKernel(nn.Module):
     def __init__(self, C, F):
         super().__init__()
         self.C = C
-        self.F = 2**F
+        self.F = 2 ** F
         self.C_weight = nn.Parameter(torch.randn(self.C, self.F))
         self.C_bias = nn.Parameter(torch.randn(self.C, self.F))
 

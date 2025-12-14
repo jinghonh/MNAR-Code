@@ -56,12 +56,12 @@ class BaseImputer(BaseModel):
     """
 
     def __init__(
-        self,
-        device: Optional[Union[str, torch.device, list]] = None,
-        enable_amp: bool = False,
-        saving_path: str = None,
-        model_saving_strategy: Optional[str] = "best",
-        verbose: bool = True,
+            self,
+            device: Optional[Union[str, torch.device, list]] = None,
+            enable_amp: bool = False,
+            saving_path: str = None,
+            model_saving_strategy: Optional[str] = "best",
+            verbose: bool = True,
     ):
         super().__init__(
             device=device,
@@ -73,10 +73,10 @@ class BaseImputer(BaseModel):
 
     @abstractmethod
     def fit(
-        self,
-        train_set: Union[dict, str],
-        val_set: Optional[Union[dict, str]] = None,
-        file_type: str = "hdf5",
+            self,
+            train_set: Union[dict, str],
+            val_set: Optional[Union[dict, str]] = None,
+            file_type: str = "hdf5",
     ) -> None:
         """Train the imputer on the given data.
 
@@ -106,10 +106,10 @@ class BaseImputer(BaseModel):
 
     @abstractmethod
     def predict(
-        self,
-        test_set: Union[dict, str],
-        file_type: str = "hdf5",
-        **kwargs,
+            self,
+            test_set: Union[dict, str],
+            file_type: str = "hdf5",
+            **kwargs,
     ) -> dict:
         """Make predictions for the input data with the trained model.
 
@@ -135,10 +135,10 @@ class BaseImputer(BaseModel):
         raise NotImplementedError
 
     def impute(
-        self,
-        test_set: Union[dict, str],
-        file_type: str = "hdf5",
-        **kwargs,
+            self,
+            test_set: Union[dict, str],
+            file_type: str = "hdf5",
+            **kwargs,
     ) -> np.ndarray:
         """Impute missing values in the given data with the trained model.
 
@@ -231,19 +231,19 @@ class BaseNNImputer(BaseNNModel):
     """
 
     def __init__(
-        self,
-        training_loss: Union[Criterion, type],
-        validation_metric: Union[Criterion, type],
-        batch_size: int,
-        epochs: int,
-        patience: Optional[int] = None,
-        num_workers: int = 0,
-        device: Optional[Union[str, torch.device, list]] = None,
-        enable_amp: bool = False,
-        saving_path: str = None,
-        model_saving_strategy: Optional[str] = "best",
-        verbose: bool = True,
-        pin_memory: bool = False,
+            self,
+            training_loss: Union[Criterion, type],
+            validation_metric: Union[Criterion, type],
+            batch_size: int,
+            epochs: int,
+            patience: Optional[int] = None,
+            num_workers: int = 0,
+            device: Optional[Union[str, torch.device, list]] = None,
+            enable_amp: bool = False,
+            saving_path: str = None,
+            model_saving_strategy: Optional[str] = "best",
+            verbose: bool = True,
+            pin_memory: bool = False,
     ):
         super().__init__(
             training_loss=training_loss,
@@ -262,10 +262,10 @@ class BaseNNImputer(BaseNNModel):
 
     @abstractmethod
     def fit(
-        self,
-        train_set: Union[dict, str],
-        val_set: Optional[Union[dict, str]] = None,
-        file_type: str = "hdf5",
+            self,
+            train_set: Union[dict, str],
+            val_set: Optional[Union[dict, str]] = None,
+            file_type: str = "hdf5",
     ) -> None:
         """Train the imputer on the given data.
 
@@ -295,10 +295,10 @@ class BaseNNImputer(BaseNNModel):
 
     @torch.no_grad()
     def predict(
-        self,
-        test_set: Union[dict, str],
-        file_type: str = "hdf5",
-        **kwargs,
+            self,
+            test_set: Union[dict, str],
+            file_type: str = "hdf5",
+            **kwargs,
     ) -> dict:
         """Make predictions for the input data with the trained model.
 
@@ -353,10 +353,10 @@ class BaseNNImputer(BaseNNModel):
         return result_dict
 
     def impute(
-        self,
-        test_set: Union[dict, str],
-        file_type: str = "hdf5",
-        **kwargs,
+            self,
+            test_set: Union[dict, str],
+            file_type: str = "hdf5",
+            **kwargs,
     ) -> np.ndarray:
         """Impute missing values in the given data with the trained model.
 

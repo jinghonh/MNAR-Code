@@ -55,24 +55,24 @@ class GNRGPVAE_Core(ModelCore):
     """
 
     def __init__(
-        self,
-        n_features,
-        n_steps,
-        latent_dim,
-        encoder_sizes=(64, 64),
-        decoder_sizes=(64, 64),
-        beta=1,
-        M=1,
-        K=1,
-        kernel="cauchy",
-        sigma=1.0,
-        length_scale=7.0,
-        kernel_scales=1,
-        window_size=24,
-        alpha=1.0,
-        gamma=1.0,
-        discriminator_hidden_sizes=(128, 64),
-        discriminator_conv_kernel_size=7,
+            self,
+            n_features,
+            n_steps,
+            latent_dim,
+            encoder_sizes=(64, 64),
+            decoder_sizes=(64, 64),
+            beta=1,
+            M=1,
+            K=1,
+            kernel="cauchy",
+            sigma=1.0,
+            length_scale=7.0,
+            kernel_scales=1,
+            window_size=24,
+            alpha=1.0,
+            gamma=1.0,
+            discriminator_hidden_sizes=(128, 64),
+            discriminator_conv_kernel_size=7,
     ):
         super().__init__()
 
@@ -97,10 +97,10 @@ class GNRGPVAE_Core(ModelCore):
         )
 
     def forward(
-        self,
-        inputs: dict,
-        calc_criterion: bool = False,
-        n_sampling_times: int = 1,
+            self,
+            inputs: dict,
+            calc_criterion: bool = False,
+            n_sampling_times: int = 1,
     ) -> dict:
         """forward processing of the model
 
@@ -125,7 +125,7 @@ class GNRGPVAE_Core(ModelCore):
         if calc_criterion:
             X_ori = inputs.get("X_ori")
             assert (
-                X_ori is not None
+                    X_ori is not None
             ), "Training/validation inputs must provide 'X_ori' for adversarial supervision."
             losses = self.backbone(X, X_ori, missing_mask)
             results["loss"] = losses

@@ -12,8 +12,8 @@ import torch
 
 
 def _mnar_x_numpy(
-    X: np.ndarray,
-    offset: float = 0,
+        X: np.ndarray,
+        offset: float = 0,
 ) -> np.ndarray:
     # clone X to ensure values of X out of this function not being affected
     X = np.copy(X)
@@ -40,8 +40,8 @@ def _mnar_x_numpy(
 
 
 def _mnar_x_torch(
-    X: torch.Tensor,
-    offset: float = 0,
+        X: torch.Tensor,
+        offset: float = 0,
 ) -> torch.Tensor:
     # clone X to ensure values of X out of this function not being affected
     X = torch.clone(X)
@@ -65,8 +65,8 @@ def _mnar_x_torch(
 
 
 def mnar_x(
-    X: Optional[Union[np.ndarray, torch.Tensor]],
-    offset: float = 0,
+        X: Optional[Union[np.ndarray, torch.Tensor]],
+        offset: float = 0,
 ) -> Union[np.ndarray, torch.Tensor]:
     """Create not-random missing values related to values themselves (MNAR-x case ot self-masking MNAR case).
     This case follows the setting in Ipsen et al. "not-MIWAE: Deep Generative Modelling with Missing Not at Random Data"

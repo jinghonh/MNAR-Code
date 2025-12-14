@@ -13,10 +13,10 @@ from ..loss import Criterion, MAE
 
 class SaitsLoss(nn.Module):
     def __init__(
-        self,
-        ORT_weight,
-        MIT_weight,
-        loss_calc_func: Criterion = MAE(),
+            self,
+            ORT_weight,
+            MIT_weight,
+            loss_calc_func: Criterion = MAE(),
     ):
         super().__init__()
         self.ORT_weight = ORT_weight

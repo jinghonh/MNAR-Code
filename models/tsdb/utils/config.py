@@ -13,7 +13,8 @@ from .logging import logger
 TSDB_BASE_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 TSDB_CONFIG_FILE = os.path.join(TSDB_BASE_PATH, "config.ini")
 # 获取项目的根目录
-PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..",".."))
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+
 
 def read_configs():
     config_parser = ConfigParser()

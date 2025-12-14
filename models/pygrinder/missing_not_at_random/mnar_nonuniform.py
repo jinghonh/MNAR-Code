@@ -12,10 +12,10 @@ import torch
 
 
 def _adjust_probability_vectorized(
-    obs_count: Union[int, float],
-    avg_count: Union[int, float],
-    base_prob: float,
-    increase_factor: float = 0.5,
+        obs_count: Union[int, float],
+        avg_count: Union[int, float],
+        base_prob: float,
+        increase_factor: float = 0.5,
 ) -> float:
     """Adjusts the base probability based on observed and average counts using a scaling factor.
 
@@ -46,10 +46,10 @@ def _adjust_probability_vectorized(
 
 
 def _mnar_nonuniform_numpy(
-    X: np.ndarray,
-    p: float,
-    pre_replacement_probabilities: Optional[np.ndarray] = None,
-    increase_factor: float = 0.5,
+        X: np.ndarray,
+        p: float,
+        pre_replacement_probabilities: Optional[np.ndarray] = None,
+        increase_factor: float = 0.5,
 ) -> Tuple[np.ndarray, np.ndarray]:
     """Create MNAR missing values based on numerical features using NumPy.
 
@@ -117,10 +117,10 @@ def _mnar_nonuniform_numpy(
 
 
 def _mnar_nonuniform_torch(
-    X: torch.Tensor,
-    p: float,
-    pre_replacement_probabilities: Optional[torch.Tensor] = None,
-    increase_factor: float = 0.5,
+        X: torch.Tensor,
+        p: float,
+        pre_replacement_probabilities: Optional[torch.Tensor] = None,
+        increase_factor: float = 0.5,
 ) -> Tuple[torch.Tensor, torch.Tensor]:
     """Create MNAR missing values based on numerical features using PyTorch.
 
@@ -169,7 +169,7 @@ def _mnar_nonuniform_torch(
                     replacement_probabilities * observations_per_feature
                 )
                 if torch.isclose(
-                    total_replacement, total_replacement_target, rtol=1e-3
+                        total_replacement, total_replacement_target, rtol=1e-3
                 ):
                     break
                 adjustment_factor = total_replacement_target / total_replacement
@@ -190,10 +190,10 @@ def _mnar_nonuniform_torch(
 
 
 def mnar_nonuniform(
-    X: Union[np.ndarray, torch.Tensor],
-    p: float,
-    pre_replacement_probabilities: Optional[Union[np.ndarray, torch.Tensor]] = None,
-    increase_factor: float = 0.5,
+        X: Union[np.ndarray, torch.Tensor],
+        p: float,
+        pre_replacement_probabilities: Optional[Union[np.ndarray, torch.Tensor]] = None,
+        increase_factor: float = 0.5,
 ) -> Tuple[Union[np.ndarray, torch.Tensor], Union[np.ndarray, torch.Tensor]]:
     """Create not-random missing values based on numerical features (MNAR-non-uniform case).
     Missing values are introduced based on the observation counts of features, with adjustable
@@ -228,7 +228,7 @@ def mnar_nonuniform(
 
     if isinstance(X, np.ndarray):
         if pre_replacement_probabilities is not None and isinstance(
-            pre_replacement_probabilities, torch.Tensor
+                pre_replacement_probabilities, torch.Tensor
         ):
             pre_replacement_probabilities = pre_replacement_probabilities.numpy()
         corrupted_X, probs = _mnar_nonuniform_numpy(
@@ -236,7 +236,7 @@ def mnar_nonuniform(
         )
     elif isinstance(X, torch.Tensor):
         if pre_replacement_probabilities is not None and isinstance(
-            pre_replacement_probabilities, np.ndarray
+                pre_replacement_probabilities, np.ndarray
         ):
             pre_replacement_probabilities = torch.from_numpy(
                 pre_replacement_probabilities

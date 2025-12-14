@@ -63,20 +63,20 @@ class BackboneGPVAE(nn.Module):
     """
 
     def __init__(
-        self,
-        input_dim,
-        time_length,
-        latent_dim,
-        encoder_sizes=(64, 64),
-        decoder_sizes=(64, 64),
-        beta=1,
-        M=1,
-        K=1,
-        kernel="cauchy",
-        sigma=1.0,
-        length_scale=7.0,
-        kernel_scales=1,
-        window_size=24,
+            self,
+            input_dim,
+            time_length,
+            latent_dim,
+            encoder_sizes=(64, 64),
+            decoder_sizes=(64, 64),
+            beta=1,
+            M=1,
+            K=1,
+            kernel="cauchy",
+            sigma=1.0,
+            length_scale=7.0,
+            kernel_scales=1,
+            window_size=24,
     ):
         super().__init__()
         self.kernel = kernel
@@ -114,13 +114,13 @@ class BackboneGPVAE(nn.Module):
         kernel_matrices = []
         for i in range(self.kernel_scales):
             if self.kernel == "rbf":
-                kernel_matrices.append(rbf_kernel(self.time_length, self.length_scale / 2**i))
+                kernel_matrices.append(rbf_kernel(self.time_length, self.length_scale / 2 ** i))
             elif self.kernel == "diffusion":
-                kernel_matrices.append(diffusion_kernel(self.time_length, self.length_scale / 2**i))
+                kernel_matrices.append(diffusion_kernel(self.time_length, self.length_scale / 2 ** i))
             elif self.kernel == "matern":
-                kernel_matrices.append(matern_kernel(self.time_length, self.length_scale / 2**i))
+                kernel_matrices.append(matern_kernel(self.time_length, self.length_scale / 2 ** i))
             elif self.kernel == "cauchy":
-                kernel_matrices.append(cauchy_kernel(self.time_length, self.sigma, self.length_scale / 2**i))
+                kernel_matrices.append(cauchy_kernel(self.time_length, self.sigma, self.length_scale / 2 ** i))
 
         # Combine kernel matrices for each latent dimension
         tiled_matrices = []

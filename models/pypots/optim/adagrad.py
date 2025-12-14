@@ -40,13 +40,14 @@ class Adagrad(Optimizer):
     """
 
     def __init__(
-        self,
-        lr: float = 0.01,
-        lr_decay: float = 0,
-        weight_decay: float = 0.01,
-        initial_accumulator_value: float = 0.01,  # it is set as 0 in the torch implementation, but delta shouldn't be 0
-        eps: float = 1e-08,
-        lr_scheduler: Optional[LRScheduler] = None,
+            self,
+            lr: float = 0.01,
+            lr_decay: float = 0,
+            weight_decay: float = 0.01,
+            initial_accumulator_value: float = 0.01,
+            # it is set as 0 in the torch implementation, but delta shouldn't be 0
+            eps: float = 1e-08,
+            lr_scheduler: Optional[LRScheduler] = None,
     ):
         super().__init__(lr, lr_scheduler)
         self.lr_decay = lr_decay

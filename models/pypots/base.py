@@ -76,16 +76,16 @@ class BaseModel(ABC):
     """
 
     def __init__(
-        self,
-        device: Optional[Union[str, torch.device, list]] = None,
-        enable_amp: bool = False,
-        saving_path: str = None,
-        model_saving_strategy: Optional[str] = "best",
-        verbose: bool = True,
+            self,
+            device: Optional[Union[str, torch.device, list]] = None,
+            enable_amp: bool = False,
+            saving_path: str = None,
+            model_saving_strategy: Optional[str] = "best",
+            verbose: bool = True,
     ):
         saving_strategies = [None, "best", "better", "all"]
         assert (
-            model_saving_strategy in saving_strategies
+                model_saving_strategy in saving_strategies
         ), f"saving_strategy must be one of {saving_strategies}, but got f{model_saving_strategy}."
         if saving_path is not None and saving_strategies is None:
             logger.warning("‼️ saving_path is given, but model_saving_strategy is None. No model file will be saved.")
@@ -137,12 +137,12 @@ class BaseModel(ABC):
                     if isinstance(d, str):
                         d = d.lower()
                         assert (
-                            "cuda" in d
+                                "cuda" in d
                         ), "The feature of training on multiple devices currently only support CUDA devices."
                         device_list.append(torch.device(d))
                     elif isinstance(d, torch.device):
                         assert (
-                            "cuda" in d.type
+                                "cuda" in d.type
                         ), "The feature of training on multiple devices currently only support CUDA devices."
                         device_list.append(d)
                     else:
@@ -163,10 +163,10 @@ class BaseModel(ABC):
 
         # check CUDA availability if using CUDA
         if (isinstance(self.device, list) and "cuda" in self.device[0].type) or (
-            isinstance(self.device, torch.device) and "cuda" in self.device.type
+                isinstance(self.device, torch.device) and "cuda" in self.device.type
         ):
             assert (
-                torch.cuda.is_available() and torch.cuda.device_count() > 0
+                    torch.cuda.is_available() and torch.cuda.device_count() > 0
             ), "You are trying to use CUDA for model training, but CUDA is not available in your environment."
 
         if os.getenv("ENABLE_AMP", False):
@@ -267,9 +267,9 @@ class BaseModel(ABC):
                 self.summary_writer.add_scalar(f"{stage}/{item_name}", loss, step)
 
     def _auto_save_model_if_necessary(
-        self,
-        confirm_saving: bool = True,
-        saving_name: str = None,
+            self,
+            confirm_saving: bool = True,
+            saving_name: str = None,
     ) -> None:
         """Automatically save the current model into a file if in need.
 
@@ -315,9 +315,9 @@ class BaseModel(ABC):
         return all_attrs
 
     def save(
-        self,
-        saving_path: str,
-        overwrite: bool = False,
+            self,
+            saving_path: str,
+            overwrite: bool = False,
     ) -> None:
         """Save the model with current parameters to a disk file.
 
@@ -414,10 +414,10 @@ class BaseModel(ABC):
 
     @abstractmethod
     def fit(
-        self,
-        train_set: Union[dict, str],
-        val_set: Optional[Union[dict, str]] = None,
-        file_type: str = "hdf5",
+            self,
+            train_set: Union[dict, str],
+            val_set: Optional[Union[dict, str]] = None,
+            file_type: str = "hdf5",
     ) -> None:
         """Train the classifier on the given data.
 
@@ -449,9 +449,9 @@ class BaseModel(ABC):
 
     @abstractmethod
     def predict(
-        self,
-        test_set: Union[dict, str],
-        file_type: str = "hdf5",
+            self,
+            test_set: Union[dict, str],
+            file_type: str = "hdf5",
     ) -> dict:
         """Make predictions for the input data with the trained model.
 
@@ -572,18 +572,18 @@ class BaseNNModel(BaseModel):
     """
 
     def __init__(
-        self,
-        training_loss: Union[Criterion, type],
-        validation_metric: Union[Criterion, type],
-        batch_size: int,
-        epochs: int,
-        patience: Optional[int] = None,
-        num_workers: int = 0,
-        device: Optional[Union[str, torch.device, list]] = None,
-        enable_amp: bool = False,
-        saving_path: str = None,
-        model_saving_strategy: Optional[str] = "best",
-        verbose: bool = True,
+            self,
+            training_loss: Union[Criterion, type],
+            validation_metric: Union[Criterion, type],
+            batch_size: int,
+            epochs: int,
+            patience: Optional[int] = None,
+            num_workers: int = 0,
+            device: Optional[Union[str, torch.device, list]] = None,
+            enable_amp: bool = False,
+            saving_path: str = None,
+            model_saving_strategy: Optional[str] = "best",
+            verbose: bool = True,
     ):
         super().__init__(
             device=device,
@@ -598,7 +598,7 @@ class BaseNNModel(BaseModel):
             patience = -1  # early stopping on patience won't work if it is set as < 0
         else:
             assert (
-                patience <= epochs
+                    patience <= epochs
             ), f"patience must be smaller than epochs which is {epochs}, but got patience={patience}"
 
         # check training_loss and validation_metric
@@ -711,9 +711,9 @@ class BaseNNModel(BaseModel):
         raise NotImplementedError
 
     def _train_model(
-        self,
-        train_dataloader: DataLoader,
-        val_dataloader: Optional[DataLoader] = None,
+            self,
+            train_dataloader: DataLoader,
+            val_dataloader: Optional[DataLoader] = None,
     ) -> None:
         # each training starts from the very beginning, so reset the loss and model dict here
         self.best_model_dict = None
@@ -782,7 +782,7 @@ class BaseNNModel(BaseModel):
                     logger.warning(f"‼️ Got NaN loss in epoch#{epoch}. This may lead to unexpected errors.")
 
                 if (self.validation_metric.lower_better and mean_loss < self.best_loss) or (
-                    not self.validation_metric.lower_better and mean_loss > self.best_loss
+                        not self.validation_metric.lower_better and mean_loss > self.best_loss
                 ):
                     self.best_epoch = epoch
                     self.best_loss = mean_loss
@@ -828,18 +828,18 @@ class BaseNNModel(BaseModel):
 
     @abstractmethod
     def fit(
-        self,
-        train_set: Union[dict, str],
-        val_set: Optional[Union[dict, str]] = None,
-        file_type: str = "hdf5",
+            self,
+            train_set: Union[dict, str],
+            val_set: Optional[Union[dict, str]] = None,
+            file_type: str = "hdf5",
     ) -> None:
         raise NotImplementedError
 
     @abstractmethod
     @torch.no_grad()
     def predict(
-        self,
-        test_set: Union[dict, str],
-        file_type: str = "hdf5",
+            self,
+            test_set: Union[dict, str],
+            file_type: str = "hdf5",
     ) -> dict:
         raise NotImplementedError

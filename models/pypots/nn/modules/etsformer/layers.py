@@ -149,11 +149,11 @@ class FourierLayer(nn.Module):
         x_freq = fft.rfft(x, dim=1)
 
         if t % 2 == 0:
-            x_freq = x_freq[:, self.low_freq : -1]
-            f = fft.rfftfreq(t)[self.low_freq : -1]
+            x_freq = x_freq[:, self.low_freq: -1]
+            f = fft.rfftfreq(t)[self.low_freq: -1]
         else:
-            x_freq = x_freq[:, self.low_freq :]
-            f = fft.rfftfreq(t)[self.low_freq :]
+            x_freq = x_freq[:, self.low_freq:]
+            f = fft.rfftfreq(t)[self.low_freq:]
 
         x_freq, index_tuple = self.topk_freq(x_freq)
         device = x_freq.device
@@ -207,17 +207,17 @@ class LevelLayer(nn.Module):
 
 class ETSformerEncoderLayer(nn.Module):
     def __init__(
-        self,
-        d_model,
-        n_heads,
-        d_out,
-        seq_len,
-        pred_len,
-        k,
-        d_ffn=None,
-        dropout=0.1,
-        activation="sigmoid",
-        layer_norm_eps=1e-5,
+            self,
+            d_model,
+            n_heads,
+            d_out,
+            seq_len,
+            pred_len,
+            k,
+            d_ffn=None,
+            dropout=0.1,
+            activation="sigmoid",
+            layer_norm_eps=1e-5,
     ):
         super().__init__()
         self.d_model = d_model
@@ -273,7 +273,7 @@ class DampingLayer(nn.Module):
 
         powers = torch.arange(self.pred_len).to(self._damping_factor.device) + 1
         powers = powers.view(self.pred_len, 1)
-        damping_factors = self.damping_factor**powers
+        damping_factors = self.damping_factor ** powers
         damping_factors = damping_factors.cumsum(dim=0)
         x = x.view(b, t, self.n_heads, -1)
         x = self.dropout(x) * damping_factors.unsqueeze(-1)
@@ -299,5 +299,5 @@ class ETSformerDecoderLayer(nn.Module):
         growth_horizon = self.growth_damping(growth[:, -1:])
         growth_horizon = self.dropout1(growth_horizon)
 
-        seasonal_horizon = season[:, -self.pred_len :]
+        seasonal_horizon = season[:, -self.pred_len:]
         return growth_horizon, seasonal_horizon

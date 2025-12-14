@@ -15,13 +15,13 @@ from .layers import CrliGenerator, CrliDecoder, CrliDiscriminator
 
 class BackboneCRLI(nn.Module):
     def __init__(
-        self,
-        n_steps: int,
-        n_features: int,
-        n_generator_layers: int,
-        rnn_hidden_size: int,
-        decoder_fcn_output_dims: Optional[list],
-        rnn_cell_type: str = "GRU",
+            self,
+            n_steps: int,
+            n_features: int,
+            n_generator_layers: int,
+            rnn_hidden_size: int,
+            decoder_fcn_output_dims: Optional[list],
+            rnn_cell_type: str = "GRU",
     ):
         super().__init__()
         self.generator = CrliGenerator(n_generator_layers, n_features, rnn_hidden_size, rnn_cell_type)

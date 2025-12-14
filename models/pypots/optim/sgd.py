@@ -40,13 +40,13 @@ class SGD(Optimizer):
     """
 
     def __init__(
-        self,
-        lr: float = 0.001,
-        momentum: float = 0,
-        weight_decay: float = 0,
-        dampening: float = 0,
-        nesterov: bool = False,
-        lr_scheduler: Optional[LRScheduler] = None,
+            self,
+            lr: float = 0.001,
+            momentum: float = 0,
+            weight_decay: float = 0,
+            dampening: float = 0,
+            nesterov: bool = False,
+            lr_scheduler: Optional[LRScheduler] = None,
     ):
         super().__init__(lr, lr_scheduler)
         self.momentum = momentum

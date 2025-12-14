@@ -18,11 +18,11 @@ class MIC(nn.Module):
     """
 
     def __init__(
-        self,
-        feature_size=512,
-        decomp_kernel=[32],
-        conv_kernel=[24],
-        isometric_kernel=[18, 6],
+            self,
+            feature_size=512,
+            decomp_kernel=[32],
+            conv_kernel=[24],
+            isometric_kernel=[18, 6],
     ):
         super().__init__()
         self.conv_kernel = conv_kernel
@@ -129,13 +129,13 @@ class MIC(nn.Module):
 
 class SeasonalPrediction(nn.Module):
     def __init__(
-        self,
-        embedding_size=512,
-        d_layers=1,
-        decomp_kernel=[32],
-        c_out=1,
-        conv_kernel=[2, 4],
-        isometric_kernel=[18, 6],
+            self,
+            embedding_size=512,
+            d_layers=1,
+            decomp_kernel=[32],
+            c_out=1,
+            conv_kernel=[2, 4],
+            isometric_kernel=[18, 6],
     ):
         super().__init__()
 

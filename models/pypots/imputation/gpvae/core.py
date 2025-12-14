@@ -55,20 +55,20 @@ class _GPVAE(ModelCore):
     """
 
     def __init__(
-        self,
-        input_dim,
-        time_length,
-        latent_dim,
-        encoder_sizes=(64, 64),
-        decoder_sizes=(64, 64),
-        beta=1,
-        M=1,
-        K=1,
-        kernel="cauchy",
-        sigma=1.0,
-        length_scale=7.0,
-        kernel_scales=1,
-        window_size=24,
+            self,
+            input_dim,
+            time_length,
+            latent_dim,
+            encoder_sizes=(64, 64),
+            decoder_sizes=(64, 64),
+            beta=1,
+            M=1,
+            K=1,
+            kernel="cauchy",
+            sigma=1.0,
+            length_scale=7.0,
+            kernel_scales=1,
+            window_size=24,
     ):
         super().__init__()
 
@@ -89,10 +89,10 @@ class _GPVAE(ModelCore):
         )
 
     def forward(
-        self,
-        inputs: dict,
-        calc_criterion: bool = False,
-        n_sampling_times=1,
+            self,
+            inputs: dict,
+            calc_criterion: bool = False,
+            n_sampling_times=1,
     ):
         X, missing_mask = inputs["X"], inputs["missing_mask"]
         results = {}

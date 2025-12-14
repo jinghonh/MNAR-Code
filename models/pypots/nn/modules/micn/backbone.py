@@ -12,16 +12,16 @@ from .layers import SeasonalPrediction
 
 class BackboneMICN(nn.Module):
     def __init__(
-        self,
-        n_steps,
-        n_features,
-        n_pred_steps,
-        n_pred_features,
-        n_layers,
-        d_model,
-        decomp_kernel,
-        isometric_kernel,
-        conv_kernel: list,
+            self,
+            n_steps,
+            n_features,
+            n_pred_steps,
+            n_pred_features,
+            n_layers,
+            d_model,
+            decomp_kernel,
+            isometric_kernel,
+            conv_kernel: list,
     ):
         super().__init__()
         self.n_steps = n_steps

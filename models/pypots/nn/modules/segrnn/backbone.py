@@ -10,13 +10,13 @@ import torch.nn as nn
 
 class BackboneSegRNN(nn.Module):
     def __init__(
-        self,
-        n_steps: int,
-        n_features: int,
-        n_pred_steps: int,
-        seg_len: int = 24,
-        d_model: int = 512,
-        dropout: float = 0.5,
+            self,
+            n_steps: int,
+            n_features: int,
+            n_pred_steps: int,
+            seg_len: int = 24,
+            d_model: int = 512,
+            dropout: float = 0.5,
     ):
         super().__init__()
 

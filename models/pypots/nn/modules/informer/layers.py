@@ -55,11 +55,11 @@ class ConvLayer(nn.Module):
 
 class ProbAttention(AttentionOperator):
     def __init__(
-        self,
-        mask_flag=True,
-        factor=5,
-        attention_dropout=0.1,
-        scale=None,
+            self,
+            mask_flag=True,
+            factor=5,
+            attention_dropout=0.1,
+            scale=None,
     ):
         super().__init__()
         self.factor = factor
@@ -117,12 +117,12 @@ class ProbAttention(AttentionOperator):
         return context_in, attns
 
     def forward(
-        self,
-        q: torch.Tensor,
-        k: torch.Tensor,
-        v: torch.Tensor,
-        attn_mask: Optional[torch.Tensor] = None,
-        **kwargs,
+            self,
+            q: torch.Tensor,
+            k: torch.Tensor,
+            v: torch.Tensor,
+            attn_mask: Optional[torch.Tensor] = None,
+            **kwargs,
     ):
         # q, k, v all have 4 dimensions [batch_size, n_steps, n_heads, d_tensor]
         # d_tensor could be d_q, d_k, d_v
@@ -179,13 +179,13 @@ class InformerEncoderLayer(nn.Module):
 
 class InformerDecoderLayer(nn.Module):
     def __init__(
-        self,
-        self_attention,
-        cross_attention,
-        d_model,
-        d_ff=None,
-        dropout=0.1,
-        activation="relu",
+            self,
+            self_attention,
+            cross_attention,
+            d_model,
+            d_ff=None,
+            dropout=0.1,
+            activation="relu",
     ):
         super().__init__()
         d_ff = d_ff or 4 * d_model

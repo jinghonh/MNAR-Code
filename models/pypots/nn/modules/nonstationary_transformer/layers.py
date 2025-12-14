@@ -24,12 +24,12 @@ class DeStationaryAttention(AttentionOperator):
         self.dropout = nn.Dropout(attn_dropout)
 
     def forward(
-        self,
-        q: torch.Tensor,
-        v: torch.Tensor,
-        k: torch.Tensor,
-        attn_mask: Optional[torch.Tensor] = None,
-        **kwargs,
+            self,
+            q: torch.Tensor,
+            v: torch.Tensor,
+            k: torch.Tensor,
+            attn_mask: Optional[torch.Tensor] = None,
+            **kwargs,
     ) -> Tuple[torch.Tensor, torch.Tensor]:
         # q, k, v all have 4 dimensions [batch_size, n_steps, n_heads, d_tensor]
         # d_tensor could be d_q, d_k, d_v
@@ -61,18 +61,18 @@ class Projector(nn.Module):
     """
 
     def __init__(
-        self,
-        d_in: int,
-        n_steps: int,
-        d_hidden: list,
-        n_hidden_layers: int,
-        d_output: int,
-        kernel_size: int = 3,
+            self,
+            d_in: int,
+            n_steps: int,
+            d_hidden: list,
+            n_hidden_layers: int,
+            d_output: int,
+            kernel_size: int = 3,
     ):
         super().__init__()
 
         assert (
-            len(d_hidden) == n_hidden_layers
+                len(d_hidden) == n_hidden_layers
         ), f"The length of d_hidden should be equal to n_hidden_layers, but got {len(d_hidden)} and {n_hidden_layers}."
 
         padding = 1 if torch.__version__ >= "1.5.0" else 2

@@ -15,13 +15,13 @@ from ..logging import logger
 
 
 def plot_data(
-    X: np.ndarray,
-    X_ori: np.ndarray,
-    X_imputed: np.ndarray,
-    sample_idx: Optional[int] = None,
-    n_rows: int = 10,
-    n_cols: int = 4,
-    fig_size: Optional[list] = None,
+        X: np.ndarray,
+        X_ori: np.ndarray,
+        X_imputed: np.ndarray,
+        sample_idx: Optional[int] = None,
+        n_rows: int = 10,
+        n_cols: int = 4,
+        fig_size: Optional[list] = None,
 ):
     """Plot the imputed values, the observed values, and the evaluated values of one multivariate timeseries.
     The observed values are marked with red 'x',  the evaluated values are marked with blue 'o',
@@ -87,10 +87,10 @@ def plot_data(
 
 
 def plot_missingness(
-    missing_mask: int,
-    min_step: int = 0,
-    max_step: int = 1,
-    sample_idx: Optional[int] = None,
+        missing_mask: int,
+        min_step: int = 0,
+        max_step: int = 1,
+        sample_idx: Optional[int] = None,
 ):
     """Plot the missingness pattern of one multivariate timeseries. For each feature,
     the observed timestamp is marked with blue '|'. The distribution of sequence lengths is also plotted.

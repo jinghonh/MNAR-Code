@@ -20,17 +20,17 @@ from ..transformer import (
 
 class BackboneSAITS(nn.Module):
     def __init__(
-        self,
-        n_steps: int,
-        n_features: int,
-        n_layers: int,
-        d_model: int,
-        n_heads: int,
-        d_k: int,
-        d_v: int,
-        d_ffn: int,
-        dropout: float,
-        attn_dropout: float,
+            self,
+            n_steps: int,
+            n_features: int,
+            n_layers: int,
+            d_model: int,
+            n_heads: int,
+            d_k: int,
+            d_v: int,
+            d_ffn: int,
+            dropout: float,
+            attn_dropout: float,
     ):
         super().__init__()
 
@@ -48,7 +48,7 @@ class BackboneSAITS(nn.Module):
         self.layer_stack_for_first_block = nn.ModuleList(
             [
                 TransformerEncoderLayer(
-                    ScaledDotProductAttention(d_k**0.5, attn_dropout),
+                    ScaledDotProductAttention(d_k ** 0.5, attn_dropout),
                     d_model,
                     n_heads,
                     d_k,
@@ -72,7 +72,7 @@ class BackboneSAITS(nn.Module):
         self.layer_stack_for_second_block = nn.ModuleList(
             [
                 TransformerEncoderLayer(
-                    ScaledDotProductAttention(d_k**0.5, attn_dropout),
+                    ScaledDotProductAttention(d_k ** 0.5, attn_dropout),
                     d_model,
                     n_heads,
                     d_k,

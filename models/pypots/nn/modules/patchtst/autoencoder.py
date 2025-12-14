@@ -12,15 +12,15 @@ from ....nn.modules.transformer import TransformerEncoder
 
 class PatchtstEncoder(nn.Module):
     def __init__(
-        self,
-        n_layers: int,
-        d_model: int,
-        n_heads: int,
-        d_k: int,
-        d_v: int,
-        d_ffn: int,
-        dropout: float,
-        attn_dropout: float,
+            self,
+            n_layers: int,
+            d_model: int,
+            n_heads: int,
+            d_k: int,
+            d_v: int,
+            d_ffn: int,
+            dropout: float,
+            attn_dropout: float,
     ):
         super().__init__()
 
@@ -39,7 +39,6 @@ class PatchtstEncoder(nn.Module):
         )
 
     def forward(self, x, attn_mask=None):
-
         enc_out, attns = self.encoder(x, attn_mask)
 
         enc_out = enc_out.reshape(-1, self.d_model, enc_out.shape[-2], enc_out.shape[-1])

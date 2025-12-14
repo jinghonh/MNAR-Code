@@ -40,14 +40,14 @@ class BackboneVaDER(nn.Module):
     """
 
     def __init__(
-        self,
-        n_steps: int,
-        d_input: int,
-        n_clusters: int,
-        d_rnn_hidden: int,
-        d_mu_stddev: int,
-        eps: float = 1e-9,
-        alpha: float = 1.0,
+            self,
+            n_steps: int,
+            d_input: int,
+            n_clusters: int,
+            d_rnn_hidden: int,
+            d_mu_stddev: int,
+            eps: float = 1e-9,
+            alpha: float = 1.0,
     ):
         super().__init__()
         self.n_steps = n_steps
@@ -71,17 +71,17 @@ class BackboneVaDER(nn.Module):
 
     @staticmethod
     def z_sampling(
-        mu_tilde: torch.Tensor,
-        stddev_tilde: torch.Tensor,
+            mu_tilde: torch.Tensor,
+            stddev_tilde: torch.Tensor,
     ) -> torch.Tensor:
         noise = mu_tilde.data.new(mu_tilde.size()).normal_()
         z = torch.add(mu_tilde, torch.exp(0.5 * stddev_tilde) * noise)
         return z
 
     def encode(
-        self,
-        X: torch.Tensor,
-        missing_mask: torch.Tensor,
+            self,
+            X: torch.Tensor,
+            missing_mask: torch.Tensor,
     ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         batch_size = X.size(0)
 
@@ -121,9 +121,9 @@ class BackboneVaDER(nn.Module):
         return reconstruction
 
     def forward(
-        self,
-        X: torch.Tensor,
-        missing_mask: torch.Tensor,
+            self,
+            X: torch.Tensor,
+            missing_mask: torch.Tensor,
     ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
         z, mu_tilde, stddev_tilde = self.encode(X, missing_mask)
         X_reconstructed = self.decode(z)

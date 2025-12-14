@@ -12,8 +12,8 @@ import torch
 
 
 def nonstationary_norm(
-    X: torch.Tensor,
-    missing_mask: Optional[torch.Tensor] = None,
+        X: torch.Tensor,
+        missing_mask: Optional[torch.Tensor] = None,
 ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
     """Normalization from Non-stationary Transformer. Please refer to :cite:`liu2022nonstationary` for more details.
 
@@ -62,9 +62,9 @@ def nonstationary_norm(
 
 
 def nonstationary_denorm(
-    X: torch.Tensor,
-    means: torch.Tensor,
-    stdev: torch.Tensor,
+        X: torch.Tensor,
+        means: torch.Tensor,
+        stdev: torch.Tensor,
 ) -> torch.Tensor:
     """De-Normalization from Non-stationary Transformer. Please refer to :cite:`liu2022nonstationary` for more details.
 
@@ -86,7 +86,7 @@ def nonstationary_denorm(
 
     """
     assert (
-        len(X) == len(means) == len(stdev)
+            len(X) == len(means) == len(stdev)
     ), "Input data and normalization parameters should have the same number of samples."
     if len(means.shape) == 2:
         means = means.unsqueeze(1)

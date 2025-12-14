@@ -10,8 +10,8 @@ from sklearn import metrics
 
 
 def calc_rand_index(
-    class_predictions: np.ndarray,
-    targets: np.ndarray,
+        class_predictions: np.ndarray,
+        targets: np.ndarray,
 ) -> float:
     """Calculate Rand Index, a measure of the similarity between two data clusterings.
     Refer to :cite:`rand1971RandIndex`.
@@ -61,8 +61,8 @@ def calc_rand_index(
 
 
 def calc_adjusted_rand_index(
-    class_predictions: np.ndarray,
-    targets: np.ndarray,
+        class_predictions: np.ndarray,
+        targets: np.ndarray,
 ) -> float:
     """Calculate adjusted Rand Index.
 
@@ -97,8 +97,8 @@ def calc_adjusted_rand_index(
 
 
 def calc_nmi(
-    class_predictions: np.ndarray,
-    targets: np.ndarray,
+        class_predictions: np.ndarray,
+        targets: np.ndarray,
 ) -> float:
     """Calculate Normalized Mutual Information between two clusterings.
 
@@ -122,8 +122,8 @@ def calc_nmi(
 
 
 def calc_cluster_purity(
-    class_predictions: np.ndarray,
-    targets: np.ndarray,
+        class_predictions: np.ndarray,
+        targets: np.ndarray,
 ) -> float:
     """Calculate cluster purity.
 
@@ -151,8 +151,8 @@ def calc_cluster_purity(
 
 
 def calc_external_cluster_validation_metrics(
-    class_predictions: np.ndarray,
-    targets: np.ndarray,
+        class_predictions: np.ndarray,
+        targets: np.ndarray,
 ) -> dict:
     """Computer all external cluster validation metrics available in PyPOTS and return as a dictionary.
 

@@ -15,17 +15,17 @@ from .layers import FourierFilter, MLP, TimeVarKP, TimeInvKP
 
 class BackboneKoopa(nn.Module):
     def __init__(
-        self,
-        n_steps: int,
-        n_features: int,
-        n_pred_steps: int,
-        n_seg_steps: int,
-        d_dynamic: int,
-        d_hidden: int,
-        n_hidden_layers: int,
-        n_blocks: int,
-        multistep: bool,
-        alpha: int = 0.2,
+            self,
+            n_steps: int,
+            n_features: int,
+            n_pred_steps: int,
+            n_seg_steps: int,
+            d_dynamic: int,
+            d_hidden: int,
+            n_hidden_layers: int,
+            n_blocks: int,
+            multistep: bool,
+            alpha: int = 0.2,
     ):
         super().__init__()
         self.n_blocks = n_blocks
@@ -108,7 +108,7 @@ class BackboneKoopa(nn.Module):
 
     def forward(self, X):
         assert (
-            self.mask_spectrum is not None
+                self.mask_spectrum is not None
         ), "Please initialize the mask spectrum first with init_mask_spectrum() method."
 
         residual, output = X, None

@@ -17,29 +17,29 @@ from ..transformer.embedding import DataEmbedding
 
 class BackboneTimeMixerPP(nn.Module):
     def __init__(
-        self,
-        task_name: str,
-        n_steps: int,
-        n_features: int,
-        n_pred_steps: int,
-        n_pred_features: int,
-        n_layers: int,
-        d_model: int,
-        d_ffn: int,
-        n_heads: int,
-        dropout: float,
-        top_k: int,
-        n_kernels: int,
-        channel_mixing: bool,
-        channel_independence: bool,
-        downsampling_layers: int,
-        downsampling_window: int,
-        downsampling_method: str,
-        use_future_temporal_feature: bool,
-        use_norm: bool = False,
-        embed="fixed",
-        freq="h",
-        n_classes=None,
+            self,
+            task_name: str,
+            n_steps: int,
+            n_features: int,
+            n_pred_steps: int,
+            n_pred_features: int,
+            n_layers: int,
+            d_model: int,
+            d_ffn: int,
+            n_heads: int,
+            dropout: float,
+            top_k: int,
+            n_kernels: int,
+            channel_mixing: bool,
+            channel_independence: bool,
+            downsampling_layers: int,
+            downsampling_window: int,
+            downsampling_method: str,
+            use_future_temporal_feature: bool,
+            use_norm: bool = False,
+            embed="fixed",
+            freq="h",
+            n_classes=None,
     ):
         super().__init__()
         self.task_name = task_name
@@ -82,10 +82,10 @@ class BackboneTimeMixerPP(nn.Module):
         )
 
         if self.channel_mixing:
-            assert n_steps >= downsampling_window**downsampling_layers
-            d_time_model = n_steps // (downsampling_window**downsampling_layers)
+            assert n_steps >= downsampling_window ** downsampling_layers
+            d_time_model = n_steps // (downsampling_window ** downsampling_layers)
             d_kv = d_time_model // n_heads
-            full_attn_operator = ScaledDotProductAttention(d_kv**0.5, dropout)
+            full_attn_operator = ScaledDotProductAttention(d_kv ** 0.5, dropout)
             self.channel_mixing_attention = MultiHeadAttention(
                 full_attn_operator,
                 d_time_model,
@@ -122,7 +122,7 @@ class BackboneTimeMixerPP(nn.Module):
             self.predict_layers = torch.nn.ModuleList(
                 [
                     torch.nn.Linear(
-                        n_steps // (downsampling_window**i),
+                        n_steps // (downsampling_window ** i),
                         n_pred_steps,
                     )
                     for i in range(downsampling_layers + 1)

@@ -94,14 +94,14 @@ class TransformerEncoderLayer(nn.Module):
     """
 
     def __init__(
-        self,
-        attn_opt: AttentionOperator,
-        d_model: int,
-        n_heads: int,
-        d_k: int,
-        d_v: int,
-        d_ffn: int,
-        dropout: float = 0.1,
+            self,
+            attn_opt: AttentionOperator,
+            d_model: int,
+            n_heads: int,
+            d_k: int,
+            d_v: int,
+            d_ffn: int,
+            dropout: float = 0.1,
     ):
         super().__init__()
         self.slf_attn = MultiHeadAttention(
@@ -116,10 +116,10 @@ class TransformerEncoderLayer(nn.Module):
         self.pos_ffn = PositionWiseFeedForward(d_model, d_ffn, dropout)
 
     def forward(
-        self,
-        enc_input: torch.Tensor,
-        src_mask: Optional[torch.Tensor] = None,
-        **kwargs,
+            self,
+            enc_input: torch.Tensor,
+            src_mask: Optional[torch.Tensor] = None,
+            **kwargs,
     ) -> Tuple[torch.Tensor, torch.Tensor]:
         """Forward processing of the encoder layer.
 
@@ -191,15 +191,15 @@ class TransformerDecoderLayer(nn.Module):
     """
 
     def __init__(
-        self,
-        slf_attn_opt: AttentionOperator,
-        enc_attn_opt: AttentionOperator,
-        d_model: int,
-        n_heads: int,
-        d_k: int,
-        d_v: int,
-        d_ffn: int,
-        dropout: float = 0.1,
+            self,
+            slf_attn_opt: AttentionOperator,
+            enc_attn_opt: AttentionOperator,
+            d_model: int,
+            n_heads: int,
+            d_k: int,
+            d_v: int,
+            d_ffn: int,
+            dropout: float = 0.1,
     ):
         super().__init__()
         self.slf_attn = MultiHeadAttention(
@@ -219,12 +219,12 @@ class TransformerDecoderLayer(nn.Module):
         self.pos_ffn = PositionWiseFeedForward(d_model, d_ffn, dropout)
 
     def forward(
-        self,
-        dec_input: torch.Tensor,
-        enc_output: torch.Tensor,
-        slf_attn_mask: Optional[torch.Tensor] = None,
-        dec_enc_attn_mask: Optional[torch.Tensor] = None,
-        **kwargs,
+            self,
+            dec_input: torch.Tensor,
+            enc_output: torch.Tensor,
+            slf_attn_mask: Optional[torch.Tensor] = None,
+            dec_enc_attn_mask: Optional[torch.Tensor] = None,
+            **kwargs,
     ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         """Forward processing of the decoder layer.
 

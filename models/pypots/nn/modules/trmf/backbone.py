@@ -63,18 +63,18 @@ class BackboneTRMF(nn.Module):
     """
 
     def __init__(
-        self,
-        lags,
-        K,
-        lambda_f,
-        lambda_x,
-        lambda_w,
-        alpha,
-        eta,
-        max_iter,
-        F_step=0.0001,
-        X_step=0.0001,
-        W_step=0.0001,
+            self,
+            lags,
+            K,
+            lambda_f,
+            lambda_x,
+            lambda_w,
+            alpha,
+            eta,
+            max_iter,
+            F_step=0.0001,
+            X_step=0.0001,
+            W_step=0.0001,
     ):
         super().__init__()
 
@@ -229,9 +229,9 @@ class BackboneTRMF(nn.Module):
 
         grad_T_x = z_1 + z_2
         return (
-            -2 * np.dot(self.F.T, self.mask * (self.Y - np.dot(self.F, self.X)))
-            + self.lambda_x * grad_T_x
-            + self.eta * self.X
+                -2 * np.dot(self.F.T, self.mask * (self.Y - np.dot(self.F, self.X)))
+                + self.lambda_x * grad_T_x
+                + self.eta * self.X
         )
 
     def _update_W(self, step, n_iter=1):
@@ -280,7 +280,7 @@ class BackboneTRMF(nn.Module):
             z_2 = -(z_1 * np.roll(self.X, lag, axis=1)).sum(axis=1)
             grad[:, i] = z_2
         return (
-            grad
-            + self.W * 2 * self.lambda_w / self.lambda_x
-            - self.alpha * 2 * (1 - self.W.sum(axis=1)).repeat(self.L).reshape(self.W.shape)
+                grad
+                + self.W * 2 * self.lambda_w / self.lambda_x
+                - self.alpha * 2 * (1 - self.W.sum(axis=1)).repeat(self.L).reshape(self.W.shape)
         )

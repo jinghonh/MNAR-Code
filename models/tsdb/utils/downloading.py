@@ -65,12 +65,12 @@ def _download_and_extract(url: str, saving_path: str) -> Optional[str]:
                 size = None
 
             with tqdm(
-                unit="B",
-                unit_scale=True,
-                unit_divisor=1024,
-                miniters=1,
-                desc=f"Downloading {file_name}",
-                total=size,
+                    unit="B",
+                    unit_scale=True,
+                    unit_divisor=1024,
+                    miniters=1,
+                    desc=f"Downloading {file_name}",
+                    total=size,
             ) as pbar:
                 with open(raw_data_saving_path, "wb") as f:
                     for chunk in r.iter_content(chunk_size=chunk_size):
@@ -97,7 +97,7 @@ def _download_and_extract(url: str, saving_path: str) -> Optional[str]:
                 new_name = new_name + ".txt"
                 saving_path = os.path.join(saving_path, new_name)
                 with open(raw_data_saving_path, "rb") as f, open(
-                    saving_path, "wb"
+                        saving_path, "wb"
                 ) as wf:
                     wf.write(gzip.decompress(f.read()))
             else:

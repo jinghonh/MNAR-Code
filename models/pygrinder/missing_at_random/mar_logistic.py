@@ -13,9 +13,9 @@ from scipy import optimize
 
 
 def _mar_logistic_torch(
-    X: Union[np.ndarray, torch.Tensor],
-    rate_obs: float,
-    rate_missing: float,
+        X: Union[np.ndarray, torch.Tensor],
+        rate_obs: float,
+        rate_missing: float,
 ) -> Union[np.ndarray, torch.Tensor]:
     def pick_coefficients(X, idxs_obs=None, idxs_nas=None, self_mask=False):
         n, d = X.shape
@@ -36,7 +36,6 @@ def _mar_logistic_torch(
             d = len(coeffs)
             intercepts = torch.zeros(d)
             for j in range(d):
-
                 def f(x):
                     return torch.sigmoid(X * coeffs[j] + x).mean().item() - p
 
@@ -45,7 +44,6 @@ def _mar_logistic_torch(
             d_obs, d_na = coeffs.shape
             intercepts = torch.zeros(d_na)
             for j in range(d_na):
-
                 def f(x):
                     return torch.sigmoid(X.mv(coeffs[:, j]) + x).mean().item() - p
 
@@ -62,7 +60,7 @@ def _mar_logistic_torch(
         X = torch.clone(X).to(torch.float32)
 
     assert (
-        torch.isnan(X).sum() == 0
+            torch.isnan(X).sum() == 0
     ), "the input X of the mar_logistic() shouldn't containing originally missing data"
 
     mask = torch.zeros(n, d).bool()
@@ -90,9 +88,9 @@ def _mar_logistic_torch(
 
 
 def mar_logistic(
-    X: Union[torch.Tensor, np.ndarray],
-    obs_rate: float,
-    missing_rate: float,
+        X: Union[torch.Tensor, np.ndarray],
+        obs_rate: float,
+        missing_rate: float,
 ) -> Union[np.ndarray, torch.Tensor]:
     """Create random missing values (MAR case) with a logistic model.
     First, a subset of the variables without missing values is randomly selected.

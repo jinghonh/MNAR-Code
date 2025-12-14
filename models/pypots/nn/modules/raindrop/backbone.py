@@ -16,20 +16,20 @@ from torch.nn import TransformerEncoderLayer, TransformerEncoder
 
 class BackboneRaindrop(nn.Module):
     def __init__(
-        self,
-        n_features,
-        n_layers,
-        d_model,
-        n_heads,
-        d_ffn,
-        n_classes,
-        dropout=0.3,
-        max_len=215,
-        d_static=9,
-        d_pe=16,
-        aggregation="mean",
-        sensor_wise_mask=False,
-        static=False,
+            self,
+            n_features,
+            n_layers,
+            d_model,
+            n_heads,
+            d_ffn,
+            n_classes,
+            dropout=0.3,
+            max_len=215,
+            d_static=9,
+            d_pe=16,
+            aggregation="mean",
+            sensor_wise_mask=False,
+            static=False,
     ):
 
         try:
@@ -114,10 +114,10 @@ class BackboneRaindrop(nn.Module):
         nn.init.xavier_uniform(self.R_u)  # xavier_uniform also known as glorot
 
     def forward(
-        self,
-        X: torch.Tensor,
-        timestamps: torch.Tensor,
-        lengths: torch.Tensor,
+            self,
+            X: torch.Tensor,
+            timestamps: torch.Tensor,
+            lengths: torch.Tensor,
     ) -> Tuple[torch.Tensor, ...]:
         """Forward processing of Raindrop.
 

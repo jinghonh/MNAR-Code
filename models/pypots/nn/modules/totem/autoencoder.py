@@ -14,13 +14,13 @@ from .layers import ResidualStack
 
 class Encoder(nn.Module):
     def __init__(
-        self,
-        in_channels,
-        num_hiddens,
-        num_residual_layers,
-        num_residual_hiddens,
-        embedding_dim,
-        compression_factor,
+            self,
+            in_channels,
+            num_hiddens,
+            num_residual_layers,
+            num_residual_hiddens,
+            embedding_dim,
+            compression_factor,
     ):
         super().__init__()
         assert compression_factor in [4, 8, 12, 16], "compression_factor must be one of [4, 8, 12, 16]"
@@ -161,12 +161,12 @@ class Encoder(nn.Module):
 
 class Decoder(nn.Module):
     def __init__(
-        self,
-        in_channels,
-        num_hiddens,
-        num_residual_layers,
-        num_residual_hiddens,
-        compression_factor,
+            self,
+            in_channels,
+            num_hiddens,
+            num_residual_layers,
+            num_residual_hiddens,
+            compression_factor,
     ):
         super().__init__()
         assert compression_factor in [4, 8, 12, 16], "compression_factor must be one of [4, 8, 12, 16]"
@@ -334,10 +334,10 @@ class Decoder(nn.Module):
 
 class VectorQuantizer(nn.Module):
     def __init__(
-        self,
-        num_embeddings,
-        embedding_dim,
-        commitment_cost,
+            self,
+            num_embeddings,
+            embedding_dim,
+            commitment_cost,
     ):
         super().__init__()
 
@@ -358,9 +358,9 @@ class VectorQuantizer(nn.Module):
 
         # Calculate distances
         distances = (
-            torch.sum(flat_input**2, dim=1, keepdim=True)
-            + torch.sum(self._embedding.weight**2, dim=1)
-            - 2 * torch.matmul(flat_input, self._embedding.weight.t())
+                torch.sum(flat_input ** 2, dim=1, keepdim=True)
+                + torch.sum(self._embedding.weight ** 2, dim=1)
+                - 2 * torch.matmul(flat_input, self._embedding.weight.t())
         )
 
         # Encoding
@@ -393,14 +393,14 @@ class VectorQuantizer(nn.Module):
 
 class VQVAE(nn.Module):
     def __init__(
-        self,
-        block_hidden_size,
-        num_residual_layers,
-        res_hidden_size,
-        embedding_dim,
-        num_embeddings,
-        commitment_cost,
-        compression_factor,
+            self,
+            block_hidden_size,
+            num_residual_layers,
+            res_hidden_size,
+            embedding_dim,
+            num_embeddings,
+            commitment_cost,
+            compression_factor,
     ):
         super().__init__()
 

@@ -37,10 +37,10 @@ class MultiScaleSeasonMixing(nn.Module):
     """
 
     def __init__(
-        self,
-        n_steps,
-        downsampling_window,
-        downsampling_layers,
+            self,
+            n_steps,
+            downsampling_window,
+            downsampling_layers,
     ):
         super().__init__()
 
@@ -48,7 +48,7 @@ class MultiScaleSeasonMixing(nn.Module):
             [
                 nn.Sequential(
                     torch.nn.Linear(
-                        n_steps // (downsampling_window**i),
+                        n_steps // (downsampling_window ** i),
                         n_steps // (downsampling_window ** (i + 1)),
                     ),
                     nn.GELU(),
@@ -85,10 +85,10 @@ class MultiScaleTrendMixing(nn.Module):
     """
 
     def __init__(
-        self,
-        n_steps,
-        downsampling_window,
-        downsampling_layers,
+            self,
+            n_steps,
+            downsampling_window,
+            downsampling_layers,
     ):
         super().__init__()
 
@@ -97,12 +97,12 @@ class MultiScaleTrendMixing(nn.Module):
                 nn.Sequential(
                     torch.nn.Linear(
                         n_steps // (downsampling_window ** (i + 1)),
-                        n_steps // (downsampling_window**i),
+                        n_steps // (downsampling_window ** i),
                     ),
                     nn.GELU(),
                     torch.nn.Linear(
-                        n_steps // (downsampling_window**i),
-                        n_steps // (downsampling_window**i),
+                        n_steps // (downsampling_window ** i),
+                        n_steps // (downsampling_window ** i),
                     ),
                 )
                 for i in reversed(range(downsampling_layers))
@@ -132,18 +132,18 @@ class MultiScaleTrendMixing(nn.Module):
 
 class PastDecomposableMixing(nn.Module):
     def __init__(
-        self,
-        n_steps,
-        n_pred_steps,
-        d_model,
-        d_ffn,
-        dropout,
-        channel_independence,
-        decomp_method,
-        top_k,
-        moving_avg,
-        downsampling_layers,
-        downsampling_window,
+            self,
+            n_steps,
+            n_pred_steps,
+            d_model,
+            d_ffn,
+            dropout,
+            channel_independence,
+            decomp_method,
+            top_k,
+            moving_avg,
+            downsampling_layers,
+            downsampling_window,
     ):
         super().__init__()
         self.n_steps = n_steps

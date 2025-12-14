@@ -11,12 +11,12 @@ import torch.nn as nn
 
 class InceptionBlockV1(nn.Module):
     def __init__(
-        self,
-        in_channels,
-        out_channels,
-        num_kernels=6,
-        stride=1,
-        init_weight=True,
+            self,
+            in_channels,
+            out_channels,
+            num_kernels=6,
+            stride=1,
+            init_weight=True,
     ):
         super().__init__()
         self.in_channels = in_channels
@@ -55,12 +55,12 @@ class InceptionBlockV1(nn.Module):
 
 class InceptionTransBlockV1(nn.Module):
     def __init__(
-        self,
-        in_channels,
-        out_channels,
-        stride=1,
-        num_kernels=6,
-        init_weight=True,
+            self,
+            in_channels,
+            out_channels,
+            stride=1,
+            num_kernels=6,
+            init_weight=True,
     ):
         super().__init__()
         self.in_channels = in_channels

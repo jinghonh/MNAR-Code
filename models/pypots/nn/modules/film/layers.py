@@ -66,14 +66,14 @@ class HiPPO_LegT(nn.Module):
 
 class SpectralConv1d(nn.Module):
     def __init__(
-        self,
-        in_channels,
-        out_channels,
-        seq_len,
-        modes1,
-        ratio=0.5,
-        mode_type=0,
-        # compression=0, # never used in the official implementation, hence deprecate it here
+            self,
+            in_channels,
+            out_channels,
+            seq_len,
+            modes1,
+            ratio=0.5,
+            mode_type=0,
+            # compression=0, # never used in the official implementation, hence deprecate it here
     ):
         """
         1D Fourier layer. It does FFT, linear transform, and Inverse FFT.

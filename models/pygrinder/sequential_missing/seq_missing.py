@@ -14,12 +14,12 @@ from tsdb.utils.logging import logger
 
 
 def random_select_start_indices(
-    feature_idx,
-    step_idx,
-    hit_rate,
-    n_samples,
-    n_steps,
-    n_features,
+        feature_idx,
+        step_idx,
+        hit_rate,
+        n_samples,
+        n_steps,
+        n_features,
 ) -> np.ndarray:
     if feature_idx is None:
         all_feature_indices = list(range(n_samples * n_features))
@@ -51,11 +51,11 @@ def random_select_start_indices(
 
 
 def _seq_missing_numpy(
-    X: np.ndarray,
-    p: float,
-    seq_len: int,
-    feature_idx: list = None,
-    step_idx: list = None,
+        X: np.ndarray,
+        p: float,
+        seq_len: int,
+        feature_idx: list = None,
+        step_idx: list = None,
 ) -> np.ndarray:
     # clone X to ensure values of X out of this function not being affected
     X = np.copy(X)
@@ -69,7 +69,7 @@ def _seq_missing_numpy(
     X = X.transpose(0, 2, 1)
     X = X.reshape(-1)
     for idx in start_indices:
-        X[idx : idx + seq_len] = np.nan
+        X[idx: idx + seq_len] = np.nan
 
     X = X.reshape(n_samples, n_features, n_steps)
     X = X.transpose(0, 2, 1)
@@ -77,11 +77,11 @@ def _seq_missing_numpy(
 
 
 def _seq_missing_torch(
-    X: torch.Tensor,
-    p: float,
-    seq_len: int,
-    feature_idx: list = None,
-    step_idx: list = None,
+        X: torch.Tensor,
+        p: float,
+        seq_len: int,
+        feature_idx: list = None,
+        step_idx: list = None,
 ) -> torch.Tensor:
     # clone X to ensure values of X out of this function not being affected
     X = torch.clone(X)
@@ -95,7 +95,7 @@ def _seq_missing_torch(
     X = X.transpose(1, 2)
     X = X.flatten()
     for idx in start_indices:
-        X[idx : idx + seq_len] = np.nan
+        X[idx: idx + seq_len] = np.nan
 
     X = X.reshape(n_samples, n_features, n_steps)
     X = X.transpose(1, 2)
@@ -103,11 +103,11 @@ def _seq_missing_torch(
 
 
 def seq_missing(
-    X: Union[np.ndarray, torch.Tensor],
-    p: float,
-    seq_len: int,
-    feature_idx: list = None,
-    step_idx: list = None,
+        X: Union[np.ndarray, torch.Tensor],
+        p: float,
+        seq_len: int,
+        feature_idx: list = None,
+        step_idx: list = None,
 ) -> Union[np.ndarray, torch.Tensor]:
     """Create subsequence missing data.
 
@@ -151,7 +151,7 @@ def seq_missing(
         ), f"`feature_idx` must be type of list, but got {type(feature_idx)}"
 
         assert (
-            max(feature_idx) <= n_features
+                max(feature_idx) <= n_features
         ), f"values in `feature_idx` must be <= {n_features}, but got {max(feature_idx)}"
 
     if step_idx is not None:
@@ -160,10 +160,10 @@ def seq_missing(
         ), f"`step_idx` must be type of list, but got {type(step_idx)}"
 
         assert (
-            max(step_idx) <= n_steps
+                max(step_idx) <= n_steps
         ), f"values in `step_idx` must be <= {n_steps}, but got {max(step_idx)}"
         assert (
-            n_steps - max(step_idx) >= seq_len
+                n_steps - max(step_idx) >= seq_len
         ), f"n_steps - max(step_idx) must be >= seq_len, but got {n_steps - max(step_idx)}"
     else:
         step_idx = list(range(n_steps - seq_len + 1))

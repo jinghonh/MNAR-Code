@@ -14,14 +14,14 @@ from .layers import TimesBlock
 
 class BackboneTimesNet(nn.Module):
     def __init__(
-        self,
-        n_layers,
-        n_steps,
-        n_pred_steps,
-        top_k,
-        d_model,
-        d_ffn,
-        n_kernels,
+            self,
+            n_layers,
+            n_steps,
+            n_pred_steps,
+            top_k,
+            d_model,
+            d_ffn,
+            n_kernels,
     ):
         super().__init__()
 
@@ -35,7 +35,6 @@ class BackboneTimesNet(nn.Module):
         self.layer_norm = nn.LayerNorm(d_model)
 
     def forward(self, X) -> torch.Tensor:
-
         for i in range(self.n_layers):
             enc_out = self.layer_norm(self.model[i](X))
 

@@ -15,10 +15,10 @@ from .layers import TemporalDecay
 
 class BackboneGRUD(nn.Module):
     def __init__(
-        self,
-        n_steps: int,
-        n_features: int,
-        rnn_hidden_size: int,
+            self,
+            n_steps: int,
+            n_features: int,
+            rnn_hidden_size: int,
     ):
         super().__init__()
         self.n_steps = n_steps

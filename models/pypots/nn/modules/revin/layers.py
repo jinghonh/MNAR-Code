@@ -27,10 +27,10 @@ class RevIN(nn.Module):
     """
 
     def __init__(
-        self,
-        n_features: int,
-        eps: float = 1e-9,
-        affine: bool = True,
+            self,
+            n_features: int,
+            eps: float = 1e-9,
+            affine: bool = True,
     ):
         super().__init__()
         self.n_features = n_features

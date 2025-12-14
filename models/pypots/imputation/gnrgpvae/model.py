@@ -109,34 +109,34 @@ class GNRGPVAE(BaseNNImputer):
     """
 
     def __init__(
-        self,
-        n_steps: int,
-        n_features: int,
-        latent_dim: Optional[int] = None,
-        latent_size: Optional[int] = None,
-        encoder_sizes: tuple = (64, 64),
-        decoder_sizes: Tuple[int, ...] = (256, 256),
-        beta: float = 1,
-        alpha: float = 1.0,
-        gamma: float = 1.0,
-        discriminator_hidden_sizes: Tuple[int, ...] = (128, 64),
-        discriminator_conv_kernel_size: int = 7,
-        M: int = 1,
-        K: int = 1,
-        kernel: str = "cauchy",
-        sigma: float = 1.0,
-        length_scale: float = 7.0,
-        kernel_scales: int = 1,
-        window_size: int = 24,
-        lr: float = 1e-3,
-        batch_size: int = 32,
-        epochs: int = 100,
-        patience: Optional[int] = None,
-        num_workers: int = 0,
-        device: Union[str, torch.device, list] = None,
-        saving_path: str = None,
-        model_saving_strategy: str = "best",
-        verbose: bool = True,
+            self,
+            n_steps: int,
+            n_features: int,
+            latent_dim: Optional[int] = None,
+            latent_size: Optional[int] = None,
+            encoder_sizes: tuple = (64, 64),
+            decoder_sizes: Tuple[int, ...] = (256, 256),
+            beta: float = 1,
+            alpha: float = 1.0,
+            gamma: float = 1.0,
+            discriminator_hidden_sizes: Tuple[int, ...] = (128, 64),
+            discriminator_conv_kernel_size: int = 7,
+            M: int = 1,
+            K: int = 1,
+            kernel: str = "cauchy",
+            sigma: float = 1.0,
+            length_scale: float = 7.0,
+            kernel_scales: int = 1,
+            window_size: int = 24,
+            lr: float = 1e-3,
+            batch_size: int = 32,
+            epochs: int = 100,
+            patience: Optional[int] = None,
+            num_workers: int = 0,
+            device: Union[str, torch.device, list] = None,
+            saving_path: str = None,
+            model_saving_strategy: str = "best",
+            verbose: bool = True,
     ):
         super().__init__(
             training_loss=Criterion,
@@ -209,9 +209,9 @@ class GNRGPVAE(BaseNNImputer):
         self._print_model_size()
 
         params_g = (
-            list(self.model.backbone.data_encoder.parameters())
-            + list(self.model.backbone.data_decoder.parameters())
-            + list(self.model.backbone.mask_decoder.parameters())
+                list(self.model.backbone.data_encoder.parameters())
+                + list(self.model.backbone.data_decoder.parameters())
+                + list(self.model.backbone.mask_decoder.parameters())
         )
         self.optimizer_g = optim.Adam(params_g, lr=self.lr)
         self.optimizer_d = optim.Adam(self.model.backbone.discriminator.parameters(), lr=self.lr)
@@ -279,10 +279,10 @@ class GNRGPVAE(BaseNNImputer):
         }
 
     def fit(
-        self,
-        train_set: Union[dict, str],
-        val_set: Optional[Union[dict, str]] = None,
-        file_type: str = "hdf5",
+            self,
+            train_set: Union[dict, str],
+            val_set: Optional[Union[dict, str]] = None,
+            file_type: str = "hdf5",
     ) -> None:
         # Step 1: wrap the input data with classes Dataset and DataLoader
         train_dataset = BaseDataset(
@@ -457,10 +457,10 @@ class GNRGPVAE(BaseNNImputer):
 
     @torch.no_grad()
     def predict(
-        self,
-        test_set: Union[dict, str],
-        file_type: str = "hdf5",
-        n_sampling_times: int = 1,
+            self,
+            test_set: Union[dict, str],
+            file_type: str = "hdf5",
+            n_sampling_times: int = 1,
     ) -> dict:
         """Make predictions for the input data with the trained model.
 
@@ -492,10 +492,10 @@ class GNRGPVAE(BaseNNImputer):
         return result_dict
 
     def impute(
-        self,
-        test_set: Union[dict, str],
-        file_type: str = "hdf5",
-        n_sampling_times: int = 1,
+            self,
+            test_set: Union[dict, str],
+            file_type: str = "hdf5",
+            n_sampling_times: int = 1,
     ) -> np.ndarray:
         """Impute missing values in the given data with the trained model.
 

@@ -63,7 +63,7 @@ class BackboneMOMENT(nn.Module):
 
         assert configs.finetuning_mode in TUNING_MODE, f"finetuning_mode should be one of {TUNING_MODE}"
         assert (
-            configs.transformer_backbone in SUPPORTED_HUGGINGFACE_MODELS
+                configs.transformer_backbone in SUPPORTED_HUGGINGFACE_MODELS
         ), f"transformer_type must be one of {SUPPORTED_HUGGINGFACE_MODELS}"
         assert configs.transformer_type in TRANSFORMER_TYPE, f"transformer_type must be one of {TRANSFORMER_TYPE}"
 
@@ -104,8 +104,8 @@ class BackboneMOMENT(nn.Module):
             warnings.warn("PatchTST only supports encoder-only transformer backbones.")
             configs.transformer_type = "encoder_only"
         if (
-            configs.transformer_backbone != "PatchTST"
-            and configs.transformer_backbone not in SUPPORTED_HUGGINGFACE_MODELS
+                configs.transformer_backbone != "PatchTST"
+                and configs.transformer_backbone not in SUPPORTED_HUGGINGFACE_MODELS
         ):
             raise NotImplementedError(
                 f"Transformer backbone {configs.transformer_backbone} not supported."
@@ -151,11 +151,11 @@ class BackboneMOMENT(nn.Module):
                 self.configs.getattr("dropout", 0.1),
             )
         elif (task_name == TASKS.LONG_HORIZON_FORECASTING) or (
-            task_name == TASKS.SHORT_HORIZON_FORECASTING and self.configs.finetuning_mode != "zero-shot"
+                task_name == TASKS.SHORT_HORIZON_FORECASTING and self.configs.finetuning_mode != "zero-shot"
         ):
             num_patches = (
-                max(self.configs.seq_len, self.configs.patch_len) - self.configs.patch_len
-            ) // self.configs.patch_stride_len + 1
+                                  max(self.configs.seq_len, self.configs.patch_len) - self.configs.patch_len
+                          ) // self.configs.patch_stride_len + 1
             self.head_nf = self.configs.d_model * num_patches
             return ForecastingHead(
                 self.head_nf,
@@ -233,11 +233,11 @@ class BackboneMOMENT(nn.Module):
         return encoder
 
     def embed(
-        self,
-        x_enc: torch.Tensor,
-        input_mask: torch.Tensor = None,
-        reduction: str = "mean",
-        **kwargs,
+            self,
+            x_enc: torch.Tensor,
+            input_mask: torch.Tensor = None,
+            reduction: str = "mean",
+            **kwargs,
     ) -> TimeseriesOutputs:
         """
         x_enc : [batch_size x n_channels x seq_len]
@@ -280,11 +280,11 @@ class BackboneMOMENT(nn.Module):
         return TimeseriesOutputs(embeddings=enc_out, input_mask=input_mask, metadata=reduction)
 
     def pretraining(
-        self,
-        x_enc: torch.Tensor,
-        input_mask: torch.Tensor = None,
-        mask: torch.Tensor = None,
-        **kwargs,
+            self,
+            x_enc: torch.Tensor,
+            input_mask: torch.Tensor = None,
+            mask: torch.Tensor = None,
+            **kwargs,
     ):
         """
         x_enc : [batch_size x n_channels x seq_len]
@@ -368,11 +368,11 @@ class BackboneMOMENT(nn.Module):
         return torch.cat([extension, attention_mask], dim=1)
 
     def reconstruct(
-        self,
-        x_enc: torch.Tensor,
-        input_mask: torch.Tensor = None,
-        mask: torch.Tensor = None,
-        **kwargs,
+            self,
+            x_enc: torch.Tensor,
+            input_mask: torch.Tensor = None,
+            mask: torch.Tensor = None,
+            **kwargs,
     ):
         """
         x_enc : [batch_size x n_channels x seq_len]
@@ -444,11 +444,11 @@ class BackboneMOMENT(nn.Module):
         return TimeseriesOutputs(input_mask=input_mask, reconstruction=dec_out)
 
     def detect_anomalies(
-        self,
-        x_enc: torch.Tensor,
-        input_mask: torch.Tensor = None,
-        anomaly_criterion: str = "mse",
-        **kwargs,
+            self,
+            x_enc: torch.Tensor,
+            input_mask: torch.Tensor = None,
+            anomaly_criterion: str = "mse",
+            **kwargs,
     ):
         """
         x_enc : [batch_size x n_channels x seq_len]
@@ -512,11 +512,11 @@ class BackboneMOMENT(nn.Module):
         return TimeseriesOutputs(input_mask=input_mask, forecast=dec_out)
 
     def short_forecast(
-        self,
-        x_enc: torch.Tensor,
-        input_mask: torch.Tensor = None,
-        forecast_horizon: int = 1,
-        **kwargs,
+            self,
+            x_enc: torch.Tensor,
+            input_mask: torch.Tensor = None,
+            forecast_horizon: int = 1,
+            **kwargs,
     ):
         # mask would be mask tokens which are attended to
         # and input_mask is typically unattended
@@ -597,18 +597,18 @@ class BackboneMOMENT(nn.Module):
         )
 
     def forward(
-        self,
-        x_enc: torch.Tensor,
-        mask: torch.Tensor = None,
-        input_mask: torch.Tensor = None,
-        **kwargs,
+            self,
+            x_enc: torch.Tensor,
+            mask: torch.Tensor = None,
+            input_mask: torch.Tensor = None,
+            **kwargs,
     ):
         if self.task_name == TASKS.PRETRAINING:
             return self.pretraining(x_enc=x_enc, mask=mask, input_mask=input_mask, **kwargs)
         elif self.task_name == TASKS.SHORT_HORIZON_FORECASTING and self.configs.finetuning_mode == "zero-shot":
             return self.short_forecast(x_enc=x_enc, input_mask=input_mask, **kwargs)
         elif self.task_name == TASKS.LONG_HORIZON_FORECASTING or (
-            self.task_name == TASKS.SHORT_HORIZON_FORECASTING and self.configs.finetuning_mode != "zero-shot"
+                self.task_name == TASKS.SHORT_HORIZON_FORECASTING and self.configs.finetuning_mode != "zero-shot"
         ):
             return self.long_forecast(x_enc=x_enc, input_mask=input_mask, **kwargs)
         elif self.task_name == TASKS.ANOMALY_DETECTION:

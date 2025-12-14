@@ -14,19 +14,19 @@ from .layers import CsdiDiffusionModel
 
 class BackboneCSDI(nn.Module):
     def __init__(
-        self,
-        n_layers,
-        n_heads,
-        n_channels,
-        d_target,
-        d_time_embedding,
-        d_feature_embedding,
-        d_diffusion_embedding,
-        is_unconditional,
-        n_diffusion_steps,
-        schedule,
-        beta_start,
-        beta_end,
+            self,
+            n_layers,
+            n_heads,
+            n_channels,
+            d_target,
+            d_time_embedding,
+            d_feature_embedding,
+            d_diffusion_embedding,
+            is_unconditional,
+            n_diffusion_steps,
+            schedule,
+            beta_start,
+            beta_end,
     ):
         super().__init__()
 
@@ -56,7 +56,7 @@ class BackboneCSDI(nn.Module):
 
         # parameters for diffusion models
         if schedule == "quad":
-            self.beta = np.linspace(beta_start**0.5, beta_end**0.5, self.n_diffusion_steps) ** 2
+            self.beta = np.linspace(beta_start ** 0.5, beta_end ** 0.5, self.n_diffusion_steps) ** 2
         elif schedule == "linear":
             self.beta = np.linspace(beta_start, beta_end, self.n_diffusion_steps)
         else:
@@ -93,7 +93,7 @@ class BackboneCSDI(nn.Module):
 
         current_alpha = self.alpha_torch[t]  # (B,1,1)
         noise = torch.randn_like(observed_data)
-        noisy_data = (current_alpha**0.5) * observed_data + (1.0 - current_alpha) ** 0.5 * noise
+        noisy_data = (current_alpha ** 0.5) * observed_data + (1.0 - current_alpha) ** 0.5 * noise
 
         total_input = self.set_input_to_diffmodel(noisy_data, observed_data, cond_mask)
 
@@ -102,7 +102,7 @@ class BackboneCSDI(nn.Module):
         target_mask = indicating_mask
         residual = (noise - predicted) * target_mask
         num_eval = target_mask.sum()
-        loss = (residual**2).sum() / (num_eval if num_eval > 0 else 1)
+        loss = (residual ** 2).sum() / (num_eval if num_eval > 0 else 1)
         return loss
 
     def forward(self, observed_data, cond_mask, side_info, n_sampling_times):

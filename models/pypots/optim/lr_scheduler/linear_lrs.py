@@ -52,12 +52,12 @@ class LinearLR(LRScheduler):
     """
 
     def __init__(
-        self,
-        start_factor=1.0 / 3,
-        end_factor=1.0,
-        total_iters=5,
-        last_epoch=-1,
-        verbose=False,
+            self,
+            start_factor=1.0 / 3,
+            end_factor=1.0,
+            total_iters=5,
+            last_epoch=-1,
+            verbose=False,
     ):
         super().__init__(last_epoch, verbose)
         if start_factor > 1.0 or start_factor < 0:
@@ -85,9 +85,10 @@ class LinearLR(LRScheduler):
         return [
             group["lr"]
             * (
-                1.0
-                + (self.end_factor - self.start_factor)
-                / (self.total_iters * self.start_factor + (self.last_epoch - 1) * (self.end_factor - self.start_factor))
+                    1.0
+                    + (self.end_factor - self.start_factor)
+                    / (self.total_iters * self.start_factor + (self.last_epoch - 1) * (
+                        self.end_factor - self.start_factor))
             )
             for group in self.optimizer.param_groups
         ]
@@ -96,8 +97,8 @@ class LinearLR(LRScheduler):
         return [
             base_lr
             * (
-                self.start_factor
-                + (self.end_factor - self.start_factor) * min(self.total_iters, self.last_epoch) / self.total_iters
+                    self.start_factor
+                    + (self.end_factor - self.start_factor) * min(self.total_iters, self.last_epoch) / self.total_iters
             )
             for base_lr in self.base_lrs
         ]

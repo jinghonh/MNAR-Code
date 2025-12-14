@@ -16,8 +16,8 @@ from .logging import logger
 
 
 def check_path(
-    path: str,
-    check_exists: bool = False,
+        path: str,
+        check_exists: bool = False,
 ) -> str:
     """Check the given path and return the absolute path.
 
@@ -41,7 +41,7 @@ def check_path(
     else:
         checked_path = path
 
-    checked_path = os.path.abspath(checked_path)   #转换绝对路径
+    checked_path = os.path.abspath(checked_path)  # 转换绝对路径
 
     if check_exists:
         assert os.path.exists(
@@ -144,7 +144,7 @@ def determine_data_home():
     # read data_home from the config file
     # data_home may be changed by users, hence not necessarily equal to the default path
     config = read_configs()
-    data_home_path = config.get("path", "data_home")   #data_home = /public/home/m202320770/exp/Dataset
+    data_home_path = config.get("path", "data_home")  # data_home = /public/home/m202320770/exp/Dataset
     # 获取根目录
     project_root = config.get("path", "project_root")
     # 判断根目录下是否存在Dataset文件夹
@@ -168,7 +168,7 @@ def migrate(old_path: str, new_path: str) -> None:
         The new path of the dataset.
 
     """
-    
+
     # check both old_path and new_path
     old_path = check_path(old_path, check_exists=True)
     new_path = check_path(new_path)

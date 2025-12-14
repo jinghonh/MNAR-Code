@@ -112,14 +112,14 @@ class CsdiResidualBlock(nn.Module):
 
 class CsdiDiffusionModel(nn.Module):
     def __init__(
-        self,
-        n_diffusion_steps,
-        d_diffusion_embedding,
-        d_input,
-        d_side,
-        n_channels,
-        n_heads,
-        n_layers,
+            self,
+            n_diffusion_steps,
+            d_diffusion_embedding,
+            d_input,
+            d_side,
+            n_channels,
+            n_heads,
+            n_layers,
     ):
         super().__init__()
         self.diffusion_embedding = CsdiDiffusionEmbedding(

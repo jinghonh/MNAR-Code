@@ -62,11 +62,11 @@ class BackboneRITS(nn.Module):
     """
 
     def __init__(
-        self,
-        n_steps: int,
-        n_features: int,
-        rnn_hidden_size: int,
-        training_loss: Criterion = MAE(),
+            self,
+            n_steps: int,
+            n_features: int,
+            rnn_hidden_size: int,
+            training_loss: Criterion = MAE(),
     ):
         super().__init__()
         self.n_steps = n_steps
@@ -182,11 +182,11 @@ class BackboneBRITS(nn.Module):
     """
 
     def __init__(
-        self,
-        n_steps: int,
-        n_features: int,
-        rnn_hidden_size: int,
-        training_loss: Criterion = MAE(),
+            self,
+            n_steps: int,
+            n_features: int,
+            rnn_hidden_size: int,
+            training_loss: Criterion = MAE(),
     ):
         super().__init__()
         # data settings

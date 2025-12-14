@@ -26,9 +26,9 @@ class AutoCorrelation(AttentionOperator):
     """
 
     def __init__(
-        self,
-        factor=1,
-        attention_dropout=0.1,
+            self,
+            factor=1,
+            attention_dropout=0.1,
     ):
         super().__init__()
         self.factor = factor
@@ -126,12 +126,12 @@ class AutoCorrelation(AttentionOperator):
         return delays_agg
 
     def forward(
-        self,
-        q: torch.Tensor,
-        k: torch.Tensor,
-        v: torch.Tensor,
-        attn_mask: Optional[torch.Tensor] = None,
-        **kwargs,
+            self,
+            q: torch.Tensor,
+            k: torch.Tensor,
+            v: torch.Tensor,
+            attn_mask: Optional[torch.Tensor] = None,
+            **kwargs,
     ) -> Tuple[torch.Tensor, torch.Tensor]:
         # q, k, v all have 4 dimensions [batch_size, n_steps, n_heads, d_tensor]
         # d_tensor could be d_q, d_k, d_v
@@ -215,14 +215,14 @@ class AutoformerEncoderLayer(nn.Module):
     """Autoformer encoder layer with the progressive decomposition architecture."""
 
     def __init__(
-        self,
-        attn_opt: AttentionOperator,
-        d_model: int,
-        n_heads: int,
-        d_ffn: int,
-        moving_avg: int = 25,
-        dropout: float = 0.1,
-        activation="relu",
+            self,
+            attn_opt: AttentionOperator,
+            d_model: int,
+            n_heads: int,
+            d_ffn: int,
+            moving_avg: int = 25,
+            dropout: float = 0.1,
+            activation="relu",
     ):
         super().__init__()
         d_ffn = d_ffn or 4 * d_model
@@ -257,16 +257,16 @@ class AutoformerDecoderLayer(nn.Module):
     """
 
     def __init__(
-        self,
-        self_attn_opt,
-        cross_attn_opt,
-        d_model,
-        n_heads,
-        d_out,
-        d_ff=None,
-        moving_avg=25,
-        dropout=0.1,
-        activation="relu",
+            self,
+            self_attn_opt,
+            cross_attn_opt,
+            d_model,
+            n_heads,
+            d_out,
+            d_ff=None,
+            moving_avg=25,
+            dropout=0.1,
+            activation="relu",
     ):
         super().__init__()
         d_ff = d_ff or 4 * d_model

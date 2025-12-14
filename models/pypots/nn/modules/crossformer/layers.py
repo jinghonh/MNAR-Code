@@ -19,35 +19,35 @@ class TwoStageAttentionLayer(nn.Module):
     """
 
     def __init__(
-        self,
-        seg_num,
-        factor,
-        d_model,
-        n_heads,
-        d_k,
-        d_v,
-        d_ff=None,
-        dropout=0.1,
-        attn_dropout=0.1,
+            self,
+            seg_num,
+            factor,
+            d_model,
+            n_heads,
+            d_k,
+            d_v,
+            d_ff=None,
+            dropout=0.1,
+            attn_dropout=0.1,
     ):
         super().__init__()
         d_ff = 4 * d_model if d_ff is None else d_ff
         self.time_attention = MultiHeadAttention(
-            ScaledDotProductAttention(d_k**0.5, attn_dropout),
+            ScaledDotProductAttention(d_k ** 0.5, attn_dropout),
             d_model,
             n_heads,
             d_k,
             d_v,
         )
         self.dim_sender = MultiHeadAttention(
-            ScaledDotProductAttention(d_k**0.5, attn_dropout),
+            ScaledDotProductAttention(d_k ** 0.5, attn_dropout),
             d_model,
             n_heads,
             d_k,
             d_v,
         )
         self.dim_receiver = MultiHeadAttention(
-            ScaledDotProductAttention(d_k**0.5, attn_dropout),
+            ScaledDotProductAttention(d_k ** 0.5, attn_dropout),
             d_model,
             n_heads,
             d_k,
@@ -114,7 +114,7 @@ class SegMerging(nn.Module):
 
         seg_to_merge = []
         for i in range(self.win_size):
-            seg_to_merge.append(x[:, :, i :: self.win_size, :])
+            seg_to_merge.append(x[:, :, i:: self.win_size, :])
         x = torch.cat(seg_to_merge, -1)
 
         x = self.norm(x)
@@ -125,15 +125,15 @@ class SegMerging(nn.Module):
 
 class ScaleBlock(nn.Module):
     def __init__(
-        self,
-        win_size,
-        d_model,
-        n_heads,
-        d_ff,
-        depth,
-        dropout,
-        seg_num,
-        factor,
+            self,
+            win_size,
+            d_model,
+            n_heads,
+            d_ff,
+            depth,
+            dropout,
+            seg_num,
+            factor,
     ):
         super().__init__()
 

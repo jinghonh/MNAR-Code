@@ -61,9 +61,9 @@ def load(dataset_name: str, use_cache: bool = True) -> dict:
     assert dataset_name in AVAILABLE_DATASETS, (
         f'The given dataset name "{dataset_name}" is not in the database. '
         f"Please fetch the full list of the available dataset_profiles with tsdb.list()"
-    )   #判断要加载的数据集名称是否在AVAILABLE_DATASETS里
+    )  # 判断要加载的数据集名称是否在AVAILABLE_DATASETS里
 
-    profile_dir = dataset_name if "ucr_uea_" not in dataset_name else "ucr_uea_datasets" 
+    profile_dir = dataset_name if "ucr_uea_" not in dataset_name else "ucr_uea_datasets"
     logger.info(
         f"You're using dataset {dataset_name}, please cite it properly in your work. "
         f"You can find its reference information at the below link: \n"
@@ -72,18 +72,17 @@ def load(dataset_name: str, use_cache: bool = True) -> dict:
 
     dataset_saving_path = os.path.join(CACHED_DATASET_DIR, dataset_name)
     if not os.path.exists(
-        dataset_saving_path
+            dataset_saving_path
     ):  # if the dataset is not cached, then download it
         download_and_extract(dataset_name, dataset_saving_path)
-    
 
     # if cached, then load directly
     cache_path = os.path.join(dataset_saving_path, dataset_name + "_cache.pkl")
-    if os.path.exists(cache_path) and use_cache==True:
+    if os.path.exists(cache_path) and use_cache == True:
         logger.info(
             f"Dataset {dataset_name} has already been cached. Loading from cache directly..."
         )
-        result = pickle_load(cache_path)    #从文件中加载之前使用 pickle 序列化的对象
+        result = pickle_load(cache_path)  # 从文件中加载之前使用 pickle 序列化的对象
     else:
         try:
             if dataset_name == "physionet_2012":
@@ -179,7 +178,7 @@ def delete_cache(dataset_name: str = None, only_pickle: bool = False) -> None:
             if only_pickle:
                 for cached_dataset in os.listdir(CACHED_DATASET_DIR):
                     for file in os.listdir(
-                        os.path.join(CACHED_DATASET_DIR, cached_dataset)
+                            os.path.join(CACHED_DATASET_DIR, cached_dataset)
                     ):
                         if file.endswith(".pkl"):
                             purge_path(
@@ -190,7 +189,7 @@ def delete_cache(dataset_name: str = None, only_pickle: bool = False) -> None:
                 os.makedirs(CACHED_DATASET_DIR)
         else:
             assert (
-                dataset_name in AVAILABLE_DATASETS
+                    dataset_name in AVAILABLE_DATASETS
             ), f"{dataset_name} is not available in TSDB, so it has no cache. Please check your dataset name."
             if only_pickle:
                 for file in os.listdir(os.path.join(CACHED_DATASET_DIR, dataset_name)):

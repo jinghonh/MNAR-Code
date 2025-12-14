@@ -48,17 +48,17 @@ def random_masking_3D(xb, mask_ratio):
 
 class BackboneTSLANet(nn.Module):
     def __init__(
-        self,
-        task_name: str,
-        seq_len: int,
-        num_channels: int,
-        pred_len: int,
-        n_layers: int,
-        patch_size: int,
-        emb_dim: int,
-        dropout: float,
-        mask_ratio: float,
-        num_classes: int = None,
+            self,
+            task_name: str,
+            seq_len: int,
+            num_channels: int,
+            pred_len: int,
+            n_layers: int,
+            patch_size: int,
+            emb_dim: int,
+            dropout: float,
+            mask_ratio: float,
+            num_classes: int = None,
     ):
         super().__init__()
 

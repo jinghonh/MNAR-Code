@@ -19,14 +19,12 @@ models_dir = os.path.join(script_dir, 'models')
 if models_dir not in sys.path:
     sys.path.insert(0, models_dir)
 
-
 import numpy as np
 import pandas as pd
 from pathlib import Path
 import torch
 import os
 from typing import Optional
-
 
 # 导入项目中的数据管理工具
 from src.utils.data_manager import DataManager
@@ -46,12 +44,12 @@ MISSING_RATE = 0.2  # 对应文件夹中的 _10
 # DEVICE = "cuda:0" if torch.cuda.is_available() else "cpu"
 DEVICE = "cuda:0"
 EPOCHS = 120  # 训练轮数
-PATIENCE = 30 # 早停耐心轮数
+PATIENCE = 30  # 早停耐心轮数
 BATCH_SIZE = 128
 LATENT_SCALE = 1.5  # 缩放因子用于控制 latent 维度，兼顾表达与速度
 
 # 结果保存路径
-RESULT_SAVE_DIR = Path(f"results/gnrgpvae/{DATASET_NAME}/{MISSING_TYPE}_{int(MISSING_RATE*100)}")
+RESULT_SAVE_DIR = Path(f"results/gnrgpvae/{DATASET_NAME}/{MISSING_TYPE}_{int(MISSING_RATE * 100)}")
 RESULT_SAVE_DIR.mkdir(parents=True, exist_ok=True)
 # ######################################################################################################
 
@@ -102,6 +100,7 @@ def _load_missing_mask(mask_path: Path, fallback_source: str) -> pd.DataFrame:
         mask.set_index(['source', 'datetime'], inplace=True)
     mask.sort_index(inplace=True)
     return mask
+
 
 # --------------------------------------------------------------------------------------
 # 数据对齐与筛选核心逻辑 (v3 - 可选按站点)
@@ -172,15 +171,14 @@ test_set_pypots = {"X": test_mnar.values[:, np.newaxis, :]}
 print("数据已转换为pypots格式。")
 print("-" * 80)
 
-
 # 3. --- 模型初始化 ---
 print("开始初始化GNR-GP-VAE模型...")
 gnrgpvae = GNRGPVAE(
     n_steps=train_set_pypots["X"].shape[1],
     n_features=n_features,
     latent_dim=max(1, int(n_features * LATENT_SCALE)),  # 潜变量维度，按缩放因子控制
-    encoder_sizes=(64, 128),   # 编码器网络结构
-    decoder_sizes=(128, 64),   # 解码器网络结构
+    encoder_sizes=(64, 128),  # 编码器网络结构
+    decoder_sizes=(128, 64),  # 解码器网络结构
     gamma=1.0,
     discriminator_hidden_sizes=(128, 64),
     discriminator_conv_kernel_size=7,
@@ -193,13 +191,11 @@ gnrgpvae = GNRGPVAE(
 print("模型初始化完成。")
 print("-" * 80)
 
-
 # 4. --- 模型训练 ---
 print("开始模型训练...")
 gnrgpvae.fit(train_set=train_set_pypots, val_set=val_set_pypots)
 print("模型训练完成。")
 print("-" * 80)
-
 
 # 5. --- 模型评估与结果保存 ---
 print("开始在测试集上进行评估...")
@@ -228,7 +224,6 @@ print(f"  MSE: {mse:.4f}")
 print(f"  MRE: {mre:.4f}")
 print("-" * 80)
 
-
 # 保存结果
 print("开始保存结果...")
 # 1. 保存模型
@@ -249,6 +244,7 @@ metrics = {
 }
 metrics_save_path = RESULT_SAVE_DIR / "metrics.json"
 import json
+
 with open(metrics_save_path, 'w') as f:
     json.dump(metrics, f, indent=4)
 print(f"  ✓ 评估指标已保存到: {metrics_save_path}")

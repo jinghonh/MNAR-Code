@@ -39,21 +39,21 @@ SUPPORTED_TASKS = [
 
 class BackboneTimeLLM(nn.Module):
     def __init__(
-        self,
-        n_steps,
-        n_features,
-        n_pred_steps,
-        n_layers,
-        patch_size,
-        patch_stride,
-        d_model,
-        d_ffn,
-        d_llm,
-        n_heads,
-        llm_model_type,
-        dropout,
-        domain_prompt_content: str,
-        task_name: str,
+            self,
+            n_steps,
+            n_features,
+            n_pred_steps,
+            n_layers,
+            patch_size,
+            patch_stride,
+            d_model,
+            d_ffn,
+            d_llm,
+            n_heads,
+            llm_model_type,
+            dropout,
+            domain_prompt_content: str,
+            task_name: str,
     ):
         super().__init__()
         self.n_features = n_features
@@ -223,7 +223,7 @@ class BackboneTimeLLM(nn.Module):
         dec_out = dec_out.permute(0, 1, 3, 2).contiguous()
 
         if self.task_name in ["long_term_forecast", "short_term_forecast", "imputation"]:
-            dec_out = self.output_projection(dec_out[:, :, :, -self.n_patches :])
+            dec_out = self.output_projection(dec_out[:, :, :, -self.n_patches:])
         else:
             raise NotImplementedError
 

@@ -37,12 +37,12 @@ class Adadelta(Optimizer):
     """
 
     def __init__(
-        self,
-        lr: float = 0.01,
-        rho: float = 0.9,
-        eps: float = 1e-08,
-        weight_decay: float = 0.01,
-        lr_scheduler: Optional[LRScheduler] = None,
+            self,
+            lr: float = 0.01,
+            rho: float = 0.9,
+            eps: float = 1e-08,
+            weight_decay: float = 0.01,
+            lr_scheduler: Optional[LRScheduler] = None,
     ):
         super().__init__(lr, lr_scheduler)
         self.rho = rho

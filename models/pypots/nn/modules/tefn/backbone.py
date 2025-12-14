@@ -13,11 +13,11 @@ from .layers import EvidenceMachineKernel
 
 class BackboneTEFN(nn.Module):
     def __init__(
-        self,
-        n_steps,
-        n_features,
-        n_pred_steps,
-        n_fod,
+            self,
+            n_steps,
+            n_features,
+            n_pred_steps,
+            n_fod,
     ):
         super().__init__()
 

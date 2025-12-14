@@ -26,11 +26,11 @@ def reverse_tensor(tensor_: torch.Tensor) -> torch.Tensor:
 
 class MultiRNNCell(nn.Module):
     def __init__(
-        self,
-        cell_type: str,
-        n_layer: int,
-        d_input: int,
-        d_hidden: int,
+            self,
+            cell_type: str,
+            n_layer: int,
+            d_input: int,
+            d_hidden: int,
     ):
         super().__init__()
         self.cell_type = cell_type
@@ -94,11 +94,11 @@ class MultiRNNCell(nn.Module):
 
 class CrliGenerator(nn.Module):
     def __init__(
-        self,
-        n_layers: int,
-        n_features: int,
-        d_hidden: int,
-        cell_type: str,
+            self,
+            n_layers: int,
+            n_features: int,
+            d_hidden: int,
+            cell_type: str,
     ):
         super().__init__()
         self.f_rnn = MultiRNNCell(cell_type, n_layers, n_features, d_hidden)
@@ -115,9 +115,9 @@ class CrliGenerator(nn.Module):
 
 class CrliDiscriminator(nn.Module):
     def __init__(
-        self,
-        cell_type: str,
-        d_input: int,
+            self,
+            cell_type: str,
+            d_input: int,
     ):
         super().__init__()
         self.cell_type = cell_type
@@ -134,10 +134,10 @@ class CrliDiscriminator(nn.Module):
         self.output_layer = nn.Linear(32, d_input)
 
     def forward(
-        self,
-        X: torch.Tensor,
-        missing_mask: torch.Tensor,
-        imputation_latent: torch.Tensor,
+            self,
+            X: torch.Tensor,
+            missing_mask: torch.Tensor,
+            imputation_latent: torch.Tensor,
     ) -> torch.Tensor:
         imputed_X = (X * missing_mask) + (imputation_latent * (1 - missing_mask))
 
@@ -188,11 +188,11 @@ class CrliDiscriminator(nn.Module):
 
 class CrliDecoder(nn.Module):
     def __init__(
-        self,
-        n_steps: int,
-        d_input: int,
-        d_output: int,
-        fcn_output_dims: list = None,
+            self,
+            n_steps: int,
+            d_input: int,
+            d_output: int,
+            fcn_output_dims: list = None,
     ):
         super().__init__()
         self.n_steps = n_steps

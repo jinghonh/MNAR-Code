@@ -38,7 +38,7 @@ def get_cluster_members(test_data: np.ndarray, class_predictions: np.ndarray) ->
 
 
 def clusters_for_plotting(
-    cluster_members: Dict[int, np.ndarray],
+        cluster_members: Dict[int, np.ndarray],
 ) -> Dict[int, dict]:
     """
     Organize clustered arrays into format ready for plotting.
@@ -226,10 +226,10 @@ def plot_cluster_means(cluster_means: Dict[int, dict]) -> None:
                         ".-",  # mean as solid line
                         color=colors[y_values],
                         label="Cluster %i mean (n = %d)"
-                        % (
-                            y_values,
-                            y[y_values]["n"],
-                        ),  # legend will include cluster size
+                              % (
+                                  y_values,
+                                  y[y_values]["n"],
+                              ),  # legend will include cluster size
                     )
 
                 if val in ("CI_low", "CI_high"):

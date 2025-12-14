@@ -35,12 +35,12 @@ class SaitsEmbedding(nn.Module):
     """
 
     def __init__(
-        self,
-        d_in: int,
-        d_out: int,
-        with_pos: bool,
-        n_max_steps: int = 1000,
-        dropout: float = 0,
+            self,
+            d_in: int,
+            d_out: int,
+            with_pos: bool,
+            n_max_steps: int = 1000,
+            dropout: float = 0,
     ):
         super().__init__()
         self.with_pos = with_pos

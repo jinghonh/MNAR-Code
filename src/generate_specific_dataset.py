@@ -20,13 +20,13 @@ from utils.data_manager import DataManager, create_missing_mask
 
 
 def generate_dataset(
-    dataset_name: str = 'PRSA',
-    base_dir: str = 'data/processed',
-    missing_type: str = 'SC-MNAR',
-    missing_rate: float = 0.2,
-    missing_params: dict = None,
-    target_columns: list = None,
-    seed: int = 42
+        dataset_name: str = 'PRSA',
+        base_dir: str = 'data/processed',
+        missing_type: str = 'SC-MNAR',
+        missing_rate: float = 0.2,
+        missing_params: dict = None,
+        target_columns: list = None,
+        seed: int = 42
 ):
     """
     为指定配置生成并保存数据集
@@ -36,9 +36,9 @@ def generate_dataset(
     if target_columns is None:
         target_columns = ['PM2.5', 'PM10', 'SO2', 'NO2', 'CO', 'O3']
 
-    print(f"\n{'='*80}")
-    print(f"开始生成数据集: {dataset_name} / {missing_type}_{int(missing_rate*100)}")
-    print(f"{'='*80}")
+    print(f"\n{'=' * 80}")
+    print(f"开始生成数据集: {dataset_name} / {missing_type}_{int(missing_rate * 100)}")
+    print(f"{'=' * 80}")
 
     data_manager = DataManager(base_dir=base_dir)
 
@@ -75,7 +75,7 @@ def generate_dataset(
     train_mnar = df_mnar.loc[train_complete.index]
     val_mnar = df_mnar.loc[val_complete.index]
     test_mnar = df_mnar.loc[test_complete.index]
-    
+
     # 使用从完整数据中得到的相同scaler进行标准化
     train_mnar_scaled, val_mnar_scaled, test_mnar_scaled, _ = \
         data_manager.standardize_with_scaler(
@@ -90,10 +90,10 @@ def generate_dataset(
     mask_test = create_missing_mask(test_complete, test_mnar_scaled)
     missing_mask = data_manager.reconstruct_df(mask_train, mask_val, mask_test)
     print("  ✓ 缺失掩码创建完成。")
-    
+
     # 5. 保存生成的数据集
     print("\n步骤5: 保存数据集...")
-    
+
     # 准备元数据
     mnar_metadata = complete_metadata.copy()
     mnar_metadata.update({
@@ -114,7 +114,7 @@ def generate_dataset(
         metadata=mnar_metadata
     )
     print(f"  ✓ 数据集成功保存到: {saved_dir}")
-    print("\n" + "="*80)
+    print("\n" + "=" * 80)
 
 
 if __name__ == "__main__":
@@ -131,6 +131,7 @@ if __name__ == "__main__":
         seed=42
     )
 
+
 # 添加以下代码，使得脚本可以通过exec直接运行
 def main():
     generate_dataset(
@@ -144,5 +145,6 @@ def main():
         },
         seed=42
     )
+
 
 main()

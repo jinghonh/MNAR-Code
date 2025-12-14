@@ -23,18 +23,18 @@ from ....nn.modules.informer import InformerEncoder, InformerDecoder
 
 class FEDformerEncoder(nn.Module):
     def __init__(
-        self,
-        n_steps,
-        n_layers,
-        d_model,
-        n_heads,
-        d_ffn,
-        moving_avg_window_size,
-        dropout,
-        version="Fourier",
-        modes=32,
-        mode_select="random",
-        activation="relu",
+            self,
+            n_steps,
+            n_layers,
+            d_model,
+            n_heads,
+            d_ffn,
+            moving_avg_window_size,
+            dropout,
+            version="Fourier",
+            modes=32,
+            mode_select="random",
+            activation="relu",
     ):
         super().__init__()
 
@@ -74,20 +74,20 @@ class FEDformerEncoder(nn.Module):
 
 class FEDformerDecoder(nn.Module):
     def __init__(
-        self,
-        n_steps,
-        n_pred_steps,
-        n_layers,
-        n_heads,
-        d_model,
-        d_ffn,
-        d_output,
-        moving_avg_window_size,
-        dropout,
-        version="Fourier",
-        modes=32,
-        mode_select="random",
-        activation="relu",
+            self,
+            n_steps,
+            n_pred_steps,
+            n_layers,
+            n_heads,
+            d_model,
+            d_ffn,
+            d_output,
+            moving_avg_window_size,
+            dropout,
+            version="Fourier",
+            modes=32,
+            mode_select="random",
+            activation="relu",
     ):
         super().__init__()
 

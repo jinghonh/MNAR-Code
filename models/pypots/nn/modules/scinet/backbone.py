@@ -18,21 +18,21 @@ from .layers import EncoderTree
 
 class BackboneSCINet(nn.Module):
     def __init__(
-        self,
-        n_out_steps,
-        n_in_steps,
-        n_in_features,
-        d_hidden,
-        n_stacks,
-        n_levels,
-        n_decoder_layers,
-        n_groups,
-        kernel_size=5,
-        dropout: float = 0.5,
-        concat_len: int = 0,
-        pos_enc: bool = False,
-        modified: bool = True,
-        single_step_output_One: bool = False,
+            self,
+            n_out_steps,
+            n_in_steps,
+            n_in_features,
+            d_hidden,
+            n_stacks,
+            n_levels,
+            n_decoder_layers,
+            n_groups,
+            kernel_size=5,
+            dropout: float = 0.5,
+            concat_len: int = 0,
+            pos_enc: bool = False,
+            modified: bool = True,
+            single_step_output_One: bool = False,
     ):
         super().__init__()
 
@@ -50,7 +50,7 @@ class BackboneSCINet(nn.Module):
         self.single_step_output_One = single_step_output_One
         self.n_decoder_layers = n_decoder_layers
         assert (
-            self.n_in_steps % (np.power(2, self.n_levels)) == 0
+                self.n_in_steps % (np.power(2, self.n_levels)) == 0
         )  # evenly divided the input length into two parts. (e.g., 32 -> 16 -> 8 -> 4 for 3 levels)
 
         self.blocks1 = EncoderTree(
@@ -172,11 +172,11 @@ class BackboneSCINet(nn.Module):
                 output = torch.zeros(x.shape, dtype=x.dtype).to(x.device)
                 for i, div_layer in enumerate(div_projection):
                     div_x = x[
-                        :,
-                        :,
-                        i * self.div_len : min(i * self.div_len + self.overlap_len, self.n_in_steps),
-                    ]
-                    output[:, :, i * self.div_len : (i + 1) * self.div_len] = div_layer(div_x)
+                            :,
+                            :,
+                            i * self.div_len: min(i * self.div_len + self.overlap_len, self.n_in_steps),
+                            ]
+                    output[:, :, i * self.div_len: (i + 1) * self.div_len] = div_layer(div_x)
                 x = output
             x = self.projection1(x)
             x = x.permute(0, 2, 1)
@@ -187,7 +187,7 @@ class BackboneSCINet(nn.Module):
         elif self.stacks == 2:
             MidOutPut = x
             if self.concat_len:
-                x = torch.cat((res1[:, -self.concat_len :, :], x), dim=1)
+                x = torch.cat((res1[:, -self.concat_len:, :], x), dim=1)
             else:
                 x = torch.cat((res1, x), dim=1)
 

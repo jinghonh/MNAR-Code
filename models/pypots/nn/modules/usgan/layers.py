@@ -32,11 +32,11 @@ class UsganDiscriminator(nn.Module):
     """
 
     def __init__(
-        self,
-        n_features: int,
-        rnn_hidden_size: int,
-        hint_rate: float = 0.7,
-        dropout_rate: float = 0.0,
+            self,
+            n_features: int,
+            rnn_hidden_size: int,
+            hint_rate: float = 0.7,
+            dropout_rate: float = 0.0,
     ):
         super().__init__()
         self.hint_rate = hint_rate
@@ -45,9 +45,9 @@ class UsganDiscriminator(nn.Module):
         self.read_out = nn.Linear(rnn_hidden_size * 2, n_features)
 
     def forward(
-        self,
-        imputed_X: torch.Tensor,
-        missing_mask: torch.Tensor,
+            self,
+            imputed_X: torch.Tensor,
+            missing_mask: torch.Tensor,
     ) -> torch.Tensor:
         """Forward processing of USGAN Discriminator.
 

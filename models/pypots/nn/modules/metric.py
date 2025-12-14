@@ -22,9 +22,9 @@ class PR_AUC(Criterion):
         self.pos_label = pos_label
 
     def forward(
-        self,
-        logits: torch.Tensor,
-        targets: torch.Tensor,
+            self,
+            logits: torch.Tensor,
+            targets: torch.Tensor,
     ) -> torch.Tensor:
         assert len(logits.shape) == 2 and logits.shape[1] > 1
         probabilities = torch.softmax(logits, dim=1).cpu().numpy()
@@ -42,9 +42,9 @@ class ROC_AUC(Criterion):
         self.pos_label = pos_label
 
     def forward(
-        self,
-        logits: torch.Tensor,
-        targets: torch.Tensor,
+            self,
+            logits: torch.Tensor,
+            targets: torch.Tensor,
     ) -> torch.Tensor:
         probabilities = torch.softmax(logits, dim=1).cpu().numpy()
         targets = targets.cpu().numpy()
@@ -57,9 +57,9 @@ class Accuracy(Criterion):
         super().__init__(lower_better=False)
 
     def forward(
-        self,
-        logits: torch.Tensor,
-        targets: torch.Tensor,
+            self,
+            logits: torch.Tensor,
+            targets: torch.Tensor,
     ) -> torch.Tensor:
         probabilities = torch.softmax(logits, dim=1).cpu().numpy()
         class_predictions = np.argmax(probabilities, axis=1)

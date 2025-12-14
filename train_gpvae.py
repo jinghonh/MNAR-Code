@@ -20,15 +20,12 @@ models_dir = os.path.join(script_dir, 'models')
 if models_dir not in sys.path:
     sys.path.insert(0, models_dir)
 
-
 import numpy as np
 import pandas as pd
 from pathlib import Path
 import torch
 import os
 from typing import Optional
-
-
 
 # 导入项目中的数据管理工具
 from src.utils.data_manager import DataManager
@@ -46,16 +43,16 @@ MISSING_TYPE = "MBOV-High"  # 根据您的数据集文件夹名称进行修改
 MISSING_RATE = 0.2  # 对应文件夹中的 _10
 
 # 模型与训练配置
-DEVICE = "cuda:0" 
+DEVICE = "cuda:0"
 EPOCHS = 10  # 训练轮数
-PATIENCE = 8 # 早停耐心轮数
+PATIENCE = 8  # 早停耐心轮数
 BATCH_SIZE = 128
 # NUM_WORKERS = min(4, os.cpu_count() or 1)
-NUM_WORKERS = 4
+NUM_WORKERS = 0
 PIN_MEMORY = "cuda" in DEVICE
 
 # 结果保存路径
-RESULT_SAVE_DIR = Path(f"results/gpvae/{DATASET_NAME}/{MISSING_TYPE}_{int(MISSING_RATE*100)}")
+RESULT_SAVE_DIR = Path(f"results/gpvae/{DATASET_NAME}/{MISSING_TYPE}_{int(MISSING_RATE * 100)}")
 RESULT_SAVE_DIR.mkdir(parents=True, exist_ok=True)
 # ######################################################################################################
 
@@ -112,6 +109,7 @@ def _load_missing_mask(mask_path: Path, fallback_source: str) -> pd.DataFrame:
     mask.sort_index(inplace=True)
     return mask
 
+
 # --------------------------------------------------------------------------------------
 # 数据对齐与筛选核心逻辑 (v3 - 可选按站点)
 # --------------------------------------------------------------------------------------
@@ -149,9 +147,9 @@ val_comp = val_comp_site.loc[val_indices]
 test_comp = test_comp_site.loc[test_indices]
 # 确保每个分区的 complete 与 MNAR 索引完全一致，否则验证集的 loss 将不可靠
 for label, comp_df, mnar_df in (
-    ("训练", train_comp, train_mnar),
-    ("验证", val_comp, val_mnar),
-    ("测试", test_comp, test_mnar),
+        ("训练", train_comp, train_mnar),
+        ("验证", val_comp, val_mnar),
+        ("测试", test_comp, test_mnar),
 ):
     if not comp_df.index.equals(mnar_df.index):
         raise RuntimeError(f"{label}集的 complete 与 MNAR 索引不一致，无法保证模型评估的 ground truth 正确。")
@@ -189,15 +187,14 @@ test_set_pypots = {"X": test_mnar.values[:, np.newaxis, :]}
 print("数据已转换为pypots格式。")
 print("-" * 80)
 
-
 # 3. --- 模型初始化 ---
 print("开始初始化GP-VAE模型...")
 gpvae = GPVAE(
     n_steps=train_set_pypots["X"].shape[1],
     n_features=n_features,
     latent_size=n_features * 3,  # 潜变量维度，可以调整
-    encoder_sizes=(64, 128),   # 编码器网络结构
-    decoder_sizes=(128, 64),   # 解码器网络结构
+    encoder_sizes=(64, 128),  # 编码器网络结构
+    decoder_sizes=(128, 64),  # 解码器网络结构
     batch_size=BATCH_SIZE,
     epochs=EPOCHS,
     patience=PATIENCE,
@@ -209,13 +206,11 @@ gpvae = GPVAE(
 print("模型初始化完成。")
 print("-" * 80)
 
-
 # 4. --- 模型训练 ---
 print("开始模型训练...")
 gpvae.fit(train_set=train_set_pypots, val_set=val_set_pypots)
 print("模型训练完成。")
 print("-" * 80)
-
 
 # 5. --- 模型评估与结果保存 ---
 print("开始在测试集上进行评估...")
@@ -244,7 +239,6 @@ print(f"  MSE: {mse:.4f}")
 print(f"  MRE: {mre:.4f}")
 print("-" * 80)
 
-
 # 保存结果
 print("开始保存结果...")
 # 1. 保存模型
@@ -270,6 +264,7 @@ metrics = {
 }
 metrics_save_path = RESULT_SAVE_DIR / "metrics.json"
 import json
+
 with open(metrics_save_path, 'w') as f:
     json.dump(metrics, f, indent=4)
 print(f"  ✓ 评估指标已保存到: {metrics_save_path}")

@@ -15,10 +15,10 @@ from ..utils.sliding import sliding_window
 
 
 def preprocess_italy_air_quality(
-    rate,
-    n_steps,
-    pattern: str = "point",
-    **kwargs,
+        rate,
+        n_steps,
+        pattern: str = "point",
+        **kwargs,
 ) -> dict:
     """Load and preprocess the dataset Italy Air Quality.
 
@@ -53,7 +53,7 @@ def preprocess_italy_air_quality(
     all_n_steps = len(df)
     val_test_len = round(all_n_steps * 0.2)
     train_set = df[: -2 * val_test_len]
-    val_set = df[-2 * val_test_len : -val_test_len]
+    val_set = df[-2 * val_test_len: -val_test_len]
     test_set = df[-val_test_len:]
 
     scaler = StandardScaler()

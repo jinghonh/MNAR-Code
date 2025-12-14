@@ -17,15 +17,15 @@ from ..informer.autoencoder import InformerEncoder
 
 class AutoformerEncoder(nn.Module):
     def __init__(
-        self,
-        n_layers,
-        d_model,
-        n_heads,
-        d_ffn,
-        factor,
-        moving_avg_window_size,
-        dropout,
-        activation="relu",
+            self,
+            n_layers,
+            d_model,
+            n_heads,
+            d_ffn,
+            factor,
+            moving_avg_window_size,
+            dropout,
+            activation="relu",
     ):
         super().__init__()
 

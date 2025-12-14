@@ -17,9 +17,9 @@ from ...utils.logging import logger
 
 
 def save_dict_into_h5(
-    data_dict: dict,
-    saving_path: str,
-    file_name: Optional[str] = None,
+        data_dict: dict,
+        saving_path: str,
+        file_name: Optional[str] = None,
 ) -> None:
     """Save the given data (in a dictionary) into the given h5 file.
 
@@ -82,7 +82,7 @@ def save_dict_into_h5(
 
 
 def load_dict_from_h5(
-    file_path: str,
+        file_path: str,
 ) -> dict:
     """Load the data from the given h5 file and return as a Python dictionary.
 

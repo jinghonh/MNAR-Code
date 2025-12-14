@@ -22,7 +22,7 @@ def generate_continuous_mask(B, T, n=5, length=0.1):
     for i in range(B):
         for _ in range(n):
             t = np.random.randint(T - length + 1)
-            res[i, t : t + length] = False
+            res[i, t: t + length] = False
     return res
 
 

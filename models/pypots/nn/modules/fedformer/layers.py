@@ -289,7 +289,7 @@ class MWT_CZ1d(nn.Module):
         B, N, c, k = x.shape  # (B, N, k)
         ns = math.floor(np.log2(N))
         nl = pow(2, math.ceil(np.log2(N)))
-        extra_x = x[:, 0 : nl - N, :, :]
+        extra_x = x[:, 0: nl - N, :, :]
         x = torch.cat([x, extra_x], 1)
         Ud = torch.jit.annotate(List[Tensor], [])
         Us = torch.jit.annotate(List[Tensor], [])
@@ -339,15 +339,15 @@ class MultiWaveletTransform(AttentionOperator):
     """
 
     def __init__(
-        self,
-        ich=1,
-        k=8,
-        alpha=16,
-        c=128,
-        nCZ=1,
-        L=0,
-        base="legendre",
-        attention_dropout=0.1,
+            self,
+            ich=1,
+            k=8,
+            alpha=16,
+            c=128,
+            nCZ=1,
+            L=0,
+            base="legendre",
+            attention_dropout=0.1,
     ):
         super().__init__()
         # print("base", base)
@@ -361,12 +361,12 @@ class MultiWaveletTransform(AttentionOperator):
         self.MWT_CZ = nn.ModuleList(MWT_CZ1d(k, alpha, L, c, base) for i in range(nCZ))
 
     def forward(
-        self,
-        q: torch.Tensor,
-        k: torch.Tensor,
-        v: torch.Tensor,
-        attn_mask: Optional[torch.Tensor] = None,
-        **kwargs,
+            self,
+            q: torch.Tensor,
+            k: torch.Tensor,
+            v: torch.Tensor,
+            attn_mask: Optional[torch.Tensor] = None,
+            **kwargs,
     ) -> Tuple[torch.Tensor, None]:
         # q, k, v all have 4 dimensions [batch_size, n_steps, n_heads, d_tensor]
         # d_tensor could be d_q, d_k, d_v
@@ -395,14 +395,14 @@ class MultiWaveletTransform(AttentionOperator):
 
 class FourierCrossAttentionW(nn.Module):
     def __init__(
-        self,
-        in_channels,
-        out_channels,
-        seq_len_q,
-        seq_len_kv,
-        modes=16,
-        activation="tanh",
-        mode_select_method="random",
+            self,
+            in_channels,
+            out_channels,
+            seq_len_q,
+            seq_len_kv,
+            modes=16,
+            activation="tanh",
+            mode_select_method="random",
     ):
         super().__init__()
         # print("corss fourier correlation used!")
@@ -473,21 +473,21 @@ class MultiWaveletCross(AttentionOperator):
     """
 
     def __init__(
-        self,
-        in_channels,
-        out_channels,
-        seq_len_q,
-        seq_len_kv,
-        modes,
-        c=64,
-        k=8,
-        ich=512,
-        L=0,
-        base="legendre",
-        mode_select_method="random",
-        initializer=None,
-        activation="tanh",
-        **kwargs,
+            self,
+            in_channels,
+            out_channels,
+            seq_len_q,
+            seq_len_kv,
+            modes,
+            c=64,
+            k=8,
+            ich=512,
+            L=0,
+            base="legendre",
+            mode_select_method="random",
+            initializer=None,
+            activation="tanh",
+            **kwargs,
     ):
         super().__init__()
 
@@ -556,12 +556,12 @@ class MultiWaveletCross(AttentionOperator):
         self.modes1 = modes
 
     def forward(
-        self,
-        q: torch.Tensor,
-        k: torch.Tensor,
-        v: torch.Tensor,
-        attn_mask: Optional[torch.Tensor] = None,
-        **kwargs,
+            self,
+            q: torch.Tensor,
+            k: torch.Tensor,
+            v: torch.Tensor,
+            attn_mask: Optional[torch.Tensor] = None,
+            **kwargs,
     ) -> Tuple[torch.Tensor, None]:
         # q, k, v all have 4 dimensions [batch_size, n_steps, n_heads, d_tensor]
         # d_tensor could be d_q, d_k, d_v
@@ -589,9 +589,9 @@ class MultiWaveletCross(AttentionOperator):
 
         ns = math.floor(np.log2(N))
         nl = pow(2, math.ceil(np.log2(N)))
-        extra_q = q[:, 0 : nl - N, :, :]
-        extra_k = k[:, 0 : nl - N, :, :]
-        extra_v = v[:, 0 : nl - N, :, :]
+        extra_q = q[:, 0: nl - N, :, :]
+        extra_k = k[:, 0: nl - N, :, :]
+        extra_v = v[:, 0: nl - N, :, :]
         q = torch.cat([q, extra_q], 1)
         k = torch.cat([k, extra_k], 1)
         v = torch.cat([v, extra_v], 1)
@@ -708,12 +708,12 @@ class FourierBlock(AttentionOperator):
         return torch.einsum("bhi,hio->bho", input, weights)
 
     def forward(
-        self,
-        q: torch.Tensor,
-        k: torch.Tensor,
-        v: torch.Tensor,
-        attn_mask: Optional[torch.Tensor] = None,
-        **kwargs,
+            self,
+            q: torch.Tensor,
+            k: torch.Tensor,
+            v: torch.Tensor,
+            attn_mask: Optional[torch.Tensor] = None,
+            **kwargs,
     ) -> Tuple[torch.Tensor, None]:
         # q, k, v all have 4 dimensions [batch_size, n_steps, n_heads, d_tensor]
         # d_tensor could be d_q, d_k, d_v
@@ -734,16 +734,16 @@ class FourierBlock(AttentionOperator):
 # ########## Fourier Cross Former ####################
 class FourierCrossAttention(AttentionOperator):
     def __init__(
-        self,
-        in_channels,
-        out_channels,
-        seq_len_q,
-        seq_len_kv,
-        modes=64,
-        mode_select_method="random",
-        activation="tanh",
-        policy=0,
-        num_heads=8,
+            self,
+            in_channels,
+            out_channels,
+            seq_len_q,
+            seq_len_kv,
+            modes=64,
+            mode_select_method="random",
+            activation="tanh",
+            policy=0,
+            num_heads=8,
     ):
         super().__init__()
         # print("fourier enhanced cross attention used!")
@@ -801,12 +801,12 @@ class FourierCrossAttention(AttentionOperator):
             return torch.einsum(order, x.real, weights.real)
 
     def forward(
-        self,
-        q: torch.Tensor,
-        k: torch.Tensor,
-        v: torch.Tensor,
-        attn_mask: Optional[torch.Tensor] = None,
-        **kwargs,
+            self,
+            q: torch.Tensor,
+            k: torch.Tensor,
+            v: torch.Tensor,
+            attn_mask: Optional[torch.Tensor] = None,
+            **kwargs,
     ) -> Tuple[torch.Tensor, None]:
         # q, k, v all have 4 dimensions [batch_size, n_steps, n_heads, d_tensor]
         # d_tensor could be d_q, d_k, d_v

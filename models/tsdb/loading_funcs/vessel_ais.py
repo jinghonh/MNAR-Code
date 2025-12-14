@@ -97,7 +97,7 @@ def load_ais(local_path):
 
                 # Here we shift time for every vessel, so it starts from 0, it can be removed
                 t = np.amin(values)
-                g["time"] = (values - t) / 10**9
+                g["time"] = (values - t) / 10 ** 9
 
                 # Now we slice the time series to be all equal.
                 # It is reasonable to expect that the series would be at least double in size,

@@ -29,12 +29,12 @@ class AttentionOperator(nn.Module):
 
     @abstractmethod
     def forward(
-        self,
-        q: torch.Tensor,
-        k: torch.Tensor,
-        v: torch.Tensor,
-        attn_mask: Optional[torch.Tensor] = None,
-        **kwargs,
+            self,
+            q: torch.Tensor,
+            k: torch.Tensor,
+            v: torch.Tensor,
+            attn_mask: Optional[torch.Tensor] = None,
+            **kwargs,
     ) -> Tuple[torch.Tensor, torch.Tensor]:
         raise NotImplementedError
 
@@ -60,12 +60,12 @@ class ScaledDotProductAttention(AttentionOperator):
         self.dropout = nn.Dropout(attn_dropout) if attn_dropout > 0 else None
 
     def forward(
-        self,
-        q: torch.Tensor,
-        k: torch.Tensor,
-        v: torch.Tensor,
-        attn_mask: Optional[torch.Tensor] = None,
-        **kwargs,
+            self,
+            q: torch.Tensor,
+            k: torch.Tensor,
+            v: torch.Tensor,
+            attn_mask: Optional[torch.Tensor] = None,
+            **kwargs,
     ) -> Tuple[torch.Tensor, torch.Tensor]:
         """Forward processing of the scaled dot-product attention.
 
@@ -139,12 +139,12 @@ class MultiHeadAttention(nn.Module):
     """
 
     def __init__(
-        self,
-        attn_opt: AttentionOperator,
-        d_model: int,
-        n_heads: int,
-        d_k: int,
-        d_v: int,
+            self,
+            attn_opt: AttentionOperator,
+            d_model: int,
+            n_heads: int,
+            d_k: int,
+            d_v: int,
     ):
         super().__init__()
 
@@ -160,12 +160,12 @@ class MultiHeadAttention(nn.Module):
         self.fc = nn.Linear(n_heads * d_v, d_model, bias=False)
 
     def forward(
-        self,
-        q: torch.Tensor,
-        k: torch.Tensor,
-        v: torch.Tensor,
-        attn_mask: Optional[torch.Tensor],
-        **kwargs,
+            self,
+            q: torch.Tensor,
+            k: torch.Tensor,
+            v: torch.Tensor,
+            attn_mask: Optional[torch.Tensor],
+            **kwargs,
     ) -> Tuple[torch.Tensor, torch.Tensor]:
         """Forward processing of the multi-head attention module.
 

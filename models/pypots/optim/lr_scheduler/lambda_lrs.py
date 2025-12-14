@@ -41,10 +41,10 @@ class LambdaLR(LRScheduler):
     """
 
     def __init__(
-        self,
-        lr_lambda: Union[Callable, list],
-        last_epoch: int = -1,
-        verbose: bool = False,
+            self,
+            lr_lambda: Union[Callable, list],
+            last_epoch: int = -1,
+            verbose: bool = False,
     ):
         super().__init__(last_epoch, verbose)
         self.lr_lambda = lr_lambda

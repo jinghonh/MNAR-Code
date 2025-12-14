@@ -34,7 +34,7 @@ def apply_rotary_pos_emb(q, k, freqs, scale=1):
     q_len = q.shape[-2]
     q_freqs = freqs[..., -q_len:, :]
 
-    inv_scale = scale**-1
+    inv_scale = scale ** -1
 
     if scale.ndim == 2:
         scale = scale[-q_len:, :]
@@ -76,7 +76,7 @@ def look_around(x, backward=1, forward=0, pad_value=-1, dim=2):
     t = x.shape[1]
     dims = (len(x.shape) - dim) * (0, 0)
     padded_x = F.pad(x, (*dims, backward, forward), value=pad_value)
-    tensors = [padded_x[:, ind : (ind + t), ...] for ind in range(forward + backward + 1)]
+    tensors = [padded_x[:, ind: (ind + t), ...] for ind in range(forward + backward + 1)]
     return torch.cat(tensors, dim=dim)
 
 
@@ -116,21 +116,21 @@ class SinusoidalEmbeddings(nn.Module):
 
 class LocalAttention(nn.Module):
     def __init__(
-        self,
-        window_size,
-        causal=False,
-        look_backward=1,
-        look_forward=None,
-        dropout=0.0,
-        shared_qk=False,
-        rel_pos_emb_config=None,
-        dim=None,
-        autopad=False,
-        exact_windowsize=False,
-        scale=None,
-        use_rotary_pos_emb=True,
-        use_xpos=False,
-        xpos_scale_base=None,
+            self,
+            window_size,
+            causal=False,
+            look_backward=1,
+            look_forward=None,
+            dropout=0.0,
+            shared_qk=False,
+            rel_pos_emb_config=None,
+            dim=None,
+            autopad=False,
+            exact_windowsize=False,
+            scale=None,
+            use_rotary_pos_emb=True,
+            use_xpos=False,
+            xpos_scale_base=None,
     ):
         super().__init__()
         look_forward = default(look_forward, 0 if causal else 1)
@@ -157,7 +157,7 @@ class LocalAttention(nn.Module):
         self.use_xpos = use_xpos
 
         if use_rotary_pos_emb and (
-            exists(rel_pos_emb_config) or exists(dim)
+                exists(rel_pos_emb_config) or exists(dim)
         ):  # backwards compatible with old `rel_pos_emb_config` deprecated argument
             if exists(rel_pos_emb_config):
                 dim = rel_pos_emb_config[0]
@@ -173,7 +173,7 @@ class LocalAttention(nn.Module):
         mask = default(mask, input_mask)
 
         assert not (
-            exists(window_size) and not self.use_xpos
+                exists(window_size) and not self.use_xpos
         ), "cannot perform window size extrapolation if xpos is not turned on"
 
         (autopad, pad_value, window_size, causal, look_backward, look_forward, shared_qk) = (
@@ -197,11 +197,11 @@ class LocalAttention(nn.Module):
 
         b, n, dim_head, device = *q.shape, q.device
 
-        scale = default(self.scale, dim_head**-0.5)
+        scale = default(self.scale, dim_head ** -0.5)
 
         assert (
-            n % window_size
-        ) == 0, f"sequence length {n} must be divisible by window size {window_size} for local attention"
+                       n % window_size
+               ) == 0, f"sequence length {n} must be divisible by window size {window_size} for local attention"
 
         windows = n // window_size
 
@@ -271,7 +271,7 @@ class LocalAttention(nn.Module):
             max_backward_window_size = self.window_size * self.look_backward
             max_forward_window_size = self.window_size * self.look_forward
             window_mask = (
-                ((bq_k - max_forward_window_size) > bq_t) | (bq_t > (bq_k + max_backward_window_size)) | pad_mask
+                    ((bq_k - max_forward_window_size) > bq_t) | (bq_t > (bq_k + max_backward_window_size)) | pad_mask
             )
             sim = sim.masked_fill(window_mask, mask_value)
         else:

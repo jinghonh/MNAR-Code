@@ -16,10 +16,10 @@ from ..utils.sliding import sliding_window
 
 
 def preprocess_beijing_air_quality(
-    rate,
-    n_steps,
-    pattern: str = "point",
-    **kwargs,
+        rate,
+        n_steps,
+        pattern: str = "point",
+        **kwargs,
 ) -> dict:
     """Load and preprocess the dataset Beijing Multi-site Air Quality.
 

@@ -152,7 +152,7 @@ class FullQKAttention(nn.Module):
         q = qk[:, 0:query_len]
         qk = F.normalize(qk, 2, dim=-1).type_as(q)
 
-        dot = torch.einsum("bie,bje->bij", q, qk) * (dim**-0.5)
+        dot = torch.einsum("bie,bje->bij", q, qk) * (dim ** -0.5)
 
         # qk attention requires tokens not attend to self
         i = torch.arange(t)
@@ -184,17 +184,17 @@ class FullQKAttention(nn.Module):
 
 class LSHAttention(nn.Module):
     def __init__(
-        self,
-        dropout=0.0,
-        bucket_size=64,
-        n_hashes=8,
-        causal=False,
-        allow_duplicate_attention=True,
-        attend_across_buckets=True,
-        rehash_each_round=True,
-        drop_for_hash_rate=0.0,
-        random_rotations_per_head=False,
-        return_attn=False,
+            self,
+            dropout=0.0,
+            bucket_size=64,
+            n_hashes=8,
+            causal=False,
+            allow_duplicate_attention=True,
+            attend_across_buckets=True,
+            rehash_each_round=True,
+            drop_for_hash_rate=0.0,
+            random_rotations_per_head=False,
+            return_attn=False,
     ):
         super().__init__()
         if dropout >= 1.0:
@@ -204,7 +204,7 @@ class LSHAttention(nn.Module):
         self.dropout_for_hash = nn.Dropout(drop_for_hash_rate)
 
         assert (
-            rehash_each_round or allow_duplicate_attention
+                rehash_each_round or allow_duplicate_attention
         ), "The setting {allow_duplicate_attention=False, rehash_each_round=False} is not implemented."
 
         self.causal = causal
@@ -261,7 +261,7 @@ class LSHAttention(nn.Module):
 
             _, buckets = sort_key_val(rotated_vecs, bucket_range, dim=-1)
             # buckets size [batch size, seq_len, buckets]
-            buckets = buckets[..., -self.n_hashes :].transpose(1, 2)
+            buckets = buckets[..., -self.n_hashes:].transpose(1, 2)
 
         # buckets is now (self.n_hashes, seq_len). Next we add offsets so that
         # bucket numbers from different hashing rounds don't overlap.
@@ -277,14 +277,14 @@ class LSHAttention(nn.Module):
         return buckets
 
     def forward(
-        self,
-        qk,
-        v,
-        query_len=None,
-        input_mask=None,
-        input_attn_mask=None,
-        pos_emb=None,
-        **kwargs,
+            self,
+            qk,
+            v,
+            query_len=None,
+            input_mask=None,
+            input_attn_mask=None,
+            pos_emb=None,
+            **kwargs,
     ):
         batch_size, seqlen, dim, device = *qk.shape, qk.device
 
@@ -293,7 +293,7 @@ class LSHAttention(nn.Module):
         depth = kwargs.pop("_depth", None)
 
         assert (
-            seqlen % (self.bucket_size * 2) == 0
+                seqlen % (self.bucket_size * 2) == 0
         ), f"Sequence length ({seqlen}) needs to be divisible by target bucket size  x 2 - {self.bucket_size * 2}"
 
         n_buckets = seqlen // self.bucket_size
@@ -355,7 +355,7 @@ class LSHAttention(nn.Module):
         bkv_t = look_one_back(bkv_t)
 
         # Dot-product attention.
-        dots = torch.einsum("bhie,bhje->bhij", bq, bk) * (dim**-0.5)
+        dots = torch.einsum("bhie,bhje->bhij", bq, bk) * (dim ** -0.5)
         masked_value = max_neg_value(dots)
 
         # Mask for post qk attention logits of the input sequence
@@ -490,26 +490,26 @@ class LSHAttention(nn.Module):
 
 class LSHSelfAttention(nn.Module):
     def __init__(
-        self,
-        dim,
-        heads=8,
-        bucket_size=64,
-        n_hashes=8,
-        causal=False,
-        dim_head=None,
-        attn_chunks=1,
-        random_rotations_per_head=False,
-        attend_across_buckets=True,
-        allow_duplicate_attention=True,
-        num_mem_kv=0,
-        one_value_head=False,
-        use_full_attn=False,
-        full_attn_thres=None,
-        return_attn=False,
-        post_attn_dropout=0.0,
-        dropout=0.0,
-        n_local_attn_heads=0,
-        **kwargs,
+            self,
+            dim,
+            heads=8,
+            bucket_size=64,
+            n_hashes=8,
+            causal=False,
+            dim_head=None,
+            attn_chunks=1,
+            random_rotations_per_head=False,
+            attend_across_buckets=True,
+            allow_duplicate_attention=True,
+            num_mem_kv=0,
+            one_value_head=False,
+            use_full_attn=False,
+            full_attn_thres=None,
+            return_attn=False,
+            post_attn_dropout=0.0,
+            dropout=0.0,
+            n_local_attn_heads=0,
+            **kwargs,
     ):
         super().__init__()
         assert dim_head or (dim % heads) == 0, "dimensions must be divisible by number of heads"
@@ -563,14 +563,14 @@ class LSHSelfAttention(nn.Module):
         self.callback = None
 
     def forward(
-        self,
-        x,
-        keys=None,
-        input_mask=None,
-        input_attn_mask=None,
-        context_mask=None,
-        pos_emb=None,
-        **kwargs,
+            self,
+            x,
+            keys=None,
+            input_mask=None,
+            input_attn_mask=None,
+            context_mask=None,
+            pos_emb=None,
+            **kwargs,
     ):
         device, dtype = x.device, x.dtype
         b, t, e, h, m, l_h = (

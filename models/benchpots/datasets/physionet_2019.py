@@ -17,11 +17,11 @@ from ..utils.missingness import create_missingness
 
 
 def preprocess_physionet2019(
-    subset,
-    rate,
-    pattern: str = "point",
-    features: list = None,
-    **kwargs,
+        subset,
+        rate,
+        pattern: str = "point",
+        features: list = None,
+        **kwargs,
 ) -> dict:
     """Load and preprocess the dataset PhysionNet2019.
 
@@ -59,7 +59,7 @@ def preprocess_physionet2019(
 
     all_subsets = ["all", "training_setA", "training_setB"]
     assert (
-        subset in all_subsets
+            subset in all_subsets
     ), f"subset should be one of {all_subsets}, but got {subset}"
     assert 0 <= rate < 1, f"rate must be in [0, 1), but got {rate}"
 
@@ -77,7 +77,7 @@ def preprocess_physionet2019(
         X = df.reset_index(drop=True)
 
     if (
-        features is None
+            features is None
     ):  # if features are not specified, we use all features except the static features, e.g. age
         X = X.drop(data["static_features"], axis=1)
     else:  # if features are specified by users, only use the specified features

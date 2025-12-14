@@ -101,15 +101,15 @@ class Patching(nn.Module):
 
 class PatchEmbedding(nn.Module):
     def __init__(
-        self,
-        d_model: int = 768,
-        seq_len: int = 512,
-        patch_size: int = 8,
-        patch_stride: int = 8,
-        dropout: int = 0.1,
-        add_positional_embedding: bool = False,
-        value_embedding_bias: bool = False,
-        orth_gain: float = 1.41,
+            self,
+            d_model: int = 768,
+            seq_len: int = 512,
+            patch_size: int = 8,
+            patch_stride: int = 8,
+            dropout: int = 0.1,
+            add_positional_embedding: bool = False,
+            value_embedding_bias: bool = False,
+            orth_gain: float = 1.41,
     ):
         super().__init__()
         # Patching
@@ -162,11 +162,11 @@ class PatchEmbedding(nn.Module):
 
 class PretrainHead(nn.Module):
     def __init__(
-        self,
-        d_model: int = 768,
-        patch_size: int = 8,
-        head_dropout: float = 0.1,
-        orth_gain: float = 1.41,
+            self,
+            d_model: int = 768,
+            patch_size: int = 8,
+            head_dropout: float = 0.1,
+            orth_gain: float = 1.41,
     ):
         super().__init__()
         self.dropout = nn.Dropout(head_dropout)
@@ -189,11 +189,11 @@ class PretrainHead(nn.Module):
 
 class ClassificationHead(nn.Module):
     def __init__(
-        self,
-        n_channels: int = 1,
-        d_model: int = 768,
-        n_classes: int = 2,
-        head_dropout: int = 0.1,
+            self,
+            n_channels: int = 1,
+            d_model: int = 768,
+            n_classes: int = 2,
+            head_dropout: int = 0.1,
     ):
         super().__init__()
         self.flatten = nn.Flatten(start_dim=1)

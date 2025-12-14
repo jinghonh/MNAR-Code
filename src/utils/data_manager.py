@@ -22,7 +22,7 @@ class DataManager:
     负责按照规范的目录结构保存和加载数据。
     目录结构: data/processed/{dataset_name}/{missing_config}/
     """
-    
+
     def __init__(self, base_dir: str = "data/processed"):
         """
         初始化数据管理器
@@ -34,12 +34,12 @@ class DataManager:
         """
         self.base_dir = Path(base_dir)
         self.base_dir.mkdir(parents=True, exist_ok=True)
-    
+
     def get_config_dir(
-        self, 
-        dataset_name: str, 
-        missing_type: str = "complete", 
-        missing_rate: float = 0.0
+            self,
+            dataset_name: str,
+            missing_type: str = "complete",
+            missing_rate: float = 0.0
     ) -> Path:
         """
         获取特定配置的目录路径
@@ -64,21 +64,21 @@ class DataManager:
             # 将缺失率转换为百分比整数（如0.2 -> 20）
             rate_percent = int(missing_rate * 100)
             config_name = f"{missing_type}_{rate_percent}"
-        
+
         config_dir = self.base_dir / dataset_name / config_name
         return config_dir
-    
+
     def save_dataset(
-        self,
-        dataset_name: str,
-        train: pd.DataFrame,
-        val: pd.DataFrame,
-        test: pd.DataFrame,
-        scaler: Optional[StandardScaler] = None,
-        missing_type: str = "complete",
-        missing_rate: float = 0.0,
-        missing_mask: Optional[pd.DataFrame] = None,
-        metadata: Optional[Dict] = None
+            self,
+            dataset_name: str,
+            train: pd.DataFrame,
+            val: pd.DataFrame,
+            test: pd.DataFrame,
+            scaler: Optional[StandardScaler] = None,
+            missing_type: str = "complete",
+            missing_rate: float = 0.0,
+            missing_mask: Optional[pd.DataFrame] = None,
+            metadata: Optional[Dict] = None
     ) -> Path:
         """
         保存完整的数据集
@@ -108,28 +108,28 @@ class DataManager:
         # 获取保存目录
         config_dir = self.get_config_dir(dataset_name, missing_type, missing_rate)
         config_dir.mkdir(parents=True, exist_ok=True)
-        
+
         print(f"保存数据到: {config_dir}")
-        
+
         # 保存数据集（保留6位小数以减小文件大小）
         # 如果需要更高精度，可以改为 float_format=None
         train.to_csv(config_dir / "train.csv", float_format='%.6f')
         val.to_csv(config_dir / "val.csv", float_format='%.6f')
         test.to_csv(config_dir / "test.csv", float_format='%.6f')
         print(f"  ✓ 数据文件已保存（6位小数精度）")
-        
+
         # 保存scaler（仅在complete配置中）
         if scaler is not None and (missing_type == "complete" or missing_rate == 0.0):
             with open(config_dir / "scaler.pkl", "wb") as f:
                 pickle.dump(scaler, f)
             print(f"  ✓ Scaler已保存")
-        
+
         # 保存缺失掩码（仅在有缺失时）
         # 布尔值不需要精度控制
         if missing_mask is not None:
             missing_mask.to_csv(config_dir / "missing_mask.csv")
             print(f"  ✓ 缺失掩码已保存")
-        
+
         # 创建并保存元数据
         full_metadata = {
             "dataset_name": dataset_name,
@@ -146,23 +146,23 @@ class DataManager:
             "features": list(train.columns),
             "config_path": str(config_dir)
         }
-        
+
         # 合并额外的元数据
         if metadata:
             full_metadata.update(metadata)
-        
+
         with open(config_dir / "metadata.json", "w", encoding="utf-8") as f:
             json.dump(full_metadata, f, indent=2, ensure_ascii=False)
         print(f"  ✓ 元数据已保存")
-        
+
         return config_dir
-    
+
     def load_dataset(
-        self,
-        dataset_name: str,
-        missing_type: str = "complete",
-        missing_rate: float = 0.0,
-        load_scaler: bool = True
+            self,
+            dataset_name: str,
+            missing_type: str = "complete",
+            missing_rate: float = 0.0,
+            load_scaler: bool = True
     ) -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, Optional[StandardScaler], Dict]:
         """
         加载数据集
@@ -184,12 +184,12 @@ class DataManager:
             (train, val, test, scaler, metadata)
         """
         config_dir = self.get_config_dir(dataset_name, missing_type, missing_rate)
-        
+
         if not config_dir.exists():
             raise FileNotFoundError(f"配置目录不存在: {config_dir}")
-        
+
         print(f"从 {config_dir} 加载数据...")
-        
+
         # 加载数据
         train = self._load_dataframe_with_multilevel_index(
             config_dir / "train.csv", dataset_name
@@ -201,7 +201,7 @@ class DataManager:
             config_dir / "test.csv", dataset_name
         )
         print(f"  ✓ 数据加载完成")
-        
+
         # 加载scaler
         scaler = None
         if load_scaler:
@@ -217,7 +217,7 @@ class DataManager:
                     with open(complete_scaler_path, "rb") as f:
                         scaler = pickle.load(f)
                     print(f"  ✓ Scaler从complete目录加载完成")
-        
+
         # 加载元数据
         metadata = {}
         metadata_path = config_dir / "metadata.json"
@@ -225,13 +225,13 @@ class DataManager:
             with open(metadata_path, "r", encoding="utf-8") as f:
                 metadata = json.load(f)
             print(f"  ✓ 元数据加载完成")
-        
+
         return train, val, test, scaler, metadata
 
     def _load_dataframe_with_multilevel_index(
-        self,
-        csv_path: Path,
-        dataset_name: str
+            self,
+            csv_path: Path,
+            dataset_name: str
     ) -> pd.DataFrame:
         """
         以 MultiIndex (source, datetime) 加载 CSV，如果缺失则回退到旧格式。
@@ -251,25 +251,25 @@ class DataManager:
             df.set_index(['source', 'datetime'], inplace=True)
         df.sort_index(inplace=True)
         return df
-    
+
     def reconstruct_df(
-        self, 
-        train: pd.DataFrame, 
-        val: pd.DataFrame, 
-        test: pd.DataFrame
+            self,
+            train: pd.DataFrame,
+            val: pd.DataFrame,
+            test: pd.DataFrame
     ) -> pd.DataFrame:
         """从划分后的数据集中重构完整的DataFrame"""
         return pd.concat([train, val, test]).sort_index()
-    
+
     def standardize_with_scaler(
-        self,
-        scaler: StandardScaler,
-        train: pd.DataFrame,
-        val: pd.DataFrame,
-        test: pd.DataFrame
+            self,
+            scaler: StandardScaler,
+            train: pd.DataFrame,
+            val: pd.DataFrame,
+            test: pd.DataFrame
     ) -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, StandardScaler]:
         """使用已有的scaler来标准化数据集"""
-        
+
         # 找出需要标准化的列
         numeric_cols = getattr(scaler, "feature_names_in_", None)
         if numeric_cols is None:
@@ -277,16 +277,16 @@ class DataManager:
 
         # sklearn may return numpy array for feature_names_in_
         numeric_cols = list(numeric_cols)
-        
+
         # 复制以避免SettingWithCopyWarning
         train_scaled = train.copy()
         val_scaled = val.copy()
         test_scaled = test.copy()
-        
+
         train_scaled[numeric_cols] = scaler.transform(train[numeric_cols])
         val_scaled[numeric_cols] = scaler.transform(val[numeric_cols])
         test_scaled[numeric_cols] = scaler.transform(test[numeric_cols])
-        
+
         return train_scaled, val_scaled, test_scaled, scaler
 
     def list_datasets(self) -> Dict[str, list]:
@@ -299,15 +299,15 @@ class DataManager:
             {数据集名称: [配置列表]}
         """
         datasets = {}
-        
+
         if not self.base_dir.exists():
             return datasets
-        
+
         for dataset_dir in self.base_dir.iterdir():
             if dataset_dir.is_dir():
                 dataset_name = dataset_dir.name
                 configs = []
-                
+
                 for config_dir in dataset_dir.iterdir():
                     if config_dir.is_dir():
                         # 读取元数据获取详细信息
@@ -328,36 +328,36 @@ class DataManager:
                                 "config_name": config_dir.name,
                                 "path": str(config_dir)
                             })
-                
+
                 datasets[dataset_name] = configs
-        
+
         return datasets
-    
+
     def print_summary(self):
         """打印数据集摘要"""
         datasets = self.list_datasets()
-        
-        print("\n" + "="*80)
+
+        print("\n" + "=" * 80)
         print("数据集摘要".center(80))
-        print("="*80)
-        
+        print("=" * 80)
+
         if not datasets:
             print("  未找到任何数据集")
             return
-        
+
         for dataset_name, configs in datasets.items():
             print(f"\n📊 数据集: {dataset_name}")
             print(f"   配置数量: {len(configs)}")
-            
+
             for i, config in enumerate(configs, 1):
                 print(f"\n   {i}. {config['config_name']}")
                 print(f"      缺失类型: {config.get('missing_type', 'N/A')}")
-                print(f"      缺失率: {config.get('missing_rate', 0.0)*100:.0f}%")
+                print(f"      缺失率: {config.get('missing_rate', 0.0) * 100:.0f}%")
                 print(f"      样本数: {config.get('n_samples', {}).get('total', 'N/A')}")
                 print(f"      特征数: {config.get('n_features', 'N/A')}")
                 print(f"      创建时间: {config.get('created_at', 'N/A')}")
-        
-        print("\n" + "="*80)
+
+        print("\n" + "=" * 80)
 
 
 def create_missing_mask(complete_df: pd.DataFrame, missing_df: pd.DataFrame) -> pd.DataFrame:
@@ -377,10 +377,10 @@ def create_missing_mask(complete_df: pd.DataFrame, missing_df: pd.DataFrame) -> 
     # 找出新增的缺失位置
     was_complete = ~complete_df.isna()
     is_now_missing = missing_df.isna()
-    
+
     # 人工缺失 = 原本有值但现在缺失
     artificial_missing = was_complete & is_now_missing
-    
+
     return artificial_missing
 
 
@@ -388,4 +388,3 @@ if __name__ == "__main__":
     # 示例用法
     manager = DataManager()
     manager.print_summary()
-

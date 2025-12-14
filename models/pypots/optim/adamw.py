@@ -40,13 +40,13 @@ class AdamW(Optimizer):
     """
 
     def __init__(
-        self,
-        lr: float = 0.001,
-        betas: Tuple[float, float] = (0.9, 0.999),
-        eps: float = 1e-08,
-        weight_decay: float = 0.01,
-        amsgrad: bool = False,
-        lr_scheduler: Optional[LRScheduler] = None,
+            self,
+            lr: float = 0.001,
+            betas: Tuple[float, float] = (0.9, 0.999),
+            eps: float = 1e-08,
+            weight_decay: float = 0.01,
+            amsgrad: bool = False,
+            lr_scheduler: Optional[LRScheduler] = None,
     ):
         super().__init__(lr, lr_scheduler)
         self.betas = betas

@@ -14,14 +14,14 @@ from ..transformer import PositionWiseFeedForward
 
 class ReformerLayer(nn.Module):
     def __init__(
-        self,
-        d_model,
-        n_heads,
-        bucket_size,
-        n_hashes,
-        causal,
-        d_ffn,
-        dropout,
+            self,
+            d_model,
+            n_heads,
+            bucket_size,
+            n_hashes,
+            causal,
+            d_ffn,
+            dropout,
     ):
         super().__init__()
         self.attn = LSHSelfAttention(
@@ -36,8 +36,8 @@ class ReformerLayer(nn.Module):
         self.pos_ffn = PositionWiseFeedForward(d_model, d_ffn, dropout)
 
     def forward(
-        self,
-        enc_input: torch.Tensor,
+            self,
+            enc_input: torch.Tensor,
     ):
         enc_output = self.attn(enc_input)
 

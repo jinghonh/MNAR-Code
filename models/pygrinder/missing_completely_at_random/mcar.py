@@ -12,8 +12,8 @@ import torch
 
 
 def _mcar_numpy(
-    X: np.ndarray,
-    p: float,
+        X: np.ndarray,
+        p: float,
 ) -> np.ndarray:
     assert 0 < p < 1, f"p must be in range (0, 1), but got {p}"
 
@@ -26,8 +26,8 @@ def _mcar_numpy(
 
 
 def _mcar_torch(
-    X: torch.Tensor,
-    p: float,
+        X: torch.Tensor,
+        p: float,
 ) -> torch.Tensor:
     assert 0 < p < 1, f"p must be in range (0, 1), but got {p}"
 
@@ -39,8 +39,8 @@ def _mcar_torch(
 
 
 def mcar(
-    X: Union[np.ndarray, torch.Tensor],
-    p: float,
+        X: Union[np.ndarray, torch.Tensor],
+        p: float,
 ) -> Union[np.ndarray, torch.Tensor]:
     """Create completely random missing values (MCAR case).
 

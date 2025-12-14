@@ -20,13 +20,13 @@ class BackboneUSGAN(nn.Module):
     """USGAN model"""
 
     def __init__(
-        self,
-        n_steps: int,
-        n_features: int,
-        rnn_hidden_size: int,
-        lambda_mse: float,
-        hint_rate: float = 0.7,
-        dropout_rate: float = 0.0,
+            self,
+            n_steps: int,
+            n_features: int,
+            rnn_hidden_size: int,
+            lambda_mse: float,
+            hint_rate: float = 0.7,
+            dropout_rate: float = 0.0,
     ):
         super().__init__()
         self.lambda_mse = lambda_mse
@@ -40,9 +40,9 @@ class BackboneUSGAN(nn.Module):
         )
 
     def forward(
-        self,
-        inputs: dict,
-        training_object: str = "generator",
+            self,
+            inputs: dict,
+            training_object: str = "generator",
     ) -> Tuple[torch.Tensor, ...]:
         (
             imputed_data,

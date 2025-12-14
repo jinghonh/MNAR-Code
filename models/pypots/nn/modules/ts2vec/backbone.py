@@ -31,12 +31,12 @@ MASK_MODES = ["binomial", "continuous", "all_true", "all_false", "mask_last"]
 
 class TS2VecEncoder(nn.Module):
     def __init__(
-        self,
-        n_features: int,
-        n_pred_features: int,
-        d_hidden: int,
-        n_layers: int,
-        mask_mode: str = "binomial",
+            self,
+            n_features: int,
+            n_pred_features: int,
+            d_hidden: int,
+            n_layers: int,
+            mask_mode: str = "binomial",
     ):
         super().__init__()
         assert mask_mode in MASK_MODES, f"mask_mode should be one of {MASK_MODES}"
@@ -123,13 +123,13 @@ class TS2VecEncoder(nn.Module):
 
     @torch.no_grad()
     def encode(
-        self,
-        x: torch.Tensor,
-        mask: Optional[str] = None,
-        encoding_window: Optional[str] = None,
-        causal: bool = False,
-        sliding_length: Optional[int] = None,
-        sliding_padding: int = 0,
+            self,
+            x: torch.Tensor,
+            mask: Optional[str] = None,
+            encoding_window: Optional[str] = None,
+            causal: bool = False,
+            sliding_length: Optional[int] = None,
+            sliding_padding: int = 0,
     ) -> torch.Tensor:
         """Compute representations using the trained model.
 
@@ -171,7 +171,7 @@ class TS2VecEncoder(nn.Module):
                 left = i - sliding_padding
                 right = i + sliding_length + (sliding_padding if not causal else 0)
                 x_sliding = torch_pad_nan(
-                    x[:, max(left, 0) : min(right, n_steps)],
+                    x[:, max(left, 0): min(right, n_steps)],
                     left=-left if left < 0 else 0,
                     right=right - n_steps if right > n_steps else 0,
                     dim=1,

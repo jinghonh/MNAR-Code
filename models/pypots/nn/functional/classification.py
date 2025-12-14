@@ -12,9 +12,9 @@ from sklearn import metrics
 
 
 def calc_binary_classification_metrics(
-    prob_predictions: np.ndarray,
-    targets: np.ndarray,
-    pos_label: int = 1,
+        prob_predictions: np.ndarray,
+        targets: np.ndarray,
+        pos_label: int = 1,
 ) -> dict:
     """Calculate the evaluation metrics for the binary classification task,
     including accuracy, precision, recall, f1 score, area under ROC curve, and area under Precision-Recall curve.
@@ -110,9 +110,9 @@ def calc_binary_classification_metrics(
 
 
 def calc_precision_recall_f1(
-    prob_predictions: np.ndarray,
-    targets: np.ndarray,
-    pos_label: int = 1,
+        prob_predictions: np.ndarray,
+        targets: np.ndarray,
+        pos_label: int = 1,
 ) -> Tuple[float, float, float]:
     """Calculate precision, recall, and F1-score of model predictions.
 
@@ -145,9 +145,9 @@ def calc_precision_recall_f1(
 
 
 def calc_pr_auc(
-    prob_predictions: np.ndarray,
-    targets: np.ndarray,
-    pos_label: int = 1,
+        prob_predictions: np.ndarray,
+        targets: np.ndarray,
+        pos_label: int = 1,
 ) -> Tuple[float, np.ndarray, np.ndarray, np.ndarray]:
     """Calculate precisions, recalls, and area under PR curve of model predictions.
 
@@ -184,9 +184,9 @@ def calc_pr_auc(
 
 
 def calc_roc_auc(
-    prob_predictions: np.ndarray,
-    targets: np.ndarray,
-    pos_label: int = 1,
+        prob_predictions: np.ndarray,
+        targets: np.ndarray,
+        pos_label: int = 1,
 ) -> Tuple[float, np.ndarray, np.ndarray, np.ndarray]:
     """Calculate false positive rates, true positive rates, and area under AUC curve of model predictions.
 

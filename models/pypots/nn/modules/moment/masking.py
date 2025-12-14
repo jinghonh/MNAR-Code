@@ -13,10 +13,10 @@ import torch
 
 class Masking:
     def __init__(
-        self,
-        mask_ratio: float = 0.3,
-        patch_size: int = 8,
-        stride: Optional[int] = None,
+            self,
+            mask_ratio: float = 0.3,
+            patch_size: int = 8,
+            stride: Optional[int] = None,
     ):
         """
         Indices with 0 mask are hidden, and with 1 are observed.
@@ -27,9 +27,9 @@ class Masking:
 
     @staticmethod
     def convert_seq_to_patch_view(
-        mask: torch.Tensor,
-        patch_size: int = 8,
-        stride: Optional[int] = None,
+            mask: torch.Tensor,
+            patch_size: int = 8,
+            stride: Optional[int] = None,
     ):
         """
         Input:
@@ -44,8 +44,8 @@ class Masking:
 
     @staticmethod
     def convert_patch_to_seq_view(
-        mask: torch.Tensor,
-        patch_size: int = 8,
+            mask: torch.Tensor,
+            patch_size: int = 8,
     ):
         """
         Input:
@@ -56,9 +56,9 @@ class Masking:
         return mask.repeat_interleave(patch_size, dim=-1)
 
     def generate_mask(
-        self,
-        x: torch.Tensor,
-        input_mask: Optional[torch.Tensor] = None,
+            self,
+            x: torch.Tensor,
+            input_mask: Optional[torch.Tensor] = None,
     ):
         """
         Input:

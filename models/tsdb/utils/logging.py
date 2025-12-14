@@ -20,10 +20,10 @@ class Logger:
     """Logging class for TSDB logger initialization and control."""
 
     def __init__(
-        self,
-        name: str = "TSDB running log",
-        logging_level: str = "debug",
-        logging_format: str = "%(asctime)s [%(levelname)s]: %(message)s",
+            self,
+            name: str = "TSDB running log",
+            logging_level: str = "debug",
+            logging_format: str = "%(asctime)s [%(levelname)s]: %(message)s",
     ):
         """
         Parameters
@@ -40,7 +40,7 @@ class Logger:
         """
 
         assert (
-            logging_level in LEVELS.keys()
+                logging_level in LEVELS.keys()
         ), f"logging_level should be {list(LEVELS.keys())}, but got {logging_level}"
 
         self.logger = logging.getLogger(name)

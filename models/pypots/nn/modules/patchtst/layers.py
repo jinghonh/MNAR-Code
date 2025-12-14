@@ -13,13 +13,13 @@ from ....nn.modules.transformer.embedding import PositionalEncoding
 
 class PatchEmbedding(nn.Module):
     def __init__(
-        self,
-        d_model,
-        patch_size,
-        patch_stride,
-        padding,
-        dropout,
-        positional_embedding=True,
+            self,
+            d_model,
+            patch_size,
+            patch_stride,
+            padding,
+            dropout,
+            positional_embedding=True,
     ):
         super().__init__()
         # patching
@@ -102,13 +102,13 @@ class ClassificationHead(nn.Module):
 
 class PredictionHead(nn.Module):
     def __init__(
-        self,
-        d_model,
-        n_patches,
-        n_steps_forecast,
-        head_dropout=0,
-        individual=False,
-        n_features=0,
+            self,
+            d_model,
+            n_patches,
+            n_steps_forecast,
+            head_dropout=0,
+            individual=False,
+            n_features=0,
     ):
         super().__init__()
 
@@ -151,12 +151,12 @@ class PredictionHead(nn.Module):
 
 class FlattenHead(nn.Module):
     def __init__(
-        self,
-        d_input,
-        d_output,
-        n_features,
-        head_dropout=0,
-        individual=False,
+            self,
+            d_input,
+            d_output,
+            n_features,
+            head_dropout=0,
+            individual=False,
     ):
         super().__init__()
 

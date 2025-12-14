@@ -19,8 +19,8 @@ from ..functional import (
 
 class Criterion(_Loss):
     def __init__(
-        self,
-        lower_better: bool = True,
+            self,
+            lower_better: bool = True,
     ):
         """The base class for all class implementation loss functions and metrics in PyPOTS.
 
@@ -36,9 +36,9 @@ class Criterion(_Loss):
         self.lower_better = lower_better
 
     def forward(
-        self,
-        logits: torch.Tensor,
-        targets: torch.Tensor,
+            self,
+            logits: torch.Tensor,
+            targets: torch.Tensor,
     ) -> torch.Tensor:
         """The criterion calculation process.
 
@@ -59,10 +59,10 @@ class MSE(Criterion):
         super().__init__()
 
     def forward(
-        self,
-        logits: torch.Tensor,
-        targets: torch.Tensor,
-        masks: torch.Tensor = None,
+            self,
+            logits: torch.Tensor,
+            targets: torch.Tensor,
+            masks: torch.Tensor = None,
     ) -> torch.Tensor:
         value = calc_mse(logits, targets, masks)
         return value
@@ -73,10 +73,10 @@ class MAE(Criterion):
         super().__init__()
 
     def forward(
-        self,
-        logits: torch.Tensor,
-        targets: torch.Tensor,
-        masks: torch.Tensor = None,
+            self,
+            logits: torch.Tensor,
+            targets: torch.Tensor,
+            masks: torch.Tensor = None,
     ) -> torch.Tensor:
         value = calc_mae(logits, targets, masks)
         return value
@@ -87,10 +87,10 @@ class RMSE(Criterion):
         super().__init__()
 
     def forward(
-        self,
-        logits: torch.Tensor,
-        targets: torch.Tensor,
-        masks: torch.Tensor = None,
+            self,
+            logits: torch.Tensor,
+            targets: torch.Tensor,
+            masks: torch.Tensor = None,
     ) -> torch.Tensor:
         value = calc_rmse(logits, targets, masks)
         return value
@@ -101,10 +101,10 @@ class MRE(Criterion):
         super().__init__()
 
     def forward(
-        self,
-        logits: torch.Tensor,
-        targets: torch.Tensor,
-        masks: torch.Tensor = None,
+            self,
+            logits: torch.Tensor,
+            targets: torch.Tensor,
+            masks: torch.Tensor = None,
     ) -> torch.Tensor:
         value = calc_mre(logits, targets, masks)
         return value
@@ -115,9 +115,9 @@ class CrossEntropy(Criterion):
         super().__init__()
 
     def forward(
-        self,
-        logits: torch.Tensor,
-        targets: torch.Tensor,
+            self,
+            logits: torch.Tensor,
+            targets: torch.Tensor,
     ) -> torch.Tensor:
         value = torch.nn.functional.cross_entropy(logits, targets)
         return value
@@ -128,9 +128,9 @@ class NLL(Criterion):
         super().__init__()
 
     def forward(
-        self,
-        log_probs: torch.Tensor,
-        targets: torch.Tensor,
+            self,
+            log_probs: torch.Tensor,
+            targets: torch.Tensor,
     ) -> torch.Tensor:
         value = torch.nn.functional.nll_loss(log_probs, targets)
         return value

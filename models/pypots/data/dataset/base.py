@@ -69,12 +69,12 @@ class BaseDataset(Dataset):
     """
 
     def __init__(
-        self,
-        data: Union[dict, str],
-        return_X_ori: bool,
-        return_X_pred: bool,
-        return_y: bool,
-        file_type: str = "hdf5",
+            self,
+            data: Union[dict, str],
+            return_X_ori: bool,
+            return_X_pred: bool,
+            return_y: bool,
+            file_type: str = "hdf5",
     ):
         super().__init__()
         # types and shapes had been checked after X and y input into the model
@@ -106,7 +106,7 @@ class BaseDataset(Dataset):
         if isinstance(self.data, str):  # data from file
             # check if the given file type is supported
             assert (
-                file_type in SUPPORTED_DATASET_FILE_FORMATS
+                    file_type in SUPPORTED_DATASET_FILE_FORMATS
             ), f"file_type should be one of {SUPPORTED_DATASET_FILE_FORMATS}, but got {file_type}"
             self.file_type = file_type
 
@@ -117,11 +117,11 @@ class BaseDataset(Dataset):
             # check whether X_ori, X_pred, and y exist in the file if they are required
             if self.return_X_ori:
                 assert (
-                    "X_ori" in self.file_handle.keys()
+                        "X_ori" in self.file_handle.keys()
                 ), "The given dataset file doesn't contains X_ori. Please double check."
             if self.return_X_pred:
                 assert (
-                    "X_pred" in self.file_handle.keys()
+                        "X_pred" in self.file_handle.keys()
                 ), "The given dataset file doesn't contains X_pred. Please double check."
             if self.return_y:
                 assert "y" in self.file_handle.keys(), "The given dataset file doesn't contains y. Please double check."
@@ -135,11 +135,11 @@ class BaseDataset(Dataset):
             # check whether X_ori, X_pred, and y exist in the file if they are required
             if self.return_X_ori:
                 assert (
-                    "X_ori" in self.data.keys()
+                        "X_ori" in self.data.keys()
                 ), "The given dataset dictionary doesn't contains X_ori. Please double check."
             if self.return_X_pred:
                 assert (
-                    "X_pred" in self.data.keys()
+                        "X_pred" in self.data.keys()
                 ), "The given dataset dictionary doesn't contains X_pred. Please double check."
             if self.return_y:
                 assert "y" in self.data.keys(), "The given dataset dictionary doesn't contains y. Please double check."
@@ -229,11 +229,11 @@ class BaseDataset(Dataset):
 
     @staticmethod
     def _check_array_input(
-        X: Union[np.ndarray, torch.Tensor],
-        X_ori: Optional[Union[np.ndarray, torch.Tensor]] = None,
-        X_pred: Optional[Union[np.ndarray, torch.Tensor]] = None,
-        y: Optional[Union[np.ndarray, torch.Tensor]] = None,
-        out_dtype: str = "tensor",
+            X: Union[np.ndarray, torch.Tensor],
+            X_ori: Optional[Union[np.ndarray, torch.Tensor]] = None,
+            X_pred: Optional[Union[np.ndarray, torch.Tensor]] = None,
+            y: Optional[Union[np.ndarray, torch.Tensor]] = None,
+            out_dtype: str = "tensor",
     ) -> Tuple[
         Union[Tensor, ndarray],
         Optional[Union[Tensor, ndarray]],
@@ -291,7 +291,7 @@ class BaseDataset(Dataset):
             X_ori = turn_data_into_specified_dtype(X_ori, out_dtype)
             X_ori = X_ori.to(torch.float32) if out_dtype == "tensor" else X_ori
             assert (
-                X_shape == X_ori.shape
+                    X_shape == X_ori.shape
             ), f"X and X_ori must have matched shape, but got X: f{X.shape} and X_ori: {X_ori.shape}"
 
         if X_pred is not None:

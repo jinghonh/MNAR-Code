@@ -16,7 +16,7 @@ def rbf_kernel(T, length_scale):
     xs_in = torch.unsqueeze(xs, 0)
     xs_out = torch.unsqueeze(xs, 1)
     distance_matrix = (xs_in - xs_out) ** 2
-    distance_matrix_scaled = distance_matrix / length_scale**2
+    distance_matrix_scaled = distance_matrix / length_scale ** 2
     kernel_matrix = torch.exp(-distance_matrix_scaled)
     return kernel_matrix
 
@@ -46,7 +46,7 @@ def cauchy_kernel(T, sigma, length_scale):
     xs_in = torch.unsqueeze(xs, 0)
     xs_out = torch.unsqueeze(xs, 1)
     distance_matrix = (xs_in - xs_out) ** 2
-    distance_matrix_scaled = distance_matrix / length_scale**2
+    distance_matrix_scaled = distance_matrix / length_scale ** 2
     kernel_matrix = sigma / (distance_matrix_scaled + 1.0)
 
     alpha = 0.001

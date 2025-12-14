@@ -44,7 +44,7 @@ class DropPath(nn.Module):
         return drop_path(x, self.drop_prob, self.training, self.scale_by_keep)
 
     def extra_repr(self):
-        return f"drop_prob={round(self.drop_prob,3):0.3f}"
+        return f"drop_prob={round(self.drop_prob, 3):0.3f}"
 
 
 def _trunc_normal_(tensor, mean, std, a, b):
@@ -85,11 +85,11 @@ def _trunc_normal_(tensor, mean, std, a, b):
 
 
 def trunc_normal_(
-    tensor: torch.Tensor,
-    mean=0.0,
-    std=1.0,
-    a=-2.0,
-    b=2.0,
+        tensor: torch.Tensor,
+        mean=0.0,
+        std=1.0,
+        a=-2.0,
+        b=2.0,
 ) -> torch.Tensor:
     """timm.models.layers.trunc_normal_
 
@@ -164,8 +164,8 @@ class Adaptive_Spectral_Block(nn.Module):
         normalized_energy = energy / (median_energy + 1e-6)
 
         adaptive_mask = (
-            (normalized_energy > self.threshold_param).float() - self.threshold_param
-        ).detach() + self.threshold_param
+                                (normalized_energy > self.threshold_param).float() - self.threshold_param
+                        ).detach() + self.threshold_param
         adaptive_mask = adaptive_mask.unsqueeze(-1)
 
         return adaptive_mask
@@ -202,15 +202,15 @@ class Adaptive_Spectral_Block(nn.Module):
 
 class TSLANet_layer(nn.Module):
     def __init__(
-        self,
-        dim,
-        mlp_ratio=3.0,
-        drop=0.0,
-        drop_path=0.0,
-        norm_layer=nn.LayerNorm,
-        adaptive_filter: bool = True,
-        apply_ICB: bool = True,
-        apply_ASB: bool = True,
+            self,
+            dim,
+            mlp_ratio=3.0,
+            drop=0.0,
+            drop_path=0.0,
+            norm_layer=nn.LayerNorm,
+            adaptive_filter: bool = True,
+            apply_ICB: bool = True,
+            apply_ASB: bool = True,
     ):
         super().__init__()
 
@@ -240,11 +240,11 @@ class TSLANet_layer(nn.Module):
 
 class PatchEmbed(nn.Module):
     def __init__(
-        self,
-        seq_len,
-        patch_size=8,
-        in_chans=3,
-        embed_dim=384,
+            self,
+            seq_len,
+            patch_size=8,
+            in_chans=3,
+            embed_dim=384,
     ):
         super().__init__()
         stride = patch_size // 2

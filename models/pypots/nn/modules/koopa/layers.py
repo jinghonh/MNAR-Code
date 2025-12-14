@@ -37,13 +37,13 @@ class MLP(nn.Module):
     """
 
     def __init__(
-        self,
-        d_in,
-        d_out,
-        d_hidden=128,
-        n_hidden_layers=2,
-        dropout=0.05,
-        activation="tanh",
+            self,
+            d_in,
+            d_out,
+            d_hidden=128,
+            n_hidden_layers=2,
+            dropout=0.05,
+            activation="tanh",
     ):
         super().__init__()
         self.d_in = d_in
@@ -174,15 +174,15 @@ class TimeVarKP(nn.Module):
     """
 
     def __init__(
-        self,
-        enc_in=8,
-        input_len=96,
-        pred_len=96,
-        seg_len=24,
-        dynamic_dim=128,
-        encoder=None,
-        decoder=None,
-        multistep=False,
+            self,
+            enc_in=8,
+            input_len=96,
+            pred_len=96,
+            seg_len=24,
+            dynamic_dim=128,
+            encoder=None,
+            decoder=None,
+            multistep=False,
     ):
         super().__init__()
         self.input_len = input_len
@@ -202,7 +202,7 @@ class TimeVarKP(nn.Module):
         # x: B L C
         B, L, C = x.shape
 
-        res = torch.cat((x[:, L - self.padding_len :, :], x), dim=1)
+        res = torch.cat((x[:, L - self.padding_len:, :], x), dim=1)
 
         res = res.chunk(self.freq, dim=1)  # F x B P C, P means seg_len
         res = torch.stack(res, dim=1).reshape(B, self.freq, -1)  # B F PC

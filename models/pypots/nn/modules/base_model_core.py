@@ -28,9 +28,9 @@ class ModelCore(nn.Module):
 
     @abstractmethod
     def forward(
-        self,
-        inputs: dict,
-        calc_criterion: bool = False,
+            self,
+            inputs: dict,
+            calc_criterion: bool = False,
     ) -> dict:
         """Forward pass of the model.
         This method should be implemented to include all operations in the NN model's forward propagation.

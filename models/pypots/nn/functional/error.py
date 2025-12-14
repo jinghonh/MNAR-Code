@@ -12,10 +12,10 @@ import torch
 
 
 def _check_inputs(
-    predictions: Union[np.ndarray, torch.Tensor, list],
-    targets: Union[np.ndarray, torch.Tensor, list],
-    masks: Optional[Union[np.ndarray, torch.Tensor, list]] = None,
-    check_shape: bool = True,
+        predictions: Union[np.ndarray, torch.Tensor, list],
+        targets: Union[np.ndarray, torch.Tensor, list],
+        masks: Optional[Union[np.ndarray, torch.Tensor, list]] = None,
+        check_shape: bool = True,
 ):
     # check type
     assert isinstance(predictions, type(targets)), (
@@ -28,7 +28,7 @@ def _check_inputs(
     target_shape = targets.shape
     if check_shape:
         assert (
-            prediction_shape == target_shape
+                prediction_shape == target_shape
         ), f"shape of `predictions` and `targets` must match, but got {prediction_shape} and {target_shape}"
     # check NaN
     assert not lib.isnan(predictions).any(), "`predictions` mustn't contain NaN values, but detected NaN in it"
@@ -53,9 +53,9 @@ def _check_inputs(
 
 
 def calc_mae(
-    predictions: Union[np.ndarray, torch.Tensor],
-    targets: Union[np.ndarray, torch.Tensor],
-    masks: Optional[Union[np.ndarray, torch.Tensor]] = None,
+        predictions: Union[np.ndarray, torch.Tensor],
+        targets: Union[np.ndarray, torch.Tensor],
+        masks: Optional[Union[np.ndarray, torch.Tensor]] = None,
 ) -> Union[float, torch.Tensor]:
     """Calculate the Mean Absolute Error between ``predictions`` and ``targets``.
     ``masks`` can be used for filtering. For values==0 in ``masks``,
@@ -104,9 +104,9 @@ def calc_mae(
 
 
 def calc_mse(
-    predictions: Union[np.ndarray, torch.Tensor],
-    targets: Union[np.ndarray, torch.Tensor],
-    masks: Optional[Union[np.ndarray, torch.Tensor]] = None,
+        predictions: Union[np.ndarray, torch.Tensor],
+        targets: Union[np.ndarray, torch.Tensor],
+        masks: Optional[Union[np.ndarray, torch.Tensor]] = None,
 ) -> Union[float, torch.Tensor]:
     """Calculate the Mean Square Error between ``predictions`` and ``targets``.
     ``masks`` can be used for filtering. For values==0 in ``masks``,
@@ -155,9 +155,9 @@ def calc_mse(
 
 
 def calc_rmse(
-    predictions: Union[np.ndarray, torch.Tensor],
-    targets: Union[np.ndarray, torch.Tensor],
-    masks: Optional[Union[np.ndarray, torch.Tensor]] = None,
+        predictions: Union[np.ndarray, torch.Tensor],
+        targets: Union[np.ndarray, torch.Tensor],
+        masks: Optional[Union[np.ndarray, torch.Tensor]] = None,
 ) -> Union[float, torch.Tensor]:
     """Calculate the Root Mean Square Error between ``predictions`` and ``targets``.
     ``masks`` can be used for filtering. For values==0 in ``masks``,
@@ -203,9 +203,9 @@ def calc_rmse(
 
 
 def calc_mre(
-    predictions: Union[np.ndarray, torch.Tensor],
-    targets: Union[np.ndarray, torch.Tensor],
-    masks: Optional[Union[np.ndarray, torch.Tensor]] = None,
+        predictions: Union[np.ndarray, torch.Tensor],
+        targets: Union[np.ndarray, torch.Tensor],
+        masks: Optional[Union[np.ndarray, torch.Tensor]] = None,
 ) -> Union[float, torch.Tensor]:
     """Calculate the Mean Relative Error between ``predictions`` and ``targets``.
     ``masks`` can be used for filtering. For values==0 in ``masks``,
@@ -255,10 +255,10 @@ def calc_mre(
 
 
 def calc_quantile_loss(
-    predictions: Union[np.ndarray, torch.Tensor],
-    targets: Union[np.ndarray, torch.Tensor],
-    q: float,
-    eval_points: Union[np.ndarray, torch.Tensor],
+        predictions: Union[np.ndarray, torch.Tensor],
+        targets: Union[np.ndarray, torch.Tensor],
+        q: float,
+        eval_points: Union[np.ndarray, torch.Tensor],
 ) -> Union[float, torch.Tensor]:
     quantile_loss = 2 * torch.sum(
         torch.abs((predictions - targets) * eval_points * ((targets <= predictions) * 1.0 - q))
@@ -267,11 +267,11 @@ def calc_quantile_loss(
 
 
 def calc_quantile_crps(
-    predictions: Union[np.ndarray, torch.Tensor],
-    targets: Union[np.ndarray, torch.Tensor],
-    masks: Union[np.ndarray, torch.Tensor],
-    scaler_mean=0,
-    scaler_stddev=1,
+        predictions: Union[np.ndarray, torch.Tensor],
+        targets: Union[np.ndarray, torch.Tensor],
+        masks: Union[np.ndarray, torch.Tensor],
+        scaler_mean=0,
+        scaler_stddev=1,
 ) -> float:
     """Continuous rank probability score for distributional predictions.
 
@@ -318,7 +318,7 @@ def calc_quantile_crps(
     for i in range(len(quantiles)):
         q_pred = []
         for j in range(len(predictions)):
-            q_pred.append(torch.quantile(predictions[j : j + 1], quantiles[i], dim=1))
+            q_pred.append(torch.quantile(predictions[j: j + 1], quantiles[i], dim=1))
         q_pred = torch.cat(q_pred, 0)
         q_loss = calc_quantile_loss(q_pred, targets, quantiles[i], masks)
         CRPS += q_loss / denominator
@@ -326,11 +326,11 @@ def calc_quantile_crps(
 
 
 def calc_quantile_crps_sum(
-    predictions: Union[np.ndarray, torch.Tensor],
-    targets: Union[np.ndarray, torch.Tensor],
-    masks: Union[np.ndarray, torch.Tensor],
-    scaler_mean=0,
-    scaler_stddev=1,
+        predictions: Union[np.ndarray, torch.Tensor],
+        targets: Union[np.ndarray, torch.Tensor],
+        masks: Union[np.ndarray, torch.Tensor],
+        scaler_mean=0,
+        scaler_stddev=1,
 ) -> float:
     """Sum continuous rank probability score for distributional predictions.
 

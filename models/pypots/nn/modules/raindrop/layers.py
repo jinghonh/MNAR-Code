@@ -66,19 +66,19 @@ class ObservationPropagation(MessagePassing):
     _alpha: OptTensor
 
     def __init__(
-        self,
-        in_channels: Union[int, Tuple[int, int]],
-        out_channels: int,
-        n_nodes: int,
-        ob_dim: int,
-        heads: int = 1,
-        concat: bool = True,
-        beta: bool = False,
-        dropout: float = 0.0,
-        edge_dim: Optional[int] = None,
-        bias: bool = True,
-        root_weight: bool = True,
-        **kwargs,
+            self,
+            in_channels: Union[int, Tuple[int, int]],
+            out_channels: int,
+            n_nodes: int,
+            ob_dim: int,
+            heads: int = 1,
+            concat: bool = True,
+            beta: bool = False,
+            dropout: float = 0.0,
+            edge_dim: Optional[int] = None,
+            bias: bool = True,
+            root_weight: bool = True,
+            **kwargs,
     ):
         kwargs.setdefault("aggr", "add")
         super().__init__(node_dim=0, **kwargs)
@@ -149,14 +149,14 @@ class ObservationPropagation(MessagePassing):
         self.increase_dim.reset_parameters()
 
     def forward(
-        self,
-        x: Union[Tensor, PairTensor],
-        p_t: Tensor,
-        edge_index: Adj,
-        edge_weights=None,
-        use_beta=False,
-        edge_attr: OptTensor = None,
-        return_attention_weights=None,
+            self,
+            x: Union[Tensor, PairTensor],
+            p_t: Tensor,
+            edge_index: Adj,
+            edge_weights=None,
+            use_beta=False,
+            edge_attr: OptTensor = None,
+            return_attention_weights=None,
     ) -> Tuple[torch.Tensor, Any]:
         r"""
         Args:
@@ -196,14 +196,14 @@ class ObservationPropagation(MessagePassing):
             return out
 
     def message_selfattention(
-        self,
-        x_i: Tensor,
-        x_j: Tensor,
-        edge_weights: Tensor,
-        edge_attr: OptTensor,
-        index: Tensor,
-        ptr: OptTensor,
-        size_i: Optional[int],
+            self,
+            x_i: Tensor,
+            x_j: Tensor,
+            edge_weights: Tensor,
+            edge_attr: OptTensor,
+            index: Tensor,
+            ptr: OptTensor,
+            size_i: Optional[int],
     ) -> Tensor:
         query = self.lin_query(x_i).view(-1, self.heads, self.out_channels)
         key = self.lin_key(x_j).view(-1, self.heads, self.out_channels)
@@ -226,14 +226,14 @@ class ObservationPropagation(MessagePassing):
         return out
 
     def message(
-        self,
-        x_i: Tensor,
-        x_j: Tensor,
-        edge_weights: Tensor,
-        edge_attr: OptTensor,
-        index: Tensor,
-        ptr: OptTensor,
-        size_i: Optional[int],
+            self,
+            x_i: Tensor,
+            x_j: Tensor,
+            edge_weights: Tensor,
+            edge_attr: OptTensor,
+            index: Tensor,
+            ptr: OptTensor,
+            size_i: Optional[int],
     ) -> Tensor:
         use_beta = self.use_beta
         if use_beta:
@@ -299,11 +299,11 @@ class ObservationPropagation(MessagePassing):
         return out
 
     def aggregate(
-        self,
-        inputs: Tensor,
-        index: Tensor,
-        ptr: Optional[Tensor] = None,
-        dim_size: Optional[int] = None,
+            self,
+            inputs: Tensor,
+            index: Tensor,
+            ptr: Optional[Tensor] = None,
+            dim_size: Optional[int] = None,
     ) -> Tensor:
         r"""Aggregates messages from neighbors as
         :math:`\square_{j \in \mathcal{N}(i)}`.

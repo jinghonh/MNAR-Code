@@ -14,14 +14,14 @@ from .layers import ResBlock
 
 class TiDE(nn.Module):
     def __init__(
-        self,
-        n_steps,
-        n_features,
-        n_layers,
-        d_hidden,
-        d_feature_encode,
-        d_temporal_decoder_hidden,
-        dropout,
+            self,
+            n_steps,
+            n_features,
+            n_layers,
+            d_hidden,
+            d_feature_encode,
+            d_temporal_decoder_hidden,
+            dropout,
     ):
         super().__init__()
         self.n_steps = n_steps
@@ -76,13 +76,13 @@ class TiDE(nn.Module):
 
 class TideEncoder(nn.Module):
     def __init__(
-        self,
-        n_steps: int,
-        n_features: int,
-        n_layers: int,
-        d_flatten: int,
-        d_hidden: int,
-        dropout: float,
+            self,
+            n_steps: int,
+            n_features: int,
+            n_layers: int,
+            d_flatten: int,
+            d_hidden: int,
+            dropout: float,
     ):
         super().__init__()
         self.n_steps = n_steps
@@ -104,14 +104,14 @@ class TideEncoder(nn.Module):
 
 class TideDecoder(nn.Module):
     def __init__(
-        self,
-        n_steps: int,
-        n_pred_steps: int,
-        n_pred_features: int,
-        n_layers: int,
-        d_hidden: int,
-        d_feature_encode,
-        dropout: float,
+            self,
+            n_steps: int,
+            n_pred_steps: int,
+            n_pred_features: int,
+            n_layers: int,
+            d_hidden: int,
+            d_feature_encode,
+            dropout: float,
     ):
         super().__init__()
         self.n_steps = n_steps
@@ -138,8 +138,8 @@ class TideDecoder(nn.Module):
         self.residual_proj = nn.Linear(self.n_steps, self.n_steps)
 
     def forward(
-        self,
-        X,
+            self,
+            X,
     ):
         dec_out = self.decoder_layers(X).reshape(X.shape[0], self.n_pred_steps, self.n_pred_features)
         return dec_out

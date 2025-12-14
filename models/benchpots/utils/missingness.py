@@ -8,7 +8,8 @@
 # 项目根目录下models文件中有pygrinder文件夹，文件夹中包含missingness.py文件，从这里导入
 
 import sys
-sys.path.append("..") # 添加项目根目录到Python路径
+
+sys.path.append("..")  # 添加项目根目录到Python路径
 
 from models.pygrinder import mcar, seq_missing, block_missing
 

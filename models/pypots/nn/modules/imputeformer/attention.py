@@ -57,7 +57,7 @@ class AttentionLayer(nn.Module):
 
         key = key.transpose(-1, -2)  # (num_heads * batch_size, ..., head_dim, src_length)
 
-        attn_score = (query @ key) / self.head_dim**0.5  # (num_heads * batch_size, ..., tgt_length, src_length)
+        attn_score = (query @ key) / self.head_dim ** 0.5  # (num_heads * batch_size, ..., tgt_length, src_length)
 
         if self.mask:
             mask = torch.ones(
@@ -83,13 +83,13 @@ class ProjectedAttentionLayer(nn.Module):
     """
 
     def __init__(
-        self,
-        seq_len,
-        dim_proj,
-        d_model,
-        n_heads,
-        d_ff=None,
-        dropout=0.1,
+            self,
+            seq_len,
+            dim_proj,
+            d_model,
+            n_heads,
+            d_ff=None,
+            dropout=0.1,
     ):
         super().__init__()
         d_ff = d_ff or 4 * d_model
@@ -169,11 +169,11 @@ class EmbeddedAttention(nn.Module):
 
 class EmbeddedAttentionLayer(nn.Module):
     def __init__(
-        self,
-        model_dim,
-        node_embedding_dim,
-        feed_forward_dim=2048,
-        dropout=0,
+            self,
+            model_dim,
+            node_embedding_dim,
+            feed_forward_dim=2048,
+            dropout=0,
     ):
         super().__init__()
 

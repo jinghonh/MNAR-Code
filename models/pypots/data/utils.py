@@ -19,8 +19,8 @@ from ..utils.logging import logger
 
 
 def turn_data_into_specified_dtype(
-    data: Union[np.ndarray, torch.Tensor, list],
-    dtype: str = "tensor",
+        data: Union[np.ndarray, torch.Tensor, list],
+        dtype: str = "tensor",
 ) -> Union[np.ndarray, torch.Tensor]:
     """Turn the given data into the specified data type."""
 
@@ -165,9 +165,9 @@ def parse_delta(missing_mask: Union[np.ndarray, torch.Tensor]) -> Union[np.ndarr
 
 
 def sliding_window(
-    time_series: Union[np.ndarray, torch.Tensor],
-    window_len: int,
-    sliding_len: int = None,
+        time_series: Union[np.ndarray, torch.Tensor],
+        window_len: int,
+        sliding_len: int = None,
 ) -> Union[np.ndarray, torch.Tensor]:
     """Generate time series samples with sliding window method, truncating windows from time-series data
     with a given sequence length.

@@ -13,7 +13,7 @@ import torch
 
 
 def calc_missing_rate(
-    X: Union[np.ndarray, torch.Tensor, pd.DataFrame],
+        X: Union[np.ndarray, torch.Tensor, pd.DataFrame],
 ) -> float:
     """Calculate the originally missing rate of the raw data.
 
@@ -47,9 +47,9 @@ def calc_missing_rate(
 
 
 def masked_fill(
-    X: Union[np.ndarray, torch.Tensor],
-    mask: Union[np.ndarray, torch.Tensor],
-    val: float,
+        X: Union[np.ndarray, torch.Tensor],
+        mask: Union[np.ndarray, torch.Tensor],
+        val: float,
 ) -> Union[np.ndarray, torch.Tensor]:
     """Like torch.Tensor.masked_fill(), fill elements in given `X` with `val` where `mask` is True.
 
@@ -101,8 +101,8 @@ def masked_fill(
 
 
 def fill_and_get_mask_numpy(
-    X: np.ndarray,
-    nan: Union[float, int] = 0,
+        X: np.ndarray,
+        nan: Union[float, int] = 0,
 ) -> Tuple[np.ndarray, ...]:
     """Fill missing values in numpy array X with `nan` and return the missing mask.
 
@@ -132,8 +132,8 @@ def fill_and_get_mask_numpy(
 
 
 def fill_and_get_mask_torch(
-    X: torch.Tensor,
-    nan: Union[float, int] = 0,
+        X: torch.Tensor,
+        nan: Union[float, int] = 0,
 ) -> Tuple[torch.Tensor, ...]:
     """Fill missing values in torch tensor X with `nan` and return the missing mask.
 
@@ -163,8 +163,8 @@ def fill_and_get_mask_torch(
 
 
 def fill_and_get_mask(
-    X: Union[torch.Tensor, np.ndarray],
-    nan: Union[float, int] = 0,
+        X: Union[torch.Tensor, np.ndarray],
+        nan: Union[float, int] = 0,
 ) -> Union[Tuple[np.ndarray, ...], Tuple[torch.Tensor, ...]]:
     """Fill missing values in X with `nan` and return the missing mask.
 

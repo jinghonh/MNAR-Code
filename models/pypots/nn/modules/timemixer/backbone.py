@@ -17,28 +17,28 @@ from ..transformer.embedding import DataEmbedding
 
 class BackboneTimeMixer(nn.Module):
     def __init__(
-        self,
-        task_name: str,
-        n_steps: int,
-        n_features: int,
-        n_pred_steps: int,
-        n_pred_features: int,
-        n_layers: int,
-        d_model: int,
-        d_ffn: int,
-        dropout: float,
-        top_k: int,
-        channel_independence: bool,
-        decomp_method: str,
-        moving_avg: int,
-        downsampling_layers: int,
-        downsampling_window: int,
-        downsampling_method: str,
-        use_future_temporal_feature: bool,
-        use_norm: bool = False,
-        embed="fixed",
-        freq="h",
-        n_classes=None,
+            self,
+            task_name: str,
+            n_steps: int,
+            n_features: int,
+            n_pred_steps: int,
+            n_pred_features: int,
+            n_layers: int,
+            d_model: int,
+            d_ffn: int,
+            dropout: float,
+            top_k: int,
+            channel_independence: bool,
+            decomp_method: str,
+            moving_avg: int,
+            downsampling_layers: int,
+            downsampling_window: int,
+            downsampling_method: str,
+            use_future_temporal_feature: bool,
+            use_norm: bool = False,
+            embed="fixed",
+            freq="h",
+            n_classes=None,
     ):
         super().__init__()
         self.task_name = task_name
@@ -88,7 +88,7 @@ class BackboneTimeMixer(nn.Module):
             self.predict_layers = torch.nn.ModuleList(
                 [
                     torch.nn.Linear(
-                        n_steps // (downsampling_window**i),
+                        n_steps // (downsampling_window ** i),
                         n_pred_steps,
                     )
                     for i in range(downsampling_layers + 1)
@@ -103,8 +103,8 @@ class BackboneTimeMixer(nn.Module):
                 self.out_res_layers = torch.nn.ModuleList(
                     [
                         torch.nn.Linear(
-                            n_steps // (downsampling_window**i),
-                            n_steps // (downsampling_window**i),
+                            n_steps // (downsampling_window ** i),
+                            n_steps // (downsampling_window ** i),
                         )
                         for i in range(downsampling_layers + 1)
                     ]
@@ -113,7 +113,7 @@ class BackboneTimeMixer(nn.Module):
                 self.regression_layers = torch.nn.ModuleList(
                     [
                         torch.nn.Linear(
-                            n_steps // (downsampling_window**i),
+                            n_steps // (downsampling_window ** i),
                             n_pred_steps,
                         )
                         for i in range(downsampling_layers + 1)
@@ -222,8 +222,8 @@ class BackboneTimeMixer(nn.Module):
                 x_mark_list.append(x_mark)
         else:
             for i, x in zip(
-                range(len(x_enc)),
-                x_enc,
+                    range(len(x_enc)),
+                    x_enc,
             ):
                 B, T, N = x.size()
                 x = self.normalize_layers[i](x, mode="norm") if self.use_norm else x
@@ -309,8 +309,8 @@ class BackboneTimeMixer(nn.Module):
         x_list = []
 
         for i, x in zip(
-            range(len(x_enc)),
-            x_enc,
+                range(len(x_enc)),
+                x_enc,
         ):
             B, T, N = x.size()
             x = self.normalize_layers[i](x, "norm") if self.use_norm else x

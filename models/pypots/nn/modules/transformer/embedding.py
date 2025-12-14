@@ -42,10 +42,10 @@ class PositionalEncoding(nn.Module):
         self.register_buffer("pos_table", pe)
 
     def forward(
-        self,
-        x: torch.Tensor,
-        dim: int = 1,
-        return_only_pos: bool = False,
+            self,
+            x: torch.Tensor,
+            dim: int = 1,
+            return_only_pos: bool = False,
     ) -> torch.Tensor:
         """Forward processing of the positional encoding module.
 
@@ -162,14 +162,14 @@ class TimeFeatureEmbedding(nn.Module):
 
 class DataEmbedding(nn.Module):
     def __init__(
-        self,
-        c_in,
-        d_model,
-        embed_type="fixed",
-        freq="h",
-        dropout=0.1,
-        with_pos=True,
-        n_max_steps=1000,
+            self,
+            c_in,
+            d_model,
+            embed_type="fixed",
+            freq="h",
+            dropout=0.1,
+            with_pos=True,
+            n_max_steps=1000,
     ):
         super().__init__()
 

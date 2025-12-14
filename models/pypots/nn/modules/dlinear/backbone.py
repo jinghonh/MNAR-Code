@@ -13,11 +13,11 @@ import torch.nn as nn
 
 class BackboneDLinear(nn.Module):
     def __init__(
-        self,
-        n_steps: int,
-        n_features: int,
-        individual: bool = False,
-        d_model: Optional[int] = None,
+            self,
+            n_steps: int,
+            n_features: int,
+            individual: bool = False,
+            d_model: Optional[int] = None,
     ):
         super().__init__()
 

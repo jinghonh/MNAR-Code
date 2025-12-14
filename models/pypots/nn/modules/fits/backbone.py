@@ -11,12 +11,12 @@ import torch.nn as nn
 
 class BackboneFITS(nn.Module):
     def __init__(
-        self,
-        n_steps: int,
-        n_features: int,
-        n_pred_steps: int,
-        cut_freq: int,
-        individual: bool,
+            self,
+            n_steps: int,
+            n_features: int,
+            n_pred_steps: int,
+            cut_freq: int,
+            individual: bool,
     ):
         super().__init__()
         self.n_steps = n_steps
@@ -45,8 +45,8 @@ class BackboneFITS(nn.Module):
             f"The sequence length after FFT {low_specx.size(1)} is less than the cut frequency {self.dominance_freq}. "
             f"Please check the input sequence length, or decrease the cut frequency."
         )
-        low_specx[:, self.dominance_freq :] = 0  # LPF
-        low_specx = low_specx[:, 0 : self.dominance_freq, :]  # LPF
+        low_specx[:, self.dominance_freq:] = 0  # LPF
+        low_specx = low_specx[:, 0: self.dominance_freq, :]  # LPF
 
         if self.individual:
             low_specxy_ = torch.zeros(
@@ -62,7 +62,7 @@ class BackboneFITS(nn.Module):
             [low_specxy_.size(0), int((self.n_steps + self.n_pred_steps) / 2 + 1), low_specxy_.size(2)],
             dtype=low_specxy_.dtype,
         ).to(low_specxy_.device)
-        low_specxy[:, 0 : low_specxy_.size(1), :] = low_specxy_  # zero padding
+        low_specxy[:, 0: low_specxy_.size(1), :] = low_specxy_  # zero padding
         low_xy = torch.fft.irfft(low_specxy, dim=1)
         low_xy = low_xy * self.length_ratio  # energy compensation for the length change
 
