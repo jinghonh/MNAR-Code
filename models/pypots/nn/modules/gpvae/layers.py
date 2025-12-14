@@ -18,7 +18,9 @@ def rbf_kernel(T, length_scale):
     distance_matrix = (xs_in - xs_out) ** 2
     distance_matrix_scaled = distance_matrix / length_scale ** 2
     kernel_matrix = torch.exp(-distance_matrix_scaled)
-    return kernel_matrix
+    alpha = 1e-3
+    eye = torch.eye(kernel_matrix.shape[-1], device=kernel_matrix.device)
+    return kernel_matrix + alpha * eye
 
 
 def diffusion_kernel(T, length_scale):
@@ -81,7 +83,6 @@ def make_nn(input_size, output_size, hidden_sizes):
             layers.append(nn.Linear(in_features=hidden_sizes[i - 1], out_features=hidden_sizes[i]))
         layers.append(nn.ReLU())
     layers.append(nn.Linear(in_features=hidden_sizes[-1], out_features=output_size))
-    layers.append(nn.ReLU())  # 陈国鹏   nn.tanh
     return nn.Sequential(*layers)
 
 
